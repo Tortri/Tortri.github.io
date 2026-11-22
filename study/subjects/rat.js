@@ -14,6 +14,17 @@
 
   // Herramientas interactivas compartidas con la otra asignatura de radio: <div data-w="rt" data-id="ofdm"></div>
   // (subjects/radio-tools.js se carga solo la primera vez que un tema las usa)
+  // Laboratorio de la Práctica 1 (simulador OFDM/SC-FDM en el navegador): <div data-w="p1lab" data-id="1C|MC|SC"></div>
+  Cuaderno.widget('p1lab', (el) => {
+    const go = () => window.P1Lab.mount(el, el.dataset.id);
+    if (window.P1Lab) return go();
+    el.textContent = 'Loading the Practice 1 lab…';
+    window.__p1lab = window.__p1lab || new Promise((res, rej) => {
+      const s = document.createElement('script'); s.src = 'subjects/p1-lab.js'; s.onload = res; s.onerror = rej; document.head.append(s);
+    });
+    window.__p1lab.then(go, () => { el.textContent = 'The lab could not be loaded.'; });
+  });
+
   Cuaderno.widget('rt', (el) => {
     const go = () => window.RadioTools.mount(el, el.dataset.id);
     if (window.RadioTools) return go();
@@ -3011,6 +3022,7 @@ $$\hat{\boldsymbol\alpha} = \tfrac{1}{\sqrt{N_S}}\,\boldsymbol\alpha\,\boldsymbo
 <ul><li>Paper and pen only: no calculator, PC or phone.</li>
 <li><b>No numerical calculations</b>, but <b>every answer must be justified</b>. Numbers only as support (“CP = 64 samples &gt; channel = 40 samples, so…”).</li>
 <li>Covers Practice 1 (OFDM, Ch. 2) and the theory around it: channel response, variations of $H(f)$ in frequency and time.</li>
+<li>No MATLAB? The single-carrier, multicarrier and SC-FDM sections each have a <b>lab</b> that runs the tests in the browser and draws the MATLAB figures, with a figure quiz.</li>
 <li>The exam is in <b>Spanish</b> unless you email <i>luquen@uma.es</i> asking for English: do it tonight. The cheat sheet has a Spanish ↔ English glossary.</li></ul></div>`,
     sheet: R`# How to answer (every question)
 1. **What changed** (parameter) → 2. **what you see** (figure) → 3. **why** (mechanism) → 4. **consequence** (SER/BER, PAPR, rate)
@@ -3134,6 +3146,8 @@ $$\tau_C\ \ll\ T_\text{OFDM}\ \ll\ \frac1{f_D}$$
       {
         t: 'Single carrier, P1–P2: carrier 0 vs carrier 8',
         h: R`<p class="th-src">Practice1_v2 §4.1 · Guidelines 1C P1–P2</p>
+<div class="real"><p><b>Lab (no MATLAB needed):</b> the box below runs the single-carrier tests P1–P6 in your browser and draws the same figures as MATLAB (maps, power profile, $H(f)$, time signal, histogram, spectrum, channel estimate, constellations). Click a test; the figures to look at are framed. <i>Quiz me</i> hides the test name so you can practise reading figures.</p></div>
+<div data-w="p1lab" data-id="1C"></div>
 <p>Setup: $f_M=1.92$ MHz, $N=256$ → $\Delta f=7.5$ kHz, $T_S=133$ µs. One RB of 1 subcarrier × 14 symbols, pilots in symbols 4 and 11 (16-QAM data, QPSK pilots). Flat channel (1 path), SNR 100 dB, no prefix, ideal compensation.</p>
 <h3>P1 (carrier $k=0$)</h3>
 <ul><li><b>Time signal</b>: the subcarrier $k$ is $e^{j2\pi k n/N}$; for $k=0$ it is a constant. So each OFDM symbol is a flat level whose real and imaginary parts are exactly the I and Q of the QAM symbol: no oscillation is visible.</li>
@@ -3222,6 +3236,7 @@ $$\tau_C\ \ll\ T_\text{OFDM}\ \ll\ \frac1{f_D}$$
       {
         t: 'Multicarrier: setup, numbers, histogram and spectrum',
         h: R`<p class="th-src">Practice1_v2 §4.2 · Guidelines 4.2.2, 4.2.4</p>
+<div data-w="p1lab" data-id="MC"></div>
 <p>Table 2: $f_M=7.68$ MHz, $N=512$, $E=64$ guard, 20 RBs × 12 subcarriers × 7 symbols, pilots (4,4) and (10,4), 16-QAM, 6 paths over 16 samples, 50 km/h, SNR 100 dB, ideal compensation.</p>
 <div class="tw"><table class="t"><thead><tr><th>Quantity</th><th>Formula</th><th>Value</th></tr></thead><tbody>
 <tr><td>Subcarrier spacing</td><td>$\Delta f=f_M/N$</td><td>15 kHz</td></tr>
@@ -3277,6 +3292,7 @@ $$\tau_C\ \ll\ T_\text{OFDM}\ \ll\ \frac1{f_D}$$
       {
         t: 'SC-FDM: precoding, pilots and PAPR',
         h: R`<p class="th-src">Practice1_v2 §4.3 · Guidelines SC P1–P3 · RAT 2.6 (slide 48), ZC slides 68, 87</p>
+<div data-w="p1lab" data-id="SC"></div>
 <p>Table 3: same radio parameters as MC P1 but CP cyclic, SNR 30 dB, QPSK data, 40 RBs × 6 subcarriers × 5 symbols, pilots on <b>all 6 subcarriers of symbol 3</b>.</p>
 <h3>What the precoding does</h3>
 <p>Transmitter: data QAM symbols → <b>DFT-M</b> (OFDMSCPrecod) → mapped with the pilots → IFFT-N → CP. Receiver: FFT-N → FEQ per subcarrier → <b>IDFT-M</b> (OFDMSCDecod) → decision. The DFT followed by the IFFT almost cancel: the time signal of a data symbol is an <b>interpolated (oversampled) version of the original QAM sequence</b>, i.e. a single-carrier signal. Its envelope follows the QAM amplitudes instead of being a sum of hundreds of random carriers → far fewer peaks, lower PAPR. Equalisation is still one division per subcarrier thanks to the CP.</p>

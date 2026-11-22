@@ -80,6 +80,16 @@ papr hamming viterbi amc cqi dci diversity beam mimo2 rohc`. Cajas extra: `exam`
 node study/tools/radio/check.js   # dibuja cada fórmula con KaTeX y revisa tablas, tests e ids
 ```
 
+**Laboratorio de la Práctica 1** (`subjects/p1-lab.js`): simulador OFDM / SC-FDM en el navegador que repite las
+pruebas 1C P1–P6, MC P1–P9 y SC P1–P3 de la práctica y dibuja las figuras de MATLAB (mapas, perfil de potencia,
+H(f), símbolos en el tiempo, histograma y PAPR, espectro, estima de canal, constelaciones, SER/BER), con un modo
+*Quiz me* que oculta el nombre de la prueba. Se inserta con `<div data-w="p1lab" data-id="1C|MC|SC"></div>` (el
+widget `p1lab` está en `rat.js` y carga el archivo la primera vez). Parámetros de cada prueba en `BASE`/`TESTS`.
+Modelo: cada camino con amplitud fija (perfil exponencial) y fase que gira con su Doppler; estima LS en los pilotos,
+interpolación en frecuencia dentro de cada RB y en el tiempo entre símbolos piloto ('linear' no extrapola: mantiene el
+borde); ruido calibrado para que MC P3 dé SER ≈ 1,2·10⁻² como en las guías. Para probar el motor en Node:
+`window.P1Lab._sim.simulate(window.P1Lab._sim.params('MC', 4))`.
+
 ## Mini-markdown (`md.js`)
 
 Se usa en `sheet` (cada `#` abre una caja) y, con `Cuaderno.md\`…\``, en cualquier texto.
