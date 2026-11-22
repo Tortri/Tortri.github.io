@@ -2995,9 +2995,505 @@ $$\hat{\boldsymbol\alpha} = \tfrac{1}{\sqrt{N_S}}\,\boldsymbol\alpha\,\boldsymbo
     ],
   });
 
+  /* ===================================================================== */
+  /*  Practice 1 test: OFDM and SC-FDM (Mon 23 Nov 2026)                   */
+  /* ===================================================================== */
+  const GL = (items) => '<div class="exam"><p>What the grader looks for:</p><ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul></div>';
+
+  T.push({
+    id: 'p1',
+    group: 'practicas',
+    title: 'Practice 1 test · OFDM and SC-FDM: every test explained (Mon 23 Nov)',
+    short: 'Practice 1 test (OFDM / SC-FDM)',
+    src: 'Practice1_v2.pdf (statement) · Practice1_Guidelines.pdf (tutor’s guidelines and conclusions) · OFDM_1C_P1.m · RAT Chapter 2',
+    intro: R`<p>Everything the Practice 1 test can ask: what each simulation (1C P1–P6, MC P1–P9, SC P1–P3) changes, what you see in each figure, and the <b>reason</b> behind it, plus the channel theory behind it (impulse response, $H(f)$, how it varies in frequency and time, estimation and compensation). Each conclusion question of the statement has a model answer in the exercises.</p>
+<div class="exam"><p><b>Mon 23 Nov 2026, 19:30, room 1.0.1.C</b>, max 30 min, then the normal class (Ch. 3 Coding).</p>
+<ul><li>Paper and pen only: no calculator, PC or phone.</li>
+<li><b>No numerical calculations</b>, but <b>every answer must be justified</b>. Numbers only as support (“CP = 64 samples &gt; channel = 40 samples, so…”).</li>
+<li>Covers Practice 1 (OFDM, Ch. 2) and the theory around it: channel response, variations of $H(f)$ in frequency and time.</li>
+<li>The exam is in <b>Spanish</b> unless you email <i>luquen@uma.es</i> asking for English: do it tonight. The cheat sheet has a Spanish ↔ English glossary.</li></ul></div>`,
+    sheet: R`# How to answer (every question)
+1. **What changed** (parameter) → 2. **what you see** (figure) → 3. **why** (mechanism) → 4. **consequence** (SER/BER, PAPR, rate)
+- Always name the concept: ISI, ICI, orthogonality, circular convolution, coherence bandwidth, Doppler, interpolation, PAPR
+# Key relations
+$$\Delta f=\frac{f_M}{N}\quad T_S=\frac{N}{f_M}\quad T_G=\frac{E}{f_M}\quad \eta=\frac{N}{N+E}$$
+$$\tau_C\ll T_\text{OFDM}\ll \frac1{f_D}\qquad f_D=\frac{v f_c}{c}\qquad B_c\approx\frac1{\tau_C}$$
+- Subcarrier $k$ → frequency $f_c+k\Delta f$ → $k$ cycles per useful symbol
+- Received per subcarrier with CP: $Y_k=H_kX_k+N_k$ → FEQ $\hat X_k=Y_k/\hat H_k$
+- Pilot density $=N_p/(N_p+N_d)$ per RB
+# Prefix: the core idea
+| Prefix | ISI | ICI | Seen in tests |
+|---|---|---|---|
+| none ($E=0$), $\tau_C>0$ | yes | yes | 1C P3: random cloud |
+| guard (zeros), $E\ge L$ | no | **yes** | 1C P4: scaling · MC P1: errors at 100 dB |
+| cyclic, $E\ge L$ | no | no | 1C P5, MC P2: perfect |
+> Cyclic copy → window holds whole periods → linear convolution becomes circular → channel = one complex number per subcarrier
+# Single carrier (1C)
+- P1: $k=0$ (DC) → no oscillation, Tx = the QAM value itself; flat channel = 1 delta → only rotation (−75°) + scaling, undone by ideal FEQ
+- P2: $k=8$ → 8 cycles per symbol, line at $f_c+8\cdot7.5$ kHz $=f_c+60$ kHz; frame map identical
+- Histogram: one tone has **constant envelope** → power $=|a|^2$ → 16-QAM rings 0.2 / 1.0 / 1.8 (prob ≈ 0.21 / 0.57 / 0.21, pilots add to 1.0)
+- P4 adds a bar at **0** (guard samples, $E/(N+E)\approx11$ %)
+- P3: no prefix, 32-sample channel → ISI from previous symbol → random cloud
+- P4: guard → no ISI (variability gone) but window misses echo energy → fixed complex factor ≠ $H_k$ → constellation **scaled/rotated**
+- P5: cyclic → exact → negligible error
+- Twist/attenuation: read $|H|$ and $\arg H$ at $k=8$ on the $H(f)$ plot → received = Tx rotated by $\arg H$, scaled by $|H|$
+- P6: 20 dB → round noise clouds, equal size on all points (AWGN flat; FEQ scales noise by $1/|H_k|$, one carrier → same factor)
+# Multicarrier (MC): $f_M$ 7.68 MHz, N 512, E 64
+- $\Delta f=15$ kHz · $T_S=66.7$ µs · $T_G=8.3$ µs · $T_\text{OFDM}=75$ µs · 20 RB × 12 = 240 used subcarriers (3.6 MHz)
+- η = 512/576 = 88.9 % · pilots 2/84 = 2.4 % · $R_b$ ≈ 12.5 Mbit/s
+- Histogram: sum of 240 random carriers → Gaussian → continuous, exponential-like, long tail → high PAPR
+- Spectrum: 1 carrier → one sinc lobe (null-to-null $2\Delta f$) · MC → $240\times15$ kHz $=3.6$ MHz, flat top, guard carriers at the edges
+- P1 guard: no ISI (64 > 16) but ICI between 240 carriers → errors at 100 dB, pilots also corrupted
+- P2 cyclic: perfect estimate and constellation; CP visible as copy of the symbol end
+- P3 SNR 20 dB → noise; BER ≈ SER/4 (Gray, 4 bits)
+- P4 realistic estimate: noisy pilots + interpolation error + noise enhancement in fades → outliers, BER ↑
+- P5 longer $h[n]$ (40 samples) → narrower $B_c$ → $H(f)$ wiggles faster → pilots every 6 subcarriers too sparse → BER ↑ (still no ISI: 64 > 40)
+- P6 200 km/h → $f_D$ 97 → 389 Hz → channel changes between pilot symbols (one per 7 symbols) → time interpolation fails → BER ↑
+- P7 9 pilots (sc 2,6,10 × sym 2,4,6) → denser in freq and time → BER ↓ a lot · cost: 10.7 % pilots
+- P8 linear interpolation → straight segments can't follow curved $H(f,t)$ → BER ↑
+- P9 64-QAM → points closer (same mean power) → same errors cross boundaries → BER ↑, rate × 1.5
+# SC-FDM (DFT-s-OFDM)
+- Tx: QAM → **DFT-M** → map → IFFT-N → CP · Rx: … → FEQ → **IDFT-M** → decide
+- Pilots: whole OFDM symbol (sym 3 of 5, all 6 subcarriers): precoded data would mix pilots · cost 20 % overhead, only one channel sample per 5 symbols in time
+- PAPR: data behave like a single carrier (envelope follows the QAM points) → fewer peaks; residual peaks from the plain-OFDM pseudorandom pilot symbol (11.4 dB)
+- ZC pilots: CAZAC → constant envelope chirp → PAPR 8.1 dB
+- 64-QAM: envelope follows 9 power rings, peak/mean 3.7 dB vs 0 dB QPSK → PAPR 8.8 dB, histogram many maxima
+# Spanish ↔ English
+| ES | EN |
+|---|---|
+| prefijo cíclico / de guarda | cyclic / guard prefix |
+| portadora, subportadora | carrier, subcarrier |
+| estima de canal | channel estimation |
+| compensación / igualación | compensation / equalisation |
+| respuesta impulsiva / en frecuencia | impulse / frequency response |
+| perfil de potencia | power delay profile |
+| desplazamiento de la rejilla | resource grid shift |
+| símbolos igualados | compensated symbols |
+| histograma de potencia | power histogram |
+| giro / atenuación | rotation (twist) / attenuation |
+| interferencia entre símbolos / portadoras | ISI / ICI |
+`,
+    theory: [
+      {
+        t: 'How the test asks and how to answer',
+        h: R`<p class="th-src">Tutor’s message (16 Nov) · Practice1_v2.pdf §4 · Guidelines</p>
+<p>The test reuses the <b>conclusion questions</b> of the statement (§4.1.3, §4.2.4, §4.3.4) and the “observe especially…” items of each test, plus theory about the channel. Since there are no calculations, you are graded on the <b>chain of reasoning</b>. Use the same four steps every time:</p>
+<ol class="steps"><li><b>What changed</b>: the parameter (prefix type, SNR, speed, channel length, pilots, interpolation, modulation, precoding).</li>
+<li><b>What you observe</b>: in which figure (time signal, histogram, spectrum, $H(f)$ estimate, constellation, SER/BER, PAPR).</li>
+<li><b>Why</b>: the mechanism, with its name (ISI, ICI, loss of orthogonality, circular convolution, coherence bandwidth, Doppler, Nyquist sampling of the channel by pilots, decision distance, CAZAC…).</li>
+<li><b>Consequence and trade-off</b>: better/worse BER, PAPR, efficiency or pilot overhead.</li></ol>
+<div class="key"><p>Two ideas answer more than half the questions: (1) <b>only a cyclic prefix longer than the channel</b> turns the channel into one complex gain per subcarrier (no ISI, no ICI); (2) <b>pilots sample $H(f,t)$</b>, and the estimate is only good if the pilots are dense enough for how fast $H$ varies in frequency (delay spread) and in time (Doppler), and if the interpolation follows its shape.</p></div>
+<h3>Parameters of the scripts (as in OFDM_1C_P1.m)</h3>
+<div class="tw"><table class="t"><thead><tr><th>Variable</th><th>Meaning</th><th>Changed in</th></tr></thead><tbody>
+<tr><td>SNR</td><td>signal-to-noise ratio (dB); noise power $P_n=1/10^{SNR/10}$</td><td>1C P6, MC P3</td></tr>
+<tr><td>v, fD</td><td>mobile speed, Doppler $f_D=f_c v/c$</td><td>MC P6</td></tr>
+<tr><td>Nray, L, Tau</td><td>number of paths, max impulse-response length (samples), power-profile decay rate</td><td>1C P3, MC P5</td></tr>
+<tr><td>ChEst</td><td>0 ideal compensation (true $H$), 1 realistic (from pilots)</td><td>MC P4</td></tr>
+<tr><td>Meth</td><td>interpolation of the pilot estimates: 'spline' or 'linear'</td><td>MC P8</td></tr>
+<tr><td>M, Mp, Gray</td><td>data / pilot constellation, Gray coding</td><td>MC P9, SC P3</td></tr>
+<tr><td>N, E, Cyclic</td><td>subcarriers (FFT size), prefix length (samples), cyclic (1) or guard (0)</td><td>1C P4–P5, MC P2</td></tr>
+<tr><td>Blocks.B/P/S, Pilots</td><td>RBs per symbol, subcarriers and symbols per RB, pilot positions (subcarrier, symbol)</td><td>MC P7</td></tr>
+<tr><td>ZC</td><td>Zadoff-Chu (1) or pseudorandom (0) pilots</td><td>SC P2</td></tr>
+<tr><td>Nco</td><td>shift of the resource-block grid (subcarriers)</td><td>1C P2</td></tr>
+</tbody></table></div>
+<p>Figures: 1–2 RB and frame maps · 3 channel power profile · 4 channel frequency response · 5–6 OFDM symbols (time) · 7 power histogram · 8 spectrum · 9–10 channel estimate in frequency and time · 11 constellations. A figure missing in a test is normal: that test doesn't use that concept.</p>`,
+      },
+      {
+        t: 'The simulated system, block by block',
+        h: R`<p class="th-src">Practice1_v2.pdf §3, Figure 2</p>
+<ul><li><b>Transmitter</b>: GenBits → QAMMap (bits → M-QAM) · GenPilots (pseudorandom or Zadoff-Chu) → FrameMapper (data and pilots into the RB grid; unused edge subcarriers are guard carriers, zero) → OFDMMod (IFFT-N + prefix: cyclic or guard).</li>
+<li><b>Channel</b>: SelVarChannel (multipath impulse response, frequency selective and time variant through Doppler) + AWGN.</li>
+<li><b>Receiver</b>: OFDMDeMod (remove prefix, FFT-N) → FrameDeMap (separate data and pilots) → ChannelEstim (LS estimate at the pilots: $\hat H_p=Y_p/X_p$, pilots regenerated at Rx) → ChannelInterp (fill in all data positions in frequency and time) → ChannelCompEstim → ChannelComp ($\hat X=Y/\hat H$) → QAMDecisor → QAMDeMap.</li>
+<li><b>Meters</b>: CompBits/CompSymbols (BER, SER), SpectrumMeter, PAPRMeter (PAPR and power histogram), OFDMGraph, ChannelEstimGraph, QAMGraph.</li></ul>
+<p>SC-FDM (function OFDM_SC) adds <b>OFDMSCPrecod</b> (DFT of the data symbols) before FrameMapper, and <b>OFDMSCDecod</b> (IDFT) after ChannelComp; QAMGraph then shows the de-precoded symbols.</p>
+<div class="real"><p>“Ideal” compensation divides by the <i>true</i> channel the simulator generated. It isolates the effects of ISI/ICI and noise from estimation errors. “Realistic” uses only the pilots, like a real receiver.</p></div>
+<div data-w="rt" data-id="ofdm"></div>`,
+      },
+      {
+        t: 'Channel theory: impulse response, H(f) and how it varies',
+        h: R`<p class="th-src">RAT Ch. 1 (multipath, coherence) and Ch. 2 (2.4–2.5) · Guidelines 1C P3, MC P5–P6</p>
+<p>A multipath channel is a sum of delayed, attenuated, phase-rotated copies:</p>
+$$h(t,\tau)=\sum_i a_i(t)\,\delta(\tau-\tau_i)\quad\Longrightarrow\quad H(f,t)=\sum_i a_i(t)\,e^{-j2\pi f\tau_i}$$
+<h3>In frequency: delay spread → selectivity</h3>
+<ul><li><b>One path</b> (1C P1–P2): $h[n]$ is a single delta → $H(f)=a_0$ is <b>flat</b> (constant modulus and phase). The only effect on the symbols is one rotation and one scaling (the −75° rotation of P1).</li>
+<li><b>Several paths</b>: each echo adds a phasor $e^{-j2\pi f\tau_i}$ that rotates with frequency; they add constructively or destructively → $|H(f)|$ ripples with deep fades. The longer the impulse response $\tau_C$, the <b>faster $H(f)$ varies with frequency</b>: coherence bandwidth $B_c\approx1/\tau_C$ (Fourier duality: long in time ↔ narrow in frequency).</li>
+<li>OFDM makes each subcarrier narrow ($\Delta f\ll B_c$) so each one sees an almost <b>flat</b> piece of $H(f)$: one complex gain $H_k$ per subcarrier.</li></ul>
+<h3>In time: Doppler → time variation</h3>
+<ul><li>A moving terminal changes the path phases: $f_D=v f_c/c$. Coherence time $T_c\approx1/f_D$: how long $H$ stays roughly constant.</li>
+<li>Within one OFDM symbol the channel must be almost static ($T_\text{OFDM}\ll1/f_D$), otherwise subcarriers lose orthogonality (Doppler ICI). Between pilots the receiver must <b>interpolate in time</b>, which fails if $H$ changes a lot between two pilot symbols.</li></ul>
+$$\tau_C\ \ll\ T_\text{OFDM}\ \ll\ \frac1{f_D}$$
+<div class="ej"><p>MC tests: $T_\text{OFDM}=576/7.68\text{ MHz}=75$ µs. Channel 16 samples = 2.1 µs (P1–P4), 40 samples = 5.2 µs (P5): both ≪ 75 µs and below the 64-sample (8.3 µs) prefix. Doppler at 2.1 GHz: 50 km/h → 97 Hz, 200 km/h → 389 Hz, so $1/f_D$ = 10 ms → 2.6 ms: still ≫ 75 µs, the condition holds, but the channel now changes noticeably over a few hundred µs, which is the pilot spacing in time.</p></div>
+<h3>Estimating the channel with pilots</h3>
+<p>At each pilot the receiver knows what was sent, so $\hat H_p=Y_p/X_p=H_p+N_p/X_p\,(+\text{ICI})$. Pilots are <b>samples</b> of the 2-D function $H(f,t)$; the rest is interpolated. Like any sampling, it works only if the samples are dense enough:</p>
+<ul><li>In frequency: pilot spacing $D_f\Delta f$ well below $1/\tau_C$ (longer channels need denser pilots).</li>
+<li>In time: pilot spacing $D_t T_\text{OFDM}$ well below $1/(2f_D)$ (faster terminals need denser pilots).</li>
+<li>The <b>interpolator</b> must follow the shape: $H(f)$ is a smooth, curved sum of complex exponentials; spline (smooth cubic pieces) follows it better than straight lines.</li></ul>
+<p>Error sources of the estimate: <b>noise</b> on the pilots, <b>interpolation error</b> between pilots (too sparse, wrong method, channel changing too fast), and <b>ICI</b> if the prefix isn't cyclic.</p>
+<div class="ojo"><p>The FEQ divides by $\hat H_k$, so it also divides the noise: $\hat X_k=X_k+N_k/H_k$. On subcarriers in a deep fade ($|H_k|$ small) the noise is <b>enhanced</b> and a small estimation error becomes a big symbol error: the outliers of MC P4–P6.</p></div>`,
+      },
+      {
+        t: 'Single carrier, P1–P2: carrier 0 vs carrier 8',
+        h: R`<p class="th-src">Practice1_v2 §4.1 · Guidelines 1C P1–P2</p>
+<p>Setup: $f_M=1.92$ MHz, $N=256$ → $\Delta f=7.5$ kHz, $T_S=133$ µs. One RB of 1 subcarrier × 14 symbols, pilots in symbols 4 and 11 (16-QAM data, QPSK pilots). Flat channel (1 path), SNR 100 dB, no prefix, ideal compensation.</p>
+<h3>P1 (carrier $k=0$)</h3>
+<ul><li><b>Time signal</b>: the subcarrier $k$ is $e^{j2\pi k n/N}$; for $k=0$ it is a constant. So each OFDM symbol is a flat level whose real and imaginary parts are exactly the I and Q of the QAM symbol: no oscillation is visible.</li>
+<li><b>Frame/RB maps</b>: one subcarrier, 14 symbols, pilots at (1,4) and (1,11), as configured.</li>
+<li><b>Constellations</b>: transmitted = clean 16-QAM; received = the same rotated (≈ −75°) and scaled by the flat channel gain $a_0$; compensated = perfect again (the ideal FEQ divides by $a_0$).</li>
+<li><b>Spectrum</b>: one sinc lobe centred on $f_c=2100$ MHz (carrier 0 = centre of the band); main lobe null-to-null width $2\Delta f=15$ kHz.</li></ul>
+<h3>P2 (grid shifted 8 subcarriers → $k=8$)</h3>
+<ul><li><b>Frame map</b>: same structure, only moved to subcarrier 8.</li>
+<li><b>Time signal</b>: now $e^{j2\pi 8n/N}$: exactly <b>8 cycles per useful symbol</b> (period $T_S/8=16.7$ µs → 60 kHz), with amplitude and phase set by the QAM symbol.</li>
+<li><b>Spectrum</b>: the lobe moves to $f_c+8\Delta f=2100+0.06=2100.06$ MHz.</li></ul>
+<div class="key"><p>Shifting the carrier changes <i>where</i> the energy is in frequency (and adds an oscillation in time), not <i>how much</i>: power, constellation and errors are unchanged.</p></div>`,
+      },
+      {
+        t: 'Single carrier: why the power histogram has three levels',
+        h: R`<p class="th-src">Practice1_v2 §4.1.3 (2nd question) · Guidelines</p>
+<p>With a single subcarrier the transmitted signal during a symbol is $x[n]=a\,e^{j2\pi kn/N}$, whose instantaneous power $|x[n]|^2=|a|^2$ is <b>constant during the whole symbol</b> (a rotating phasor has constant modulus). So the histogram only shows the possible values of $|a|^2$: the <b>rings</b> of the constellation.</p>
+<figure class="fig"><svg class="wide" viewBox="0 0 680 330" role="img" aria-label="16-QAM constellation with three power rings and the resulting three-bar power histogram">
+<g transform="translate(170,178)">
+<line x1="-140" y1="0" x2="140" y2="0" class="stl" stroke-width="1"/><line x1="0" y1="-140" x2="0" y2="140" class="stl" stroke-width="1"/>
+<circle r="47" fill="none" class="st1" stroke-width="2" stroke-dasharray="4 3"/><circle r="105" fill="none" class="st2" stroke-width="2" stroke-dasharray="4 3"/><circle r="141" fill="none" class="st3" stroke-width="2" stroke-dasharray="4 3"/>
+<g class="fl1"><circle cx="33" cy="33" r="5"/><circle cx="-33" cy="33" r="5"/><circle cx="33" cy="-33" r="5"/><circle cx="-33" cy="-33" r="5"/></g>
+<g class="fl2"><circle cx="100" cy="33" r="5"/><circle cx="100" cy="-33" r="5"/><circle cx="-100" cy="33" r="5"/><circle cx="-100" cy="-33" r="5"/><circle cx="33" cy="100" r="5"/><circle cx="-33" cy="100" r="5"/><circle cx="33" cy="-100" r="5"/><circle cx="-33" cy="-100" r="5"/></g>
+<g class="fl3"><circle cx="100" cy="100" r="5"/><circle cx="-100" cy="100" r="5"/><circle cx="100" cy="-100" r="5"/><circle cx="-100" cy="-100" r="5"/></g>
+</g>
+<text x="20" y="18" font-size="13">16-QAM, mean power 1 (±0.32, ±0.95)</text>
+<g transform="translate(380,60)">
+<line x1="0" y1="220" x2="270" y2="220" stroke="currentColor"/>
+<rect x="30" y="175" width="40" height="45" class="fl1"/><rect x="115" y="100" width="40" height="120" class="fl2"/><rect x="200" y="175" width="40" height="45" class="fl3"/>
+<text x="50" y="240" font-size="12" text-anchor="middle">0.2</text><text x="135" y="240" font-size="12" text-anchor="middle">1.0</text><text x="220" y="240" font-size="12" text-anchor="middle">1.8</text>
+<text x="50" y="168" font-size="12" text-anchor="middle">4 pts</text><text x="135" y="93" font-size="12" text-anchor="middle">8 pts + pilots</text><text x="220" y="168" font-size="12" text-anchor="middle">4 pts</text>
+<text x="135" y="258" font-size="12" text-anchor="middle" class="fmut">instantaneous power |a|²</text>
+</g></svg><figcaption>Inner ring 0.2 (4 points), middle ring 1.0 (8 points), outer ring 1.8 (4 points). QPSK pilots also have power 1.</figcaption></figure>
+<ul><li>Levels: with the 16-QAM normalised to mean power 1, coordinates are $\pm1/\sqrt{10}=\pm0.32$ and $\pm3/\sqrt{10}=\pm0.95$, so $|a|^2=0.2$, $1.0$, $1.8$.</li>
+<li>Heights: data points are equiprobable → 1/4, 1/2, 1/4 of the data symbols; the 2 QPSK pilots per 14 symbols (power 1) make the middle bar taller still: ≈ 0.21 / 0.57 / 0.21. Measured bars differ slightly because 500 frames is a finite experiment.</li></ul>
+<p><b>Why it holds in P1–P6 except P4</b>: P2 just moves the tone (still constant modulus); P3 (multipath) and P6 (noise) only act on the <i>received</i> signal, not on the transmitted one; P5's cyclic prefix is a copy of the same tone, so same power. <b>P4</b> transmits <b>zeros during the guard</b> (32 of every 288 samples ≈ 11 %), so a fourth bar appears at power 0.</p>`,
+      },
+      {
+        t: 'Single carrier, P3–P5: no prefix, guard prefix, cyclic prefix',
+        h: R`<p class="th-src">Practice1_v2 §4.1.2–4.1.3 · Guidelines 1C P3–P5 · RAT 2.4 slides 39–42</p>
+<p>P3 turns the flat channel into 16 paths spread over 32 samples (16.7 µs at 1.92 MHz). The received time signal now has a transient of about 32 samples at the start of every symbol, and $|H(f)|$, $\arg H(f)$ are no longer constant.</p>
+<figure class="fig"><svg class="wide" viewBox="0 0 700 270" role="img" aria-label="Received symbol windows for no prefix, guard prefix and cyclic prefix">
+<g font-size="12">
+<text x="10" y="45" font-weight="600">P3 no prefix</text>
+<rect x="120" y="30" width="200" height="26" class="flsurf2" stroke="currentColor"/><text x="220" y="48" text-anchor="middle">symbol n−1</text>
+<rect x="320" y="30" width="280" height="26" class="flsurf" stroke="currentColor"/><text x="460" y="48" text-anchor="middle">symbol n</text>
+<rect x="320" y="30" width="40" height="26" class="fl3" opacity=".55"/><text x="340" y="75" text-anchor="middle" class="fmut">echo of n−1 → ISI</text>
+<path d="M320 22 H600" class="stac" stroke-width="2"/><text x="610" y="26" class="fmut">FFT window</text>
+
+<text x="10" y="132" font-weight="600">P4 guard</text><text x="10" y="147" class="fmut">(zeros)</text>
+<rect x="125" y="120" width="155" height="26" class="flsurf2" stroke="currentColor"/><text x="202" y="138" text-anchor="middle">symbol n−1</text>
+<rect x="280" y="120" width="40" height="26" fill="none" stroke="currentColor" stroke-dasharray="3 3"/><rect x="280" y="120" width="40" height="26" class="fl3" opacity=".35"/>
+<rect x="320" y="120" width="280" height="26" class="flsurf" stroke="currentColor"/><text x="460" y="138" text-anchor="middle">symbol n</text>
+<rect x="320" y="120" width="40" height="26" class="fl1" opacity=".45"/><text x="300" y="165" text-anchor="middle" class="fmut">echo dies in guard: no ISI</text><text x="430" y="165" class="fmut">start lacks echoes → ICI / scaling</text>
+<path d="M320 112 H600" class="stac" stroke-width="2"/>
+
+<text x="10" y="225" font-weight="600">P5 cyclic</text>
+<rect x="125" y="210" width="155" height="26" class="flsurf2" stroke="currentColor"/><text x="202" y="228" text-anchor="middle">symbol n−1</text>
+<rect x="280" y="210" width="40" height="26" class="fl2" opacity=".6" stroke="currentColor"/><text x="300" y="228" text-anchor="middle">CP</text>
+<rect x="320" y="210" width="280" height="26" class="flsurf" stroke="currentColor"/><text x="440" y="228" text-anchor="middle">symbol n</text>
+<rect x="560" y="210" width="40" height="26" class="fl2" opacity=".6"/><path d="M580 208 C 560 190, 320 190, 300 208" fill="none" class="st2" stroke-width="1.5"/>
+<text x="330" y="255" class="fmut">window = whole periods of every subcarrier → no ISI, no ICI</text>
+<path d="M320 202 H600" class="stac" stroke-width="2"/>
+</g></svg></figure>
+<h3>P3: no prefix → ISI</h3>
+<p>The tail of each symbol’s echoes (32 samples) falls into the beginning of the next symbol, which carries a <b>different, random</b> QAM value. The FFT output is $H_k a_n$ plus a fraction of $a_{n-1}$: inter-symbol interference. Since $a_{n-1}$ is random, the compensated constellation shows a <b>random cloud</b> around each point: much higher error than P2. It is not a compensation problem (compensation is ideal): it is interference. (With one carrier there are no other carriers to interfere with, so it is ISI that you see.)</p>
+<h3>P4: guard of 32 samples (zeros) → ISI gone, but scaled</h3>
+<ul><li>The previous symbol’s echoes now die inside the guard, which the receiver throws away: <b>no ISI</b>, so the random variability disappears.</li>
+<li>But the guard is empty: during the first ~32 samples of the useful window the echoes of the <i>current</i> symbol are still building up (they would have come from the empty guard). The window holds a <b>linear</b> convolution, not a circular one: each echo of delay $l$ only contributes over $N-l$ of the $N$ samples. The FFT gives $a\,H'_k$ with $H'_k\ne H_k$, a deterministic complex factor.</li>
+<li>The ideal FEQ divides by the true $H_k$, leaving $a\,H'_k/H_k$: the same factor for every symbol → the constellation is <b>scaled</b> (pulled towards the centre: part of the echo energy is lost) and slightly rotated, but sharp. That is the “distortion equivalent to scaling”.</li>
+<li>The time plot shows zero signal during the first 16.7 µs (32 samples) of each transmitted symbol.</li></ul>
+<div class="ojo"><p>With one carrier this missing part is just a scaling. With many carriers (MC P1) the missing part of each carrier leaks into the <b>other</b> carriers, whose data are random: that is ICI, and it produces errors.</p></div>
+<h3>P5: cyclic prefix of 32 samples → almost no error</h3>
+<p>The guard now holds a copy of the symbol’s last 32 samples, so the tone runs continuously from the start of the prefix. The previous symbol’s echo dies inside the prefix (no ISI) and the current symbol’s transient ends inside the prefix too. The 256-sample window contains <b>whole periods</b> of the subcarrier for every echo (the time plot shows a clean sinusoid of constant frequency after the prefix), so the channel is exactly a multiplication by $H_k$ and the FEQ undoes it: error almost zero, as in P1–P2.</p>
+<h3>Twist and attenuation (P3–P5)</h3>
+<p>Each received data symbol is $Y=H(f_8)\,a$: rotated by $\arg H(f_8)$ and scaled by $|H(f_8)|$. Read both on the channel frequency response at the used subcarrier ($k=8$, 60 kHz above $f_c$); the received (uncompensated) constellation is the transmitted one rotated by that angle and shrunk by that gain. In the guidelines: $|H|\approx-2.3$ dB, $\arg H\approx65°$; a point at 45° (the 1111 symbol) is received at about 110–114°, closer to the origin.</p>
+<div class="ojo"><p>dB of a gain: amplitude factor $=10^{\text{dB}/20}$ (−2.3 dB ≈ 0.77 in amplitude, 0.59 in power). Say which one you use.</p></div>`,
+      },
+      {
+        t: 'Single carrier, P6: SNR 20 dB',
+        h: R`<p class="th-src">Practice1_v2 §4.1.2 · Guidelines 1C P6</p>
+<ul><li><b>Received signal (time)</b>: visibly noisy; the transmitted signal and its histogram are unchanged (noise is added in the channel).</li>
+<li><b>Compensated constellation</b>: each of the 16 points becomes a <b>round cloud</b> of the same size. The rotation is still removed (ideal estimate), but the noise cannot be: it is random and independent of the channel.</li>
+<li><b>Why the same size everywhere</b>: AWGN has a flat PSD, so after the FFT every subcarrier gets the same noise power. The FEQ multiplies it by $1/|H_k|$; with one subcarrier that is one constant factor, so all symbols are affected alike and the clouds are circular (noise equal in I and Q).</li></ul>
+<p>Compared with P5 only the noise changed, so any extra spread is noise, not ISI/ICI (the CP removes those).</p>`,
+      },
+      {
+        t: 'Multicarrier: setup, numbers, histogram and spectrum',
+        h: R`<p class="th-src">Practice1_v2 §4.2 · Guidelines 4.2.2, 4.2.4</p>
+<p>Table 2: $f_M=7.68$ MHz, $N=512$, $E=64$ guard, 20 RBs × 12 subcarriers × 7 symbols, pilots (4,4) and (10,4), 16-QAM, 6 paths over 16 samples, 50 km/h, SNR 100 dB, ideal compensation.</p>
+<div class="tw"><table class="t"><thead><tr><th>Quantity</th><th>Formula</th><th>Value</th></tr></thead><tbody>
+<tr><td>Subcarrier spacing</td><td>$\Delta f=f_M/N$</td><td>15 kHz</td></tr>
+<tr><td>Useful symbol / prefix</td><td>$T_S=N/f_M$, $T_G=E/f_M$</td><td>66.7 µs / 8.3 µs</td></tr>
+<tr><td>OFDM symbol rate</td><td>$f_\text{OFDM}=f_M/(N+E)$</td><td>13.33 kHz (75 µs)</td></tr>
+<tr><td>Used subcarriers</td><td>20 × 12</td><td>240 (272 guard)</td></tr>
+<tr><td>Efficiency</td><td>$\eta=N/(N+E)$</td><td>88.9 %</td></tr>
+<tr><td>Pilot density</td><td>$N_p/(N_p+N_d)=2/84$</td><td>2.4 %</td></tr>
+<tr><td>Bit rate</td><td>$R_b=B_d\cdot f_\text{OFDM}\cdot240\cdot(1-D)$</td><td>4 × 13.33 k × 240 × 82/84 ≈ 12.5 Mbit/s</td></tr>
+</tbody></table></div>
+<h3>Power histogram: why so different from one carrier</h3>
+<p>The time signal is now the sum of 240 subcarriers with independent random QAM values. At each instant they add with random phases: sometimes they cancel, occasionally many add in phase. By the central limit theorem the samples are almost complex Gaussian, so the power has an approximately <b>exponential</b> distribution: a continuous histogram, most samples at low/medium power, a <b>long tail of rare high peaks</b>. The single carrier had only 3 (or 4) discrete levels because one tone has constant envelope. Consequence: high <b>PAPR</b> (≈ 11.8 dB measured). The time plots show irregular, peaky signals in which no single frequency can be recognised.</p>
+<div data-w="rt" data-id="papr"></div>
+<h3>Spectrum: how much broader and why</h3>
+<p>One carrier occupies one sinc lobe: null-to-null $2\Delta f$ = 15 kHz in the 1C tests ($\Delta f=7.5$ kHz). The multicarrier signal occupies all used subcarriers: $240\times15\text{ kHz}=3.6$ MHz (≈ 3.65 MHz read on the plot), a flat top with steep edges. The 272 guard subcarriers at the edges carry nothing, so the spectrum falls before the band limits ($N\Delta f=7.68$ MHz). Broadening factor ≈ number of used subcarriers × their spacing ratio.</p>
+<h3>Verifying the cyclic prefix (MC P2)</h3>
+<p>In the time plot of P2, the first 64 samples (8.3 µs) of each symbol are identical to its last 64 samples. With the guard prefix (P1) those 64 samples are zero.</p>`,
+      },
+      {
+        t: 'Multicarrier, P1–P4: prefix, noise and realistic estimation',
+        h: R`<p class="th-src">Practice1_v2 §4.2.3–4.2.4 · Guidelines MC P1–P4</p>
+<h3>MC P1 (guard prefix) vs P2 (cyclic prefix), both at 100 dB</h3>
+<ul><li>The prefix (64 samples) is longer than the channel (16 samples) in both, so there is <b>no ISI</b> in either.</li>
+<li>P1: the empty guard means the window holds a linear, not circular, convolution. The subcarriers are no longer complete sinusoids inside the window, <b>orthogonality between the 240 subcarriers is lost</b>, and each one receives leakage from all the others: <b>ICI</b>. As the other subcarriers carry random data, it acts like noise: many errors in the compensated constellation although SNR = 100 dB.</li>
+<li>P2: cyclic prefix → circular convolution → $Y_k=H_kX_k$ exactly → perfect 16-QAM after compensation.</li>
+<li><b>Channel estimate at the pilots</b>: in P1 the pilots also suffer ICI, so $\hat H_p=Y_p/X_p$ is wrong even at the pilot positions; in P2 it is exact. Besides noise (negligible at 100 dB), the other error source is <b>interpolation</b> between pilots (and ICI in P1).</li></ul>
+<h3>MC P3: SNR 20 dB (ideal estimate)</h3>
+<p>The estimate in time and frequency is still perfect (ideal). The compensated constellation shows noise clouds; some cross decision boundaries: SER ≈ 1.2·10⁻², BER ≈ 3.7·10⁻³. With Gray coding a symbol error usually flips one of 4 bits, hence BER ≈ SER/4. Unlike 1C P6, the clouds are a mix of sizes: noise is divided by $|H_k|$, which differs per subcarrier (faded subcarriers get bigger clouds).</p>
+<h3>MC P4: realistic compensation</h3>
+<p>Now $\hat H$ comes from the 2 pilots per RB: each pilot estimate carries noise (SNR 20 dB), and between pilots it is interpolated, so $\hat H\ne H$. Dividing by a wrong $\hat H$ rotates and scales the symbols wrongly, and on deep fades the noise is enhanced: <b>outliers</b> appear and SER/BER rise relative to P3. P3 was an upper bound on performance.</p>`,
+      },
+      {
+        t: 'Multicarrier, P5–P9: harder channel, more pilots, interpolation, 64-QAM',
+        h: R`<p class="th-src">Practice1_v2 §4.2.3–4.2.4 · Guidelines MC P5–P9</p>
+<h3>P5: impulse response 40 samples, 8 paths, decay rate 0.1</h3>
+<ul><li>The impulse response is longer (5.2 µs vs 2.1 µs) with more paths and a different power decay: more dispersive.</li>
+<li>In frequency this means a <b>narrower coherence bandwidth</b> ($B_c\approx1/\tau_C$): $|H(f)|$ and its phase vary faster from subcarrier to subcarrier, with more and deeper fades.</li>
+<li>The pilots stay where they were (every 6 subcarriers = 90 kHz, once per 7 symbols), so they sample $H(f)$ too coarsely and interpolation misses the wiggles → larger estimation error → SER 0.18, BER 0.059.</li>
+<li>Still <b>no ISI/ICI</b>: CP 64 samples > 40 samples. The degradation is the <i>estimation</i>, not the prefix.</li></ul>
+<h3>P6: 200 km/h</h3>
+<ul><li>Doppler goes from 97 Hz to 389 Hz: the channel <b>changes four times faster in time</b> (coherence time ≈ 2.6 ms).</li>
+<li>Pilots are only in symbol 4 of each 7-symbol RB (one channel sample every 525 µs). Between pilot symbols the channel has rotated noticeably, and time interpolation can’t follow it: the time plot of the estimate shows the error. SER 0.20, BER 0.064 (worst).</li>
+<li>$T_\text{OFDM}=75$ µs is still ≪ $1/f_D$, so Doppler ICI inside one symbol is small: the problem is <b>tracking</b>.</li></ul>
+<h3>P7: 9 pilots per RB (subcarriers 2, 6, 10 × symbols 2, 4, 6)</h3>
+<ul><li>Frequency spacing 4 subcarriers (60 kHz) instead of 6, and 3 pilot symbols per RB instead of 1: the channel is sampled <b>more densely in both frequency and time</b>, so interpolation follows the fast-varying $H(f,t)$.</li>
+<li>BER drops from 0.064 to ≈ 0.008 (SER 0.026).</li>
+<li>Price: pilot density 9/84 ≈ 10.7 % instead of 2.4 %, so less data per RB → lower bit rate. PAPR (11.8 dB) does not change: it depends on the many-carrier sum, not on the pilot pattern.</li></ul>
+<h3>P8: linear interpolation</h3>
+<p>$H(f,t)$ is a smooth, curved function (a sum of rotating complex exponentials). Linear interpolation joins pilot estimates with straight segments and misses the curvature between them, especially near fades where the curve bends sharply; splines use smooth cubic pieces (continuous slope) that follow it much better. Larger estimation error → BER 0.008 → 0.038.</p>
+<h3>P9: spline again, 64-QAM</h3>
+<p>For the same average power, 64-QAM points are much closer (minimum distance ≈ half that of 16-QAM), so the same noise and the same residual estimation error push symbols across decision boundaries more often: BER ≈ 0.021, worse than P7 (≈ 0.008) though better than P8. Gain: 6 instead of 4 bits per symbol (rate × 1.5). It is the classic rate/robustness trade-off (Ch. 3: adaptive modulation).</p>`,
+      },
+      {
+        t: 'SC-FDM: precoding, pilots and PAPR',
+        h: R`<p class="th-src">Practice1_v2 §4.3 · Guidelines SC P1–P3 · RAT 2.6 (slide 48), ZC slides 68, 87</p>
+<p>Table 3: same radio parameters as MC P1 but CP cyclic, SNR 30 dB, QPSK data, 40 RBs × 6 subcarriers × 5 symbols, pilots on <b>all 6 subcarriers of symbol 3</b>.</p>
+<h3>What the precoding does</h3>
+<p>Transmitter: data QAM symbols → <b>DFT-M</b> (OFDMSCPrecod) → mapped with the pilots → IFFT-N → CP. Receiver: FFT-N → FEQ per subcarrier → <b>IDFT-M</b> (OFDMSCDecod) → decision. The DFT followed by the IFFT almost cancel: the time signal of a data symbol is an <b>interpolated (oversampled) version of the original QAM sequence</b>, i.e. a single-carrier signal. Its envelope follows the QAM amplitudes instead of being a sum of hundreds of random carriers → far fewer peaks, lower PAPR. Equalisation is still one division per subcarrier thanks to the CP.</p>
+<h3>Why the pilot pattern is so different (P1 question)</h3>
+<ul><li>After the DFT, every subcarrier carries a mix of <b>all</b> data symbols of that OFDM symbol. If some subcarriers of a data symbol were pilots, either they would be spread with the data (useless for estimation) or inserting them after the DFT would break the single-carrier structure and bring the peaks back.</li>
+<li>So pilots take a <b>whole OFDM symbol</b> (symbol 3 of every 5), as LTE’s uplink DM-RS does.</li>
+<li>Disadvantages: overhead 6/30 = <b>20 %</b> pilots (vs 2.4 % or 10.7 % in MC); the channel is sampled in time only once every 5 symbols (375 µs), so tracking at high speed is poor and must rely on time interpolation; the pilot symbol itself is a normal OFDM symbol (with pseudorandom pilots it has high PAPR).</li></ul>
+<h3>P1: PAPR 11.4 dB vs 11.8 dB (MC P7)</h3>
+<p>The data symbols now have a smooth single-carrier envelope: the histogram concentrates around the mean power and high powers are rarer than in MC. But the measured PAPR (a maximum over the whole signal) drops only a little because the <b>pseudorandom pilot symbol</b> is plain OFDM with Gaussian-like peaks.</p>
+<h3>P2: Zadoff-Chu pilots → 8.1 dB</h3>
+<p>A ZC sequence is <b>CAZAC</b>: constant amplitude and zero autocorrelation, and its transform also has constant amplitude. The pilot symbol becomes a <b>constant-envelope chirp</b>: in the time plot it is the symbol whose oscillation frequency increases steadily along the symbol (the 3rd of each group of 5, before two data symbols). With the pilot peaks gone the PAPR falls to 8.1 dB and the histogram is concentrated around the mean with very few high powers. (ZC also gives excellent correlation for synchronisation, which helps against ICI from frequency offsets, but the PAPR reason is the constant amplitude.)</p>
+<h3>P3: 64-QAM → 8.8 dB</h3>
+<ul><li>The SC-FDM envelope follows the constellation, so now it inherits 64-QAM’s own amplitude spread: QPSK has one power level (peak/mean 0 dB), 64-QAM has <b>9 power rings</b> from 0.05 to 2.33 × mean (peak/mean ≈ 3.7 dB). Higher peaks → PAPR rises 8.1 → 8.8 dB, still well below OFDM’s 11.8 dB.</li>
+<li>Histogram: QPSK gives few maxima (≈ 3) clustered around the mean power, the main one at the QPSK power and the side ones from samples between consecutive symbols; 64-QAM gives many maxima (≈ 8–9), one per power ring, spread over a much wider range, with heights following how many points share each ring (the most populated rings near the mean are the tallest).</li></ul>
+<h3>MC P7 vs SC P3: BER and pilot density</h3>
+<ul><li>Pilot density: SC P3 20 % (6 of 30) vs MC P7 10.7 % (9 of 84): SC pays more overhead because pilots must fill whole symbols.</li>
+<li>BER: compare with your own numbers, and justify with the differences: SC P3 uses 64-QAM (less robust) but SNR 30 dB instead of 20 dB, the milder channel of Table 3 (50 km/h, 16 samples) instead of 200 km/h and 40 samples, and pilots on <b>every</b> subcarrier (no frequency interpolation, only time). In SC-FDM the IDFT spreads the noise of faded subcarriers over all symbols of that OFDM symbol (no symbol is spared, but none is hit alone).</li></ul>
+<div class="key"><p>SC-FDM trades a bit of detection performance and pilot overhead for a much lower PAPR: worth it in the <b>uplink</b>, where the UE’s battery-powered amplifier needs little back-off.</p></div>`,
+      },
+      {
+        t: 'Traps and corrections',
+        h: R`<ul><li><b>Guard vs cyclic</b>: an empty guard removes ISI only; a cyclic prefix removes ISI and ICI. Both need length ≥ channel length.</li>
+<li><b>MC P1 errors at 100 dB</b> are not noise and not ISI (64 > 16): they are ICI from the empty guard.</li>
+<li><b>1C P3 errors</b> are ISI (no prefix, 32-sample channel); compensation is ideal, so it isn’t an estimation problem.</li>
+<li><b>1C P4</b>: random variability disappears (no ISI) but a fixed scaling remains (missing echo energy in the window).</li>
+<li><b>Histogram</b>: one carrier = constant envelope = discrete levels; many carriers = Gaussian sum = continuous with a tail. Multipath and noise never change the <i>transmitted</i> histogram.</li>
+<li><b>MC P5</b>: worse because of <b>estimation</b> (faster variation of $H(f)$ with fixed pilots), not ISI (CP 64 > 40).</li>
+<li><b>MC P6</b>: worse because of <b>tracking in time</b> (Doppler × pilot spacing), not because $T_\text{OFDM}$ violates $\ll1/f_D$.</li>
+<li><b>More pilots</b> = better BER but lower bit rate (density ↑). PAPR doesn’t change with the pilot pattern in OFDM.</li>
+<li><b>Denser QAM</b> = more bits but smaller decision regions at the same power → BER ↑.</li>
+<li><b>SC-FDM</b> lowers PAPR because of the DFT precoding; ZC lowers it further because the pilot symbol becomes constant envelope.</li></ul>
+<div class="note"><p>A few phrases in the tutor’s guidelines are loose (e.g. P4 “power of the transmitted symbols slightly lower”, or ZC explained only by synchronisation). The explanations above are the standard mechanisms and are consistent with the figures; if you want to echo the guidelines, add their phrasing after the mechanism, not instead of it.</p></div>`,
+      },
+    ],
+    cards: [
+      { f: 'Why is there no oscillation in the 1C P1 time signal?', b: 'Carrier k = 0: e^{j2π·0·n/N} = 1, a constant. Each symbol is a flat level equal to the QAM I/Q values.' },
+      { f: 'Where is the 1C P2 carrier and why?', b: 'k = 8: f_c + 8·Δf = 2100 MHz + 8·7.5 kHz = 2100.06 MHz; 8 cycles per useful symbol.' },
+      { f: 'Why does the 1-carrier power histogram have 3 levels?', b: 'One tone has constant envelope: power = |a|² for the whole symbol → the 3 rings of 16-QAM (0.2, 1.0, 1.8).' },
+      { f: 'Why does 1C P4 have a 4th histogram bar?', b: 'The guard transmits zeros: ≈ 32/288 of the samples have power 0.' },
+      { f: '1C P3: cause of the error?', b: 'No prefix and a 32-sample channel → echoes of the previous (random) symbol → ISI → random cloud.' },
+      { f: '1C P4: why less variability but scaling?', b: 'Guard absorbs the previous echoes (no ISI) but the window lacks the current symbol’s echo build-up → linear, not circular convolution → fixed factor H′/H ≠ 1.' },
+      { f: '1C P5: why almost no error?', b: 'Cyclic prefix: window holds whole periods → circular convolution → Y = H·X exactly → ideal FEQ undoes it.' },
+      { f: 'How to read twist and attenuation?', b: 'At the used subcarrier: rotation = arg H(f_k), gain = |H(f_k)|; received constellation = transmitted rotated and scaled.' },
+      { f: '1C P6: compensated constellation?', b: 'Equal round noise clouds: AWGN is flat and independent of the channel; ideal FEQ still removes rotation, can’t remove noise.' },
+      { f: 'MC histogram vs 1C?', b: 'Sum of 240 random carriers → ~Gaussian → continuous, exponential-like power with a long tail → high PAPR.' },
+      { f: 'MC spectrum width?', b: '240 used subcarriers × 15 kHz = 3.6 MHz (vs one lobe of 2Δf = 15 kHz with one carrier).' },
+      { f: 'MC P1 errors at 100 dB?', b: 'Guard prefix: no ISI (64 > 16) but loss of orthogonality → ICI among 240 carriers; pilots corrupted too.' },
+      { f: 'Error sources in channel estimation?', b: 'Noise on pilots, interpolation error between pilots (sparse pilots, wrong method, fast channel), ICI.' },
+      { f: 'MC P4 vs P3?', b: 'Realistic estimate from noisy pilots + interpolation → Ĥ ≠ H → wrong compensation, outliers in fades → BER ↑.' },
+      { f: 'MC P5: why worse?', b: 'Longer h[n] → narrower coherence bandwidth → H(f) varies faster → fixed pilots undersample it. Not ISI: CP 64 > 40.' },
+      { f: 'MC P6: why worse?', b: '200 km/h → f_D ×4 → channel changes between pilot symbols (one per 7) → time interpolation fails.' },
+      { f: 'MC P7: why better? cost?', b: 'Pilots every 4 subcarriers and in 3 symbols → denser sampling in f and t. Cost: 10.7 % pilots → lower rate.' },
+      { f: 'MC P8 linear vs spline?', b: 'H(f,t) is smooth and curved; straight segments miss the curvature (esp. near fades); spline follows it.' },
+      { f: 'MC P9 64-QAM vs 16-QAM?', b: 'Same mean power, points closer → same noise/estimation error crosses boundaries more → BER ↑, rate × 1.5.' },
+      { f: 'Why SC-FDM pilots fill a whole symbol?', b: 'DFT precoding mixes all data across subcarriers; pilots among them would be spread or would break the single-carrier signal.' },
+      { f: 'Why does SC-FDM lower PAPR?', b: 'DFT + IFFT ≈ interpolated QAM sequence → single-carrier envelope following the constellation, not a Gaussian sum.' },
+      { f: 'Why do ZC pilots lower PAPR?', b: 'CAZAC: constant amplitude → pilot symbol is a constant-envelope chirp, removing the pilot peaks (11.4 → 8.1 dB).' },
+      { f: 'Why does 64-QAM raise SC-FDM PAPR?', b: 'Envelope follows the 9 power rings of 64-QAM (peak/mean 3.7 dB vs 0 dB QPSK) → 8.1 → 8.8 dB.' },
+      { f: 'Coherence bandwidth and time?', b: 'B_c ≈ 1/τ_C (delay spread → selectivity); T_c ≈ 1/f_D (Doppler → time variation).' },
+    ],
+    quiz: [
+      { q: 'In 1C P1 the carrier is k = 0. What does the transmitted time signal look like?', o: ['A sinusoid with 8 periods per symbol', 'Constant levels per symbol equal to the QAM I/Q values', 'Gaussian-like noise', 'Zero during the first 32 samples'], a: 1, w: 'For k = 0 the complex exponential is 1, so the symbol value itself is sent.' },
+      { q: 'With $f_M=1.92$ MHz and $N=256$, shifting the grid by 8 subcarriers moves the carrier by…', o: ['8 kHz', '15 kHz', '60 kHz', '480 kHz'], a: 2, w: R`$\Delta f=1.92\text{ MHz}/256=7.5$ kHz; 8 × 7.5 = 60 kHz.` },
+      { q: 'Which single-carrier test has a 4th power level in the transmitted histogram?', o: ['P3 (multipath)', 'P4 (guard prefix)', 'P5 (cyclic prefix)', 'P6 (SNR 20 dB)'], a: 1, w: 'The guard prefix transmits zeros → power 0. Multipath and noise act on the received signal only; a CP is a copy of the same tone.' },
+      { q: '1C P3 (no prefix, 32-sample channel): the large error comes from…', o: ['Wrong channel estimation', 'ISI from the previous symbol’s echoes', 'Noise', 'Doppler'], a: 1, w: 'Compensation is ideal and SNR 100 dB; the random cloud is ISI.' },
+      { q: 'An empty guard interval at least as long as the channel removes…', o: ['ISI and ICI', 'ISI only', 'ICI only', 'Neither'], a: 1, w: 'Only a cyclic prefix also makes the convolution circular and removes ICI.' },
+      { q: 'MC P1 (guard prefix 64 > channel 16, SNR 100 dB) has many errors. Why?', o: ['ISI', 'Noise', 'ICI: loss of orthogonality between subcarriers', 'Too few pilots'], a: 2, w: 'No ISI since 64 > 16; the empty guard breaks orthogonality among the 240 carriers.' },
+      { q: 'Why is the MC power histogram continuous with a long tail?', o: ['Because of the cyclic prefix', 'Sum of many independent subcarriers → ~Gaussian samples', 'Because of the multipath channel', 'Because of the pilots'], a: 1, w: 'Central limit theorem: hundreds of random carriers add like a Gaussian; power ≈ exponential.' },
+      { q: 'MC P5 (channel 40 samples, CP 64) worsens BER mainly because…', o: ['ISI appears', 'H(f) varies faster in frequency and the pilots undersample it', 'The SNR is lower', 'The PAPR rises'], a: 1, w: 'Longer impulse response → narrower coherence bandwidth; the CP still covers 40 samples.' },
+      { q: 'MC P6 (200 km/h) mainly hurts…', o: ['The CP length', 'The tracking of the channel in time between pilot symbols', 'The PAPR', 'The spectrum width'], a: 1, w: 'Doppler ×4; pilots once per 7 symbols can’t follow the variation.' },
+      { q: 'What is the price of the 9-pilot pattern of MC P7?', o: ['Higher PAPR', 'Lower bit rate (pilot density ≈ 10.7 %)', 'More ISI', 'Wider spectrum'], a: 1, w: 'More resource elements are pilots, fewer carry data.' },
+      { q: 'Why is linear interpolation worse than spline?', o: ['It is slower', 'It cannot follow the curvature of H(f,t) between pilots', 'It adds noise', 'It needs more pilots per symbol than spline'], a: 1, w: 'H is a smooth curved sum of exponentials; straight segments deviate from it, especially near fades.' },
+      { q: 'Going from 16-QAM to 64-QAM at the same SNR…', o: ['Lowers BER', 'Raises BER, raises bit rate', 'Raises BER, lowers bit rate', 'Changes nothing'], a: 1, w: 'Points closer at the same mean power → more errors; 6 instead of 4 bits/symbol.' },
+      { q: 'In SC-FDM, why must pilots occupy a whole OFDM symbol?', o: ['To reduce noise', 'Because the DFT precoding mixes all data across the subcarriers of a symbol', 'Because of Doppler', 'To increase efficiency'], a: 1, w: 'Pilots among precoded data would be spread or break the single-carrier structure.' },
+      { q: 'Zadoff-Chu pilots reduce the SC-FDM PAPR because they are…', o: ['Pseudorandom', 'Constant amplitude (CAZAC): constant-envelope chirp', 'Shorter', 'Precoded twice'], a: 1, w: 'The pilot symbol no longer has OFDM-like peaks: 11.4 → 8.1 dB.' },
+      { q: 'SC-FDM with 64-QAM has higher PAPR than with QPSK because…', o: ['There are more subcarriers', 'The envelope follows the 64-QAM rings, whose peak/mean is ≈ 3.7 dB', 'The CP is longer', 'The pilots change'], a: 1, w: 'QPSK has constant power (0 dB); 64-QAM has 9 power levels.' },
+      { q: 'A longer channel impulse response means…', o: ['Wider coherence bandwidth', 'Narrower coherence bandwidth: H(f) varies faster in frequency', 'Faster variation in time', 'Lower Doppler'], a: 1, w: R`$B_c\approx1/\tau_C$. Time variation depends on Doppler, not on the delay spread.` },
+    ],
+    match: [
+      {
+        t: 'Change → main effect',
+        p: [
+          ['Grid shift 0 → 8 (1C P2)', 'Carrier moves 60 kHz, 8 cycles per symbol'],
+          ['No prefix, 32-sample channel (1C P3)', 'ISI → random cloud'],
+          ['Guard prefix (1C P4)', 'No ISI, constellation scaled'],
+          ['Cyclic prefix (1C P5 / MC P2)', 'No ISI, no ICI: perfect'],
+          ['Guard prefix, many carriers (MC P1)', 'ICI → errors at 100 dB'],
+          ['Realistic estimation (MC P4)', 'Outliers, BER ↑'],
+          ['Longer impulse response (MC P5)', 'H(f) varies faster in frequency'],
+          ['200 km/h (MC P6)', 'H varies faster in time'],
+          ['9 pilots (MC P7)', 'BER ↓, rate ↓'],
+          ['Zadoff-Chu pilots (SC P2)', 'PAPR ↓ (constant-envelope pilot)'],
+        ],
+      },
+    ],
+    order: [
+      { t: 'OFDM transmitter → receiver chain of the simulator', i: ['GenBits', 'QAMMap', 'FrameMapper (with GenPilots)', 'OFDMMod: IFFT + prefix', 'SelVarChannel + AWGN', 'OFDMDeMod: remove prefix + FFT', 'FrameDeMap', 'ChannelEstim at pilots', 'ChannelInterp', 'ChannelComp (FEQ)', 'QAMDecisor and QAMDeMap'] },
+      { t: 'Where SC-FDM adds its two blocks', i: ['QAMMap', 'OFDMSCPrecod (DFT-M)', 'FrameMapper', 'IFFT-N + CP', 'Channel', 'FFT-N', 'ChannelComp', 'OFDMSCDecod (IDFT-M)', 'QAMDecisor'] },
+    ],
+    ex: [
+      {
+        id: 'p1q1', set: 'P1 test · single carrier', n: 'Q1',
+        q: '<p>Analysing tests P1 and P2, justify the changes of the transmitted signal in time and frequency when the carrier is shifted.</p>',
+        a: R`<p>The OFDM symbol is $x[n]=\sum_k a_k e^{j2\pi kn/N}$; with one carrier only one term remains. In P1 the carrier is $k=0$, so $e^{j2\pi\cdot0\cdot n/N}=1$: the transmitted symbol is a constant whose real and imaginary parts are directly the I and Q of the QAM symbol (flat levels in the time plot, no oscillation), and the spectrum is a single sinc lobe centred on $f_c=2100$ MHz. In P2 the grid is shifted 8 subcarriers, so $k=8$: the symbol is $a\,e^{j2\pi8n/N}$, a complex tone that completes exactly 8 cycles in the useful symbol, with amplitude and phase given by $a$. Its frequency is $8\Delta f=8f_M/N=8\cdot7.5\text{ kHz}=60$ kHz, so the spectral lobe moves to 2100.06 MHz. The frame map is the same structure, just on subcarrier 8. Power, constellations and errors are unchanged: shifting a carrier only changes where the energy sits in frequency.</p>` + GL(['Expression of the subcarrier $e^{j2\pi kn/N}$', 'k = 0 → constant = QAM value; k = 8 → 8 cycles', 'Δf = f_M/N = 7.5 kHz → +60 kHz', 'Nothing else changes (power, errors)']),
+      },
+      {
+        id: 'p1q2', set: 'P1 test · single carrier', n: 'Q2',
+        q: '<p>Justify that the power histogram of the transmitted signal in all single-carrier tests (P1–P6), except P4, has basically three levels.</p>',
+        a: R`<p>With one subcarrier, during each symbol $x[n]=a\,e^{j2\pi kn/N}$ and $|x[n]|^2=|a|^2$: a rotating phasor has constant modulus, so the instantaneous power is constant during the whole symbol and equals the power of the QAM point. 16-QAM normalised to unit mean power has points at $\pm0.32$, $\pm0.95$, i.e. three rings: 0.2 (4 inner points), 1.0 (8 middle points) and 1.8 (4 outer points). Hence three bars, the middle one about twice as high, and higher still because the QPSK pilots also have power 1 (≈ 0.21 / 0.57 / 0.21; small deviations because 500 frames is finite). P2 only changes $k$ (still constant envelope); P3 (multipath) and P6 (noise) act on the received signal, not the transmitted one; P5's cyclic prefix is a copy of the same tone. P4 is the exception: its guard prefix transmits zeros for 32 of every 288 samples, adding a bar at power 0.</p>` + GL(['Constant envelope of a single tone → power = |a|²', 'Three rings of 16-QAM with their values / populations', 'Pilots add to the middle level', 'Why P2, P3, P5, P6 don’t change it; P4 adds 0 (guard)']),
+      },
+      {
+        id: 'p1q3', set: 'P1 test · single carrier', n: 'Q3',
+        q: '<p>Looking at the changes in P3 with respect to P2, explain why the compensated QAM constellation in P3 has a significantly higher error.</p>',
+        a: R`<p>P3 replaces the flat one-path channel by 16 paths spread over 32 samples, while there is still no prefix. Each transmitted symbol therefore produces echoes lasting ~32 samples beyond its end, which fall into the first samples of the next symbol. That next symbol carries a different, random QAM value, so the FFT output contains $H_k a_n$ plus a fraction of $a_{n-1}$: inter-symbol interference. Because $a_{n-1}$ is random, the error is random and appears as a cloud around every constellation point. The compensation is ideal (true $H$) and the SNR is 100 dB, so the error is not estimation or noise: it is the ISI caused by a channel longer than the (zero) prefix. The time plot shows the transient at the start of each received symbol and $H(f)$ is no longer flat.</p>` + GL(['Multipath → impulse response of 32 samples', 'No prefix → echoes of previous symbol in the window: ISI', 'Random data → random error cloud', 'Not noise, not estimation (ideal, 100 dB)']),
+      },
+      {
+        id: 'p1q4', set: 'P1 test · single carrier', n: 'Q4',
+        q: '<p>Explain why in P4 the error variability is drastically reduced, but the symbols have some distortion equivalent to a scaling.</p>',
+        a: R`<p>P4 adds a guard prefix of 32 samples (empty, zeros), equal to the channel length. The echoes of the previous symbol now end inside the guard, which the receiver discards, so the ISI disappears and with it the random variability: the compensated points are sharp again. However the guard is empty, so at the beginning of the useful window the echoes of the current symbol are still building up (they would have come from samples that are zero). The window contains a linear convolution, not a circular one: an echo of delay $l$ only contributes over $N-l$ of the $N$ samples. The FFT therefore returns $aH'_k$ with $H'_k\neq H_k$, a fixed complex factor that does not depend on the data. The ideal compensator divides by the true $H_k$, leaving $a\,H'_k/H_k$: every symbol is multiplied by the same constant, so the constellation is scaled (pulled towards the origin, energy lost) and slightly rotated. With one carrier this is only a scaling; with many carriers the missing part would leak into the other carriers as ICI.</p>` + GL(['Guard ≥ channel → previous echoes discarded → no ISI → no randomness', 'Empty guard → window not periodic / linear convolution', 'Deterministic factor H′/H → scaling (and small rotation)', 'Link to ICI with many carriers']),
+      },
+      {
+        id: 'p1q5', set: 'P1 test · single carrier', n: 'Q5',
+        q: '<p>Justify that in P5 the error of the symbols is almost negligible, based on the received OFDM symbols in the time domain.</p>',
+        a: R`<p>In P5 the guard holds a copy of the last 32 samples of the symbol (cyclic prefix), so the transmitted tone is continuous from the start of the prefix to the end of the symbol. In the received time signal the channel transient (≈ 32 samples) and the tail of the previous symbol both fall inside the prefix; after it, the received useful part is a clean sinusoid of constant frequency and amplitude. The FFT window thus contains whole periods of the subcarrier for every echo: the convolution with the channel is circular and the output is exactly $H_k a$. Orthogonality is preserved (no ICI), there is no ISI, and the ideal FEQ divides by exactly $H_k$, so with SNR = 100 dB the compensated constellation is as clean as in P1/P2.</p>` + GL(['CP = copy of the symbol end', 'Transient and previous echoes inside the CP, discarded', 'Window = whole periods → circular convolution → Y = H·X', 'No ISI, no ICI → negligible error']),
+      },
+      {
+        id: 'p1q6', set: 'P1 test · single carrier', n: 'Q6',
+        q: '<p>Analysing the channel frequency response of P3–P5, how do you obtain the twist and attenuation suffered by the received QAM symbols and check it on the received constellation?</p>',
+        a: R`<p>With a cyclic prefix (and approximately in P3–P4) each received symbol on subcarrier $k$ is $Y=H(f_k)\,a$, a complex multiplication: the modulus is multiplied by $|H(f_k)|$ and the phase increased by $\arg H(f_k)$. The used subcarrier is $k=8$ (60 kHz above $f_c$), so I read on the frequency-response figure the modulus (in dB, amplitude factor $10^{\text{dB}/20}$) and the phase at that frequency (guidelines: about −2.3 dB and +65°). The received, uncompensated constellation should be the transmitted 16-QAM rotated by that angle and shrunk by that factor: e.g. the inner point at 45° appears at about 110°, closer to the origin. Since the channel is the same in P3–P5, the rotation is the same; what changes is the spread (ISI in P3) or scaling (P4).</p>` + GL(['Y = H(f_k)·a: modulus × |H|, phase + arg H', 'Read at the used subcarrier k = 8', 'Check one point before/after', 'dB → amplitude conversion stated']),
+      },
+      {
+        id: 'p1q7', set: 'P1 test · single carrier', n: 'Q7',
+        q: '<p>Observe how the compensated constellation changes between P5 and P6 and justify it.</p>',
+        a: R`<p>Only the SNR changes (100 → 20 dB). Each compensated point becomes a round cloud, all of the same size. The ideal estimate still removes the channel rotation and attenuation, but noise is random and independent of the channel, so it cannot be compensated. AWGN has a flat power spectral density, so after the FFT the noise on the subcarrier is complex Gaussian with equal power in I and Q (circular clouds). The FEQ divides the noise by $H_k$; with a single subcarrier that is a single constant, so all symbols see the same noise level. There is no ISI/ICI (CP still present), so the spread is entirely noise; points close to decision boundaries may start to be decided wrongly.</p>` + GL(['Only noise changes', 'Rotation still corrected (ideal), noise not', 'Flat PSD → equal circular clouds', 'Noise scaled by 1/|H_k|, same for all with one carrier']),
+      },
+      {
+        id: 'p1q8', set: 'P1 test · multicarrier', n: 'Q8',
+        q: '<p>Compare the power histogram of MC P1–P2 with that of the single-carrier tests and justify it qualitatively.</p>',
+        a: R`<p>With one carrier the envelope is constant during each symbol, so the histogram only has the 3 (or 4) discrete ring levels of 16-QAM. With 240 used subcarriers, each time sample is the sum of 240 complex exponentials weighted by independent random QAM symbols. They add with random phases: usually partly cancelling, occasionally many in phase. By the central limit theorem the samples are nearly complex Gaussian and the power follows an approximately exponential distribution: a continuous histogram, most values at low and medium power and a long tail of rare high powers. This is why OFDM has a high PAPR (≈ 11.8 dB). The cyclic prefix of P2 doesn’t change it (it repeats samples of the same symbol).</p>` + GL(['1C: constant envelope → discrete levels', 'MC: sum of many random carriers → Gaussian (CLT)', 'Continuous, exponential-like, long tail', 'Consequence: high PAPR']),
+      },
+      {
+        id: 'p1q9', set: 'P1 test · multicarrier', n: 'Q9',
+        q: '<p>Compare the spectrum of the multicarrier tests with that of the single-carrier tests and justify the broadening.</p>',
+        a: R`<p>One subcarrier is a tone of duration $T_S$, so its spectrum is one sinc lobe whose main lobe is $2\Delta f$ wide null to null (15 kHz with $\Delta f=7.5$ kHz in the 1C tests). In the MC tests 20 RBs × 12 = 240 subcarriers are used with $\Delta f=7.68\text{ MHz}/512=15$ kHz; their sincs overlap orthogonally and form a flat block about $240\times15\text{ kHz}=3.6$ MHz wide (≈ 3.65 MHz on the plot), centred on $f_c$. The remaining 272 subcarriers are guard carriers at the edges with nothing transmitted, so the spectrum falls well inside the $N\Delta f=7.68$ MHz band, leaving room for filtering and adjacent channels. The broadening is proportional to the number of used subcarriers.</p>` + GL(['One sinc lobe ≈ 2Δf', 'MC: N_used × Δf = 240 × 15 kHz = 3.6 MHz', 'Guard carriers at the edges', 'Width ∝ used subcarriers']),
+      },
+      {
+        id: 'p1q10', set: 'P1 test · multicarrier', n: 'Q10',
+        q: '<p>Justify why in MC P1, unlike P2, the compensated constellation has many errors although both have SNR = 100 dB. Also explain the difference in the channel estimation error at the pilots.</p>',
+        a: R`<p>Both prefixes are 64 samples, longer than the 16-sample channel, so neither has ISI. The difference is the content of the prefix. In P1 it is empty: the useful window contains a linear convolution with the channel, the subcarriers are not complete sinusoids within the window and lose orthogonality, so each subcarrier receives leakage from the other 239 (ICI). Those carry random data, so the ICI behaves like noise and produces many errors even without real noise. In P2 the cyclic prefix makes the convolution circular: $Y_k=H_kX_k$ exactly, orthogonality is kept and the compensated 16-QAM is perfect. The pilots suffer the same: in P1 $\hat H_p=Y_p/X_p$ includes the ICI and is wrong even at the pilot positions, in P2 it is exact. Besides noise (negligible at 100 dB), the other error source of the estimate is the interpolation between pilots (in frequency and time), plus the ICI in P1.</p>` + GL(['No ISI in either (64 > 16)', 'Guard → loss of orthogonality → ICI (random) → errors', 'Cyclic → circular convolution → exact per-subcarrier gain', 'Pilots also hit by ICI; other error: interpolation']),
+      },
+      {
+        id: 'p1q11', set: 'P1 test · multicarrier', n: 'Q11',
+        q: '<p>Justify the loss of performance (SER/BER) of MC P4 with respect to P3.</p>',
+        a: R`<p>P3 compensates with the true channel (ideal), so its errors come only from noise (SNR 20 dB). P4 compensates with an estimate obtained from the pilots: at each pilot $\hat H_p=Y_p/X_p=H_p+N_p/X_p$, which already contains noise, and at the data positions the channel is interpolated in frequency and time from only 2 pilots per RB, adding interpolation error. Dividing by a wrong $\hat H$ leaves residual rotation and scaling; on subcarriers in deep fades both noise and estimation error are amplified (noise enhancement), producing outliers in the compensated constellation. So SER and BER rise compared with P3, which is the bound for perfect channel knowledge.</p>` + GL(['Ideal = true H vs realistic = from pilots', 'Noise on pilot estimates + interpolation error', 'Wrong FEQ → residual rotation/scaling, outliers in fades', 'BER ↑; P3 is the bound']),
+      },
+      {
+        id: 'p1q12', set: 'P1 test · multicarrier', n: 'Q12',
+        q: '<p>Explain how the channel changes of MC P5 (40 samples, 8 paths, decay 0.1) affect the channel response and why the BER worsens.</p>',
+        a: R`<p>The impulse response becomes longer (16 → 40 samples, 2.1 → 5.2 µs) with more paths and a different power decay: the channel is more dispersive. By time–frequency duality, a longer impulse response means a narrower coherence bandwidth ($B_c\approx1/\tau_C$): $H(f)$ changes faster from one subcarrier to the next, with more and deeper fades. The pilot pattern is unchanged (one pilot every 6 subcarriers, one pilot symbol per RB), so the pilots sample this faster variation too sparsely and the interpolation cannot reproduce the channel between them: the estimate deviates from the true $H(f)$ (visible in the estimation figures). Wrong compensation, amplified in the deep fades, gives SER ≈ 0.18 and BER ≈ 0.06. It is not ISI: the 64-sample cyclic prefix still covers the 40-sample channel.</p>` + GL(['Longer h[n] → narrower coherence bandwidth → faster H(f) variation, deeper fades', 'Same pilot density → undersampling', 'Interpolation error → wrong FEQ → BER ↑', 'CP 64 > 40: not ISI']),
+      },
+      {
+        id: 'p1q13', set: 'P1 test · multicarrier', n: 'Q13',
+        q: '<p>Explain how the change of MC P6 (200 km/h) affects the variation of the channel over time and why the BER worsens.</p>',
+        a: R`<p>The Doppler frequency $f_D=vf_c/c$ grows from ≈ 97 Hz (50 km/h) to ≈ 389 Hz (200 km/h), so the channel varies four times faster in time: coherence time $\approx1/f_D$ drops to ≈ 2.6 ms. The OFDM symbol (75 µs) is still much shorter, so the channel is almost constant within one symbol and the Doppler ICI is small. The problem is tracking: pilots are only in one symbol out of every 7 (one channel sample every ≈ 525 µs), and between pilot symbols the channel now rotates noticeably. Time interpolation can no longer follow it, so the estimate is wrong for the data symbols far from the pilots, compensation fails and SER/BER rise (≈ 0.20 / 0.064). The fix is more pilots in time (P7).</p>` + GL(['f_D = v·f_c/c increases ×4 → faster time variation', 'T_OFDM still ≪ 1/f_D (little ICI)', 'Pilot spacing in time too large → tracking/interpolation error', 'Wrong compensation → BER ↑']),
+      },
+      {
+        id: 'p1q14', set: 'P1 test · multicarrier', n: 'Q14',
+        q: '<p>Justify that the new pilot pattern of MC P7 improves the BER. What does it cost?</p>',
+        a: R`<p>The 9 pilots on subcarriers 2, 6, 10 and symbols 2, 4, 6 sample the channel every 4 subcarriers (60 kHz instead of 90 kHz) and three times per RB in time instead of once. Estimating $H(f,t)$ from pilots is sampling a 2-D function: denser samples in frequency follow the fast frequency variation caused by the long impulse response, and denser samples in time follow the fast Doppler variation at 200 km/h. Interpolation error drops, compensation is accurate, and the BER falls from ≈ 0.064 to ≈ 0.008. The cost is overhead: pilot density rises from 2/84 ≈ 2.4 % to 9/84 ≈ 10.7 %, so fewer resource elements carry data and the bit rate falls. The PAPR is unchanged (≈ 11.8 dB), as it depends on the sum of many carriers, not on which ones are pilots.</p>` + GL(['Pilots = samples of H(f,t)', 'Denser in frequency (delay spread) and in time (Doppler)', 'Smaller interpolation error → BER ↓', 'Cost: pilot density ↑ → bit rate ↓']),
+      },
+      {
+        id: 'p1q15', set: 'P1 test · multicarrier', n: 'Q15',
+        q: '<p>Explain qualitatively why linear interpolation (MC P8) worsens the BER, and why 64-QAM (MC P9) worsens the BER of P7.</p>',
+        a: R`<p><b>P8</b>: between pilots the receiver must guess $H(f,t)$. The true response is a smooth, curved sum of complex exponentials, with sharp bends near fades. Linear interpolation joins pilot values with straight segments and misses the curvature; spline interpolation uses cubic pieces with continuous slope that follow the curve much better. The larger estimation error gives worse compensation and the BER rises (≈ 0.008 → 0.038).</p>
+<p><b>P9</b>: with the same average transmitted power, 64-QAM packs 64 points in the plane, so the distance between neighbours is about half that of 16-QAM and each decision region is smaller. The same noise and the same residual estimation error therefore move symbols across decision boundaries more often: BER ≈ 0.021 vs ≈ 0.008. In exchange each symbol carries 6 bits instead of 4.</p>` + GL(['H(f,t) is smooth and curved; linear misses curvature, spline follows it', 'More estimation error → BER ↑', '64-QAM: smaller distance at same power', 'Same error → more decision errors; rate × 1.5']),
+      },
+      {
+        id: 'p1q16', set: 'P1 test · SC-FDM', n: 'Q16',
+        q: '<p>Explain why the pilot pattern of SC P1 is so different from the OFDM_MC tests and what disadvantages it has.</p>',
+        a: R`<p>In SC-FDM the data symbols of an OFDM symbol are DFT-precoded before mapping: each subcarrier then carries a linear combination of all data symbols, and the receiver must equalise every subcarrier and apply the IDFT to recover them. If pilots were placed on some subcarriers of a data symbol, either they would go through the DFT and be mixed with the data (useless for channel estimation), or inserting them after the DFT would break the single-carrier structure and bring back the OFDM peaks. So the pilots occupy a whole OFDM symbol (symbol 3 of each 5-symbol block, all 6 subcarriers), as in LTE uplink DM-RS. Disadvantages: overhead of 6/30 = 20 % (vs 2.4–10.7 % in MC), so lower data rate; the channel is sampled in time only once per 5 symbols, so it relies on time interpolation and tracks fast channels poorly; and the pilot symbol is a plain OFDM symbol, which with pseudorandom pilots has high peaks (PAPR).</p>` + GL(['DFT precoding mixes all data over all subcarriers', 'Pilots must be a separate whole symbol', 'Overhead 20 %', 'Sparse in time; pilot symbol PAPR']),
+      },
+      {
+        id: 'p1q17', set: 'P1 test · SC-FDM', n: 'Q17',
+        q: '<p>Justify the reduction of PAPR in SC P1 with respect to the OFDM_MC test, explain the differences in the histograms and identify the Zadoff-Chu signal in the transmitted OFDM signal.</p>',
+        a: R`<p>The DFT of size M applied to the data, followed by the IFFT of size N, almost cancel: the transmitted data symbol is an interpolated version of the original QAM sequence, i.e. a single-carrier signal whose envelope follows the constellation points (QPSK: constant power) instead of the sum of hundreds of independent carriers. Its peaks are much lower, so the histogram concentrates around the mean power and high powers are rare, whereas the OFDM histogram is exponential-like with a long tail. The measured PAPR falls only from 11.8 to 11.4 dB because the pseudorandom pilot symbol is not precoded: it is an ordinary OFDM symbol with Gaussian-like peaks, and the PAPR takes the maximum. With Zadoff-Chu pilots (P2) the pilot symbol is recognisable in the time plot as the symbol with constant amplitude whose oscillation frequency increases steadily along the symbol (a chirp), the 3rd of each group of 5.</p>` + GL(['DFT + IFFT → single-carrier-like envelope', 'Histogram concentrated around mean vs long tail', 'Residual peaks from non-precoded pilot symbol', 'ZC = constant-envelope chirp in the pilot symbol']),
+      },
+      {
+        id: 'p1q18', set: 'P1 test · SC-FDM', n: 'Q18',
+        q: '<p>Justify the PAPR difference between SC P1 and SC P2 from the transmitted OFDM signals.</p>',
+        a: R`<p>The only change is the pilot sequence. In P1 the pilots are pseudorandom QPSK symbols on 240 subcarriers: their IFFT is a sum of many random carriers, so the pilot symbol shows large, irregular peaks like any OFDM symbol, and these peaks set the maximum power. In P2 the pilots are a Zadoff-Chu sequence, a CAZAC sequence (constant amplitude, zero autocorrelation) whose transform also has constant amplitude: the pilot symbol in time is a chirp of constant envelope with no peaks. The data symbols were already smooth thanks to the precoding, so the whole signal now has low peaks and the PAPR drops from 11.4 to 8.1 dB; the histogram becomes concentrated around the mean with very few high values.</p>` + GL(['Pseudorandom pilot symbol = OFDM peaks', 'ZC = CAZAC → constant envelope chirp', 'Data already smooth (precoding)', 'PAPR 11.4 → 8.1 dB, histogram narrower']),
+      },
+      {
+        id: 'p1q19', set: 'P1 test · SC-FDM', n: 'Q19',
+        q: '<p>Justify the PAPR increase of SC P3 (64-QAM) with respect to SC P2 (QPSK) and the differences in their histograms (number, position and height of the maxima).</p>',
+        a: R`<p>Because SC-FDM behaves like a single carrier, the envelope of the data follows the amplitudes of the constellation points. QPSK points all have the same power (peak/mean 0 dB), so in P2 the histogram has few maxima (about 3) clustered around the mean power: the main one at the QPSK power and smaller ones from samples between consecutive symbols. 64-QAM points lie on 9 rings with powers from about 0.05 to 2.3 times the mean (peak/mean ≈ 3.7 dB), so in P3 the histogram shows many maxima (about 8–9), roughly one per ring, spread over a much wider range of powers, with heights given by how many points share each ring (the populated rings near the mean are the tallest). The outer ring and its interpolation overshoots raise the peak power, so the PAPR increases from 8.1 to 8.8 dB, still much lower than plain OFDM (≈ 11.8 dB) despite 16 times more points.</p>` + GL(['SC envelope follows the constellation', 'QPSK: one power level → few maxima near the mean', '64-QAM: 9 power rings → ~8–9 maxima, wide range', 'Higher peak/mean → PAPR ↑ (still < OFDM)']),
+      },
+      {
+        id: 'p1q20', set: 'P1 test · SC-FDM', n: 'Q20',
+        q: '<p>Compare the BER and the pilot density of OFDM_MC_P7 and OFDM_SC_P3 and justify the differences.</p>',
+        a: R`<p>Pilot density: MC P7 has 9 pilots in 12 × 7 = 84 REs (≈ 10.7 %); SC P3 has 6 in 6 × 5 = 30 REs (20 %), because SC-FDM pilots must occupy whole OFDM symbols. For the BER the conditions differ, so justify with each factor: SC P3 uses 64-QAM (smaller decision regions → worse) but SNR 30 dB instead of 20 dB and the milder channel of Table 3 (50 km/h, 16 samples) instead of 200 km/h and 40 samples (both → better); its pilots cover every subcarrier, so there is no frequency interpolation error, only time interpolation over 5 symbols, which is enough at 50 km/h. On the other hand, the IDFT at the SC receiver spreads the noise enhanced on faded subcarriers over all the symbols of that OFDM symbol. Quote your measured BERs and attribute the difference mainly to SNR/channel conditions versus modulation order.</p>` + GL(['Densities 10.7 % vs 20 % and why', 'List of differing conditions (QAM, SNR, speed, delay spread)', 'Pilot coverage: all subcarriers vs every 4', 'SC noise spreading by IDFT']),
+      },
+      {
+        id: 'p1q21', set: 'P1 test · channel theory', n: 'Q21',
+        q: '<p>Relate the impulse response of the channel to its frequency response. When is $H(f)$ flat and when does it vary quickly with frequency? What changes when the terminal moves?</p>',
+        a: R`<p>$H(f)$ is the Fourier transform of $h(\tau)=\sum_i a_i\delta(\tau-\tau_i)$: $H(f)=\sum_i a_ie^{-j2\pi f\tau_i}$. With a single path (1C P1–P2) it is a constant: flat modulus and phase, so all frequencies get the same gain and rotation. With several delayed paths, the phasors rotate at different rates with frequency and interfere, so $|H(f)|$ ripples with fades; the longer the impulse response (delay spread $\tau_C$), the faster the variation: coherence bandwidth $B_c\approx1/\tau_C$. If $B_c$ is much larger than a subcarrier, each subcarrier sees a flat gain, which is why OFDM uses narrow subcarriers. When the terminal moves, each path gets a Doppler shift and its phase changes with time, so $H(f,t)$ varies in time at a rate given by $f_D=vf_c/c$ (coherence time ≈ $1/f_D$). Design rule: $\tau_C\ll T_\text{OFDM}\ll1/f_D$, and pilots dense enough in frequency (vs $B_c$) and time (vs $1/f_D$).</p>` + GL(['H(f) = FT of h; one path → flat', 'Multipath → frequency selectivity, B_c ≈ 1/τ_C', 'Movement → Doppler → time variation, T_c ≈ 1/f_D', 'τ_C ≪ T ≪ 1/f_D; pilot density']),
+      },
+      {
+        id: 'p1q22', set: 'P1 test · channel theory', n: 'Q22',
+        q: '<p>Why must the cyclic prefix be at least as long as the channel impulse response, and why is a cyclic copy better than an empty guard? What does it cost?</p>',
+        a: R`<p>A channel of length $\tau_C$ smears every symbol over an extra $\tau_C$. If the prefix is shorter, the tail of the previous symbol enters the FFT window of the next one (ISI) and the window is not periodic (ICI). With a prefix of length $\ge\tau_C$ the previous echoes end inside it and are discarded (no ISI). If the prefix is empty, the start of the window still lacks the echoes of the current symbol: the window holds a linear convolution, subcarriers are not whole periods, orthogonality breaks and ICI appears (1C P4 scaling, MC P1 errors). If it is a copy of the end of the symbol, every subcarrier is periodic over prefix + symbol, the window holds whole periods, the convolution is circular and each subcarrier is just multiplied by $H_k$: no ISI and no ICI, and a one-tap FEQ. The cost is efficiency: $\eta=N/(N+E)$ (88.9 % with 512 and 64), i.e. time and energy spent on a copy that carries no new information.</p>` + GL(['T_G ≥ τ_C to absorb echoes (ISI)', 'Empty guard: ISI only, ICI remains', 'Cyclic: circular convolution, Y = H·X, one-tap FEQ', 'Cost η = N/(N+E)']),
+      },
+    ],
+  });
+
   Cuaderno.register({
     id: 'rat', title: 'Tecnologías de Acceso Radio',
-    groups: { curso: 'La asignatura', bases: 'Bases', temas: 'Capítulos' },
+    groups: { curso: 'La asignatura', practicas: 'Prácticas', bases: 'Bases', temas: 'Capítulos' },
     topics: T,
   });
 })();
