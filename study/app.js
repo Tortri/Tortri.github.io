@@ -206,7 +206,7 @@
     return new Promise((res, rej) => {
       (waiting[id] = waiting[id] || []).push(res);
       if (!$('script[data-subj="' + id + '"]')) {
-        const sc = h('script', { src: meta.file, 'data-subj': id });
+        const sc = h('script', { src: meta.file + '?v=' + Date.now().toString(36).slice(0, -4), 'data-subj': id });
         sc.onerror = () => rej(new Error('No se pudo cargar ' + meta.file));
         document.head.append(sc);
       }
