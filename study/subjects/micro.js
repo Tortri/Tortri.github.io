@@ -3,8 +3,9 @@
    El esquema de cada tema está explicado al principio de subjects/mates.js.
    Fuentes: diapositivas de la asignatura, curso 2026-27 (Prof.ª Silvana T.
    Tapia Paniagua): Tema 1 (1.ª y 2.ª parte y dominios suplementario), Tema 2
-   y Lección 3 (I a IV). Las erratas detectadas en las diapositivas se señalan
-   con un aviso «Ojo».
+   y Lección 3 (I a IV); Tema 5 (metabolismo y ciclos biogeoquímicos), Tema 6
+   (Prof. Miguel Ángel Rodríguez González), Tema 7.1, Tema 8, Tema 9 y Temas
+   10-11. Las erratas detectadas en las diapositivas se señalan con un aviso «Ojo».
    ========================================================================= */
 (function () {
   'use strict';
@@ -1986,6 +1987,2442 @@ Microambiente :: el hábitat de un microorganismo, donde ocupa su nicho
   });
 
   /* ===================================================================== */
+  /*  TEMA 5 (I) · METABOLISMO Y OBTENCIÓN DE ENERGÍA                       */
+  /* ===================================================================== */
+  T.push({
+    id: 'metabolismo', group: 't5', title: 'Tema 5 (I) · Metabolismo y obtención de energía', short: '5.I · Metabolismo',
+    src: 'Diapositivas del Tema 5 «Metabolismo y obtención de energía en microorganismos» (Prof.ª Silvana T. Tapia)',
+    intro: R`Qué necesita una bacteria (carbono, energía, electrones), cómo se <strong>nombra un tipo metabólico</strong> (foto/quimio · lito/organo · auto/hetero), las tres formas de hacer <strong>ATP</strong>, el <strong>potencial redox</strong> y la torre de electrones, y cómo obtienen energía quimiolitótrofos, quimioorganótrofos (fermentación, respiración aerobia y anaerobia) y fotótrofos.`,
+    sheet: R`
+# Por qué importa
+- El metabolismo microbiano **mueve los ciclos de materia**: suelos, depuración de aguas, gases (CO₂, N₂O, CH₄), fertilidad, biorremediación
+- **Anabolismo**: construir moléculas complejas · **catabolismo**: romperlas
+# Lo que necesita una bacteria
+- Fuente de **carbono** (biomasa) · de **energía** (ATP) · de **electrones** (poder reductor NADH/NADPH) · agua, N, P, S
+| Pregunta | Prefijo |
+|---|---|
+| ¿Energía? | **foto-** (luz) · **quimio-** (reacciones químicas) |
+| ¿Electrones? | **lito-** (inorgánicos: H₂O, H₂S, H₂, NH₃, Fe²⁺) · **organo-** (orgánicos) |
+| ¿Carbono? | **auto-** (CO₂) · **hetero-** (orgánico) |
+? Se escribe en ese orden: energía + electrones + carbono + «-trofo» → **quimio-organo-hetero-trofo** (*E. coli*)
+# Tres formas de hacer ATP
+- **Fosforilación a nivel de sustrato**: directa, en glucólisis y fermentación
+- **Fosforilación oxidativa**: cadena de transporte de e⁻ → gradiente de H⁺ → **ATP sintasa** (respiración aerobia y anaerobia)
+- **Fotofosforilación**: la luz crea el gradiente de H⁺
+# Potencial redox
+- Oxidarse = **perder** e⁻ · reducirse = **ganar** e⁻ (siempre acopladas)
+- Torre de electrones: arriba E₀′ **negativo** (cede e⁻) · abajo **positivo** (acepta e⁻) · ½O₂/H₂O = **+0,82 V**
+- Más diferencia donador-aceptor → **más energía** (glucosa → O₂: 30–32 ATP)
+- **Transporte inverso de e⁻**: si el donador (Fe²⁺, S reducido) no reduce NAD⁺, gastan gradiente de H⁺ para fabricar NADH
+# Quimioorganótrofos: tres vías
+| Vía | Aceptor final | ATP por |
+|---|---|---|
+| **Fermentación** | Orgánico (del propio sustrato) | Sustrato; poco ATP; sin cadena |
+| **Respiración aerobia** | **O₂** | Oxidativa; mucho ATP |
+| **Respiración anaerobia** | NO₃⁻, SO₄²⁻, Fe³⁺, fumarato, TMAO | Oxidativa |
+- Fermentaciones: láctica · alcohólica (etanol + CO₂) · ácido-mixta · 2,3-butanodiólica · propiónica · butírica · ABE (acetona-butanol-etanol) · **Stickland** (pares de aminoácidos)
+| Aceptor | Producto | Proceso |
+|---|---|---|
+| NO₃⁻ | N₂ | **Desnitrificación** (pierde N) |
+| NO₃⁻ | NH₄⁺ | **DNRA** (conserva N) |
+| SO₄²⁻ | H₂S | Sulfatorreducción |
+| Fe³⁺ | Fe²⁺ | Reducción de hierro |
+# Fotótrofos
+- Pigmentos: **clorofilas** (oxigénica) · **bacterioclorofilas** (anoxigénica) · **carotenoides** (captan y protegen)
+- Dónde: cromatóforos (bacterias rojas) · tilacoides (cianobacterias) · **clorosomas** (bacterias verdes; luz débil; Bchl c, d, e) · cloroplastos
+- **Cíclica**: e⁻ vuelven al centro de reacción → solo ATP · **no cíclica**: donador externo (H₂O, H₂S) → ATP + NADPH
+- **Oxigénica**: dona H₂O, libera O₂ (cianobacterias) · **anoxigénica**: dona H₂S/H₂, sin O₂ (bacterias verdes y púrpuras del azufre)
+- Columna de agua: arriba cianobacterias (luz + O₂) · zona iluminada sin O₂: púrpuras y verdes del azufre · fondo oscuro: anaerobios no fotótrofos
+`,
+    theory: [
+      { t: 'Por qué estudiar el metabolismo microbiano', h: R`
+<p><strong>Metabolismo:</strong> el conjunto de reacciones químicas de la célula. <strong>Anabolismo:</strong> síntesis de moléculas orgánicas complejas a partir de otras sencillas. <strong>Catabolismo:</strong> rotura de moléculas complejas en otras sencillas.</p>
+<div class="eco"><p>El metabolismo microbiano <strong>mueve los ciclos de materia</strong>: transforma la materia orgánica y recicla nutrientes en los suelos, depura las aguas (y consume oxígeno o provoca eutrofización), emite o consume gases como CO₂, N₂O y CH₄ (cambio climático), controla la fertilidad y el nitrógeno disponible en agricultura y degrada contaminantes (biorremediación).</p></div>` },
+      { t: 'Qué necesita una bacteria y cómo se nombra', h: R`
+<p>Toda bacteria necesita:</p>
+<ol>
+<li>Una fuente de <strong>carbono</strong> para fabricar materia celular (biomasa).</li>
+<li>Una fuente de <strong>energía</strong> (para hacer ATP).</li>
+<li>Una fuente de <strong>electrones</strong> (para el ATP en la respiración y para el poder reductor NADH/NADPH de la biosíntesis).</li>
+<li><strong>Agua</strong> y otros elementos: nitrógeno, fósforo, azufre…</li>
+</ol>
+<figure class="fig"><svg class="wide" viewBox="0 0 680 190" role="img" aria-label="Tres preguntas para nombrar un tipo metabólico: la fuente de energía (luz: foto; reacciones químicas: quimio), la fuente de electrones (inorgánica: lito; orgánica: organo) y la fuente de carbono (CO2: auto; orgánica: hetero); se juntan en ese orden y se añade -trofo">
+${ARW}
+<g font-size="14" fill="currentColor" text-anchor="middle">
+<rect x="20" y="20" width="190" height="44" rx="9" class="fl1" fill-opacity=".25"/><text x="115" y="47" font-weight="700">1 · Energía</text>
+<rect x="245" y="20" width="190" height="44" rx="9" class="fl2" fill-opacity=".25"/><text x="340" y="47" font-weight="700">2 · Electrones</text>
+<rect x="470" y="20" width="190" height="44" rx="9" class="fl3" fill-opacity=".25"/><text x="565" y="47" font-weight="700">3 · Carbono</text>
+<text x="115" y="92">luz → <tspan font-weight="700">foto-</tspan></text><text x="115" y="116">química → <tspan font-weight="700">quimio-</tspan></text>
+<text x="340" y="92">inorgánicos → <tspan font-weight="700">lito-</tspan></text><text x="340" y="116">orgánicos → <tspan font-weight="700">organo-</tspan></text>
+<text x="565" y="92">CO₂ → <tspan font-weight="700">auto-</tspan></text><text x="565" y="116">orgánico → <tspan font-weight="700">hetero-</tspan></text>
+<text x="340" y="168" font-size="16">quimio + organo + hetero + trofo = <tspan font-weight="700" class="flac">quimioorganoheterótrofo</tspan> (E. coli)</text>
+</g>
+</svg><figcaption>Las tres preguntas, siempre en el mismo orden, dan el nombre del tipo metabólico.</figcaption></figure>
+<h3>Según la fuente de energía</h3>
+<ul>
+<li><strong>Fotótrofos:</strong> energía de la <strong>luz</strong>, captada con pigmentos. Fotoorganótrofos (donadores orgánicos; algunas bacterias púrpuras no del azufre) y fotolitótrofos (donadores inorgánicos: H₂O, H₂S, H₂; cianobacterias y bacterias verdes del azufre).</li>
+<li><strong>Quimiótrofos:</strong> energía de <strong>reacciones químicas</strong>, normalmente oxidaciones. Quimioorganótrofos (donadores orgánicos, como la glucosa) y quimiolitótrofos (donadores inorgánicos: NH₃, H₂S, H₂, Fe²⁺).</li>
+</ul>
+<h3>Según la fuente de carbono</h3>
+<ul>
+<li><strong>Autótrofos:</strong> usan <strong>CO₂</strong>, lo fijan y lo convierten en compuestos orgánicos.</li>
+<li><strong>Heterótrofos:</strong> usan compuestos orgánicos ya hechos (glucosa, ácidos orgánicos, aminoácidos).</li>
+</ul>
+<h3>Las ocho combinaciones</h3>
+<div class="tw"><table class="t"><thead><tr><th>Combinación</th><th>Ejemplos</th><th>Frecuencia</th></tr></thead><tbody>
+<tr><td>Fotolitoautótrofo</td><td>Cianobacterias (<em>Anabaena</em>, <em>Prochlorococcus</em>), <em>Chlorobaculum tepidum</em></td><td>Habitual</td></tr>
+<tr><td>Fotolitoheterótrofo</td><td>Algunas bacterias púrpuras del azufre (Chromatiaceae)</td><td>Menos habitual</td></tr>
+<tr><td>Fotoorganoautótrofo</td><td>Algunas bacterias púrpuras que fijan CO₂</td><td>Muy poco documentado</td></tr>
+<tr><td>Fotoorganoheterótrofo</td><td><em>Rhodobacter sphaeroides</em>, <em>Rhodopseudomonas palustris</em></td><td>Habitual</td></tr>
+<tr><td>Quimiolitoautótrofo</td><td><em>Nitrosomonas europaea</em>, <em>Nitrobacter</em>, <em>Acidithiobacillus ferrooxidans</em></td><td>Habitual</td></tr>
+<tr><td>Quimiolitoheterótrofo</td><td><em>Ruegeria</em> (antes <em>Silicibacter</em>) <em>pomeroyi</em>, algunas <em>Beggiatoa</em></td><td>Menos habitual</td></tr>
+<tr><td>Quimioorganoautótrofo</td><td>Arqueas anaerobias oxidantes de metano (ANME)</td><td>Muy poco frecuente</td></tr>
+<tr><td>Quimioorganoheterótrofo</td><td><em>Escherichia coli</em>, <em>Bacillus subtilis</em>, <em>Lactobacillus</em></td><td>Muy habitual</td></tr>
+</tbody></table></div>
+<div class="ej"><p><em>E. coli</em> usa la glucosa como fuente de <strong>carbono</strong> (para sus componentes), de <strong>electrones</strong> y de <strong>energía</strong> (al oxidarla): es <strong>quimioorganoheterótrofa</strong>.</p></div>` },
+      { t: 'Las tres formas de hacer ATP', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Mecanismo</th><th>Cómo</th><th>Cuándo</th></tr></thead><tbody>
+<tr><td><strong>Fosforilación a nivel de sustrato</strong></td><td>El ATP se forma directamente en ciertas reacciones</td><td>Glucólisis, fermentación</td></tr>
+<tr><td><strong>Fosforilación oxidativa</strong></td><td>Una cadena de transporte de electrones crea un gradiente de protones que usa la <strong>ATP sintasa</strong></td><td>Respiración aerobia y anaerobia</td></tr>
+<tr><td><strong>Fotofosforilación</strong></td><td>La energía de la luz crea el gradiente de protones</td><td>Fotosíntesis</td></tr>
+</tbody></table></div>` },
+      { t: 'Potencial redox y torre de electrones', h: R`
+<p>La <strong>fuente de electrones</strong> (donador) es la sustancia, orgánica o inorgánica, que aporta electrones a las reacciones. La que cede electrones <strong>se oxida</strong>; la que los recibe <strong>se reduce</strong>. Las dos reacciones van siempre acopladas.</p>
+<p>El <strong>potencial redox (Eh)</strong> indica la tendencia de un medio a aceptar o ceder electrones. Un <strong>par redox</strong> es la misma sustancia en su forma oxidada y reducida (NAD⁺ + 2 e⁻ + H⁺ ⇌ NADH): no son dos sustancias que reaccionen entre sí.</p>
+<figure class="fig"><svg viewBox="0 0 520 330" role="img" aria-label="Torre de electrones: arriba los pares de potencial más negativo, que ceden electrones (CO2/glucosa, 2H+/H2, NAD+/NADH); abajo los más positivos, que los aceptan (fumarato/succinato, nitrato/nitrito, Fe3+/Fe2+, medio O2/H2O a +0,82 V). Los electrones bajan, y cuanto más bajan, más energía liberan">
+${ARW}
+<g font-size="13" fill="currentColor">
+<rect x="60" y="20" width="300" height="290" rx="10" class="flsurf2" stroke="currentColor" stroke-width="1"/>
+<text x="210" y="46" text-anchor="middle">CO₂ / glucosa</text>
+<text x="210" y="78" text-anchor="middle">2 H⁺ / H₂</text>
+<text x="210" y="110" text-anchor="middle">NAD⁺ / NADH</text>
+<text x="210" y="142" text-anchor="middle">piruvato / lactato</text>
+<text x="210" y="174" text-anchor="middle">fumarato / succinato</text>
+<text x="210" y="206" text-anchor="middle">NO₃⁻ / NO₂⁻</text>
+<text x="210" y="238" text-anchor="middle">Fe³⁺ / Fe²⁺</text>
+<text x="210" y="280" text-anchor="middle" font-weight="700">½ O₂ / H₂O (+0,82 V)</text>
+<line x1="400" y1="40" x2="400" y2="285" stroke="currentColor" stroke-width="3" marker-end="url(#mah)" class="stac"/>
+<text x="412" y="50">E₀′ negativo:</text><text x="412" y="66">cede e⁻</text>
+<text x="412" y="250">E₀′ positivo:</text><text x="412" y="266">acepta e⁻</text>
+<text x="412" y="160">los e⁻</text><text x="412" y="176">«caen»</text>
+</g>
+</svg><figcaption>Los pares redox ordenados por potencial: los electrones van de arriba (donadores) hacia abajo (aceptores).</figcaption></figure>
+<ul>
+<li>Arriba: potenciales <strong>más negativos</strong> → más tendencia a <strong>ceder</strong> electrones.</li>
+<li>Abajo: potenciales <strong>más positivos</strong> → más tendencia a <strong>aceptar</strong> electrones.</li>
+<li>Los electrones van del par de menor potencial al de mayor; <strong>cuanto más «caen», más energía liberan</strong>. En la respiración aerobia el NADH cede electrones al O₂, que pasa a H₂O; de la glucosa al O₂ hay tanta diferencia que se sacan <strong>30–32 ATP por glucosa</strong>.</li>
+</ul>
+<div class="mnemo"><p>La torre es una <strong>cascada</strong>: el agua (los electrones) cae de arriba abajo y mueve el molino (la ATP sintasa). Cuanto más alto el salto, más energía.</p></div>
+<h3>Transporte inverso de electrones</h3>
+<p>Algunos microorganismos usan donadores inorgánicos (H₂S, azufre reducido, Fe²⁺) que dan energía al oxidarse pero <strong>no tienen un potencial lo bastante negativo para reducir el NAD⁺</strong>. Para obtener NADH (poder reductor para la biosíntesis) mandan electrones «cuesta arriba» gastando energía del gradiente de protones: <strong>transporte inverso de electrones</strong>.</p>
+<div class="eco"><p>Estos microorganismos participan en los ciclos del azufre, el hierro y el nitrógeno.</p></div>` },
+      { t: 'Quimiolitótrofos', h: R`
+<ul>
+<li><strong>Energía y electrones:</strong> compuestos inorgánicos (H₂, H₂S, NH₃, Fe²⁺) que se oxidan.</li>
+<li><strong>ATP:</strong> los electrones pasan por una cadena de transporte → gradiente de protones → fosforilación oxidativa.</li>
+<li><strong>Aceptor final:</strong> O₂ (respiración aerobia) u otro (anaerobia).</li>
+<li><strong>Poder reductor:</strong> parte de los electrones forma NADH/NADPH, directamente o por <strong>transporte inverso</strong> (con gasto de energía).</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th>Tipo</th><th>Ejemplos</th><th>Carbono</th><th>Electrones</th></tr></thead><tbody>
+<tr><td>Quimiolitoautótrofas</td><td><em>Nitrosomonas</em>, <em>Nitrobacter</em>, <em>Acidithiobacillus ferrooxidans</em></td><td>CO₂</td><td>NH₃, NO₂⁻ o Fe²⁺</td></tr>
+<tr><td>Quimiolitoheterótrofas</td><td><em>Paracoccus pantotrophus</em>, <em>Cupriavidus necator</em> (en ciertas condiciones)</td><td>Orgánico</td><td>H₂ u otros inorgánicos</td></tr>
+</tbody></table></div>
+<div class="eco"><p>Participan en los ciclos del <strong>nitrógeno, azufre e hierro</strong> y en las transformaciones del hidrógeno; las autótrofas además <strong>fijan CO₂</strong> (ciclo del carbono).</p></div>` },
+      { t: 'Quimioorganótrofos: fermentación y respiración', h: R`
+<p>Usan compuestos orgánicos (azúcares como la glucosa; ácidos orgánicos como acetato, lactato y succinato; alcoholes como etanol y metanol; ácidos grasos y aminoácidos) como fuente de energía y de electrones. El NADH participa sobre todo en el metabolismo energético y el NADPH en la biosíntesis. Casi todos son <strong>quimioorganoheterótrofos</strong> (los más habituales); los quimioorganoautótrofos son raros.</p>
+<p>La glucosa se degrada por distintas rutas que dan ATP, poder reductor y precursores; el <strong>piruvato</strong> resultante puede ir a <strong>fermentación</strong> o a <strong>respiración</strong>.</p>
+<h3>Fermentación</h3>
+<ul>
+<li><strong>Oxidación parcial</strong> de compuestos orgánicos.</li>
+<li>Poco ATP, solo por <strong>fosforilación a nivel de sustrato</strong>: <strong>no hay cadena transportadora</strong>.</li>
+<li>Aceptor de electrones: una <strong>molécula orgánica</strong> derivada del propio sustrato.</li>
+<li>El NADH se reoxida a NAD⁺ para que la glucólisis pueda seguir.</li>
+<li>No necesita O₂ (algunos fermentan aunque lo haya).</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th>Fermentación</th><th>Sustrato</th><th>Productos</th></tr></thead><tbody>
+<tr><td>Láctica</td><td>Glucosa</td><td>Ácido láctico</td></tr>
+<tr><td>Alcohólica</td><td>Glucosa</td><td>Etanol + CO₂</td></tr>
+<tr><td>Ácido-mixta</td><td>Glucosa</td><td>Ácidos láctico, acético, succínico y fórmico; etanol, CO₂ y H₂</td></tr>
+<tr><td>2,3-butanodiólica</td><td>Glucosa</td><td>2,3-butanodiol, CO₂ y otros</td></tr>
+<tr><td>Propiónica</td><td>Lactato o azúcares</td><td>Ácido propiónico, ácido acético y CO₂</td></tr>
+<tr><td>Butírica</td><td>Glucosa</td><td>Ácido butírico, ácido acético, CO₂ y H₂</td></tr>
+<tr><td>Acetona-butanol (ABE)</td><td>Glucosa</td><td>Butanol, acetona y etanol</td></tr>
+<tr><td>Reacción de Stickland</td><td>Pares de aminoácidos (alanina → glicina)</td><td>Ácidos orgánicos, NH₃ y, según el caso, CO₂</td></tr>
+</tbody></table></div>
+<h3>Respiración aerobia</h3>
+<p><strong>Oxidación completa</strong> de la materia orgánica con <strong>O₂ como aceptor final</strong>: glucólisis → oxidación del piruvato → ciclo de Krebs → cadena respiratoria y fosforilación oxidativa.</p>
+<h3>Respiración anaerobia</h3>
+<p>Las mismas etapas pero con un <strong>aceptor final distinto del O₂</strong>; también hace ATP por fosforilación oxidativa (en general menos que la aerobia y más que la fermentación).</p>
+<div class="tw"><table class="t"><thead><tr><th>Aceptor</th><th>Producto</th><th>Proceso</th><th>Importancia ambiental</th></tr></thead><tbody>
+<tr><td>Nitrato (NO₃⁻)</td><td>N₂ (vía NO₂⁻, NO y N₂O)</td><td><strong>Desnitrificación</strong></td><td>Elimina nitrógeno de suelos y aguas</td></tr>
+<tr><td>Nitrato (NO₃⁻)</td><td>Amonio (NH₄⁺)</td><td><strong>DNRA</strong> (reducción desasimilatoria de nitrato a amonio)</td><td>Conserva el nitrógeno disponible en el ecosistema</td></tr>
+<tr><td>Sulfato (SO₄²⁻)</td><td>Sulfuro (H₂S/HS⁻)</td><td>Reducción de sulfato</td><td>Ciclo del azufre, sobre todo en sedimentos anóxicos</td></tr>
+<tr><td>Hierro férrico (Fe³⁺)</td><td>Hierro ferroso (Fe²⁺)</td><td>Reducción de hierro</td><td>Transforma minerales; movilidad de nutrientes y contaminantes</td></tr>
+<tr><td>Fumarato</td><td>Succinato</td><td>Reducción de fumarato</td><td>Respiración anaerobia con un aceptor orgánico</td></tr>
+<tr><td>Óxido de trimetilamina (TMAO)</td><td>Trimetilamina (TMA)</td><td>Reducción de TMAO</td><td>Alternativa en ciertos microorganismos</td></tr>
+</tbody></table></div>
+<div class="key"><p>Para distinguirlas, mira <strong>quién recoge los electrones al final</strong>: una molécula orgánica del propio sustrato → fermentación; O₂ → respiración aerobia; otro compuesto (NO₃⁻, SO₄²⁻, Fe³⁺…) → respiración anaerobia. Y solo las respiraciones tienen cadena de transporte.</p></div>` },
+      { t: 'Fotótrofos', h: R`
+<p>Usan la <strong>luz</strong> como fuente de energía: los pigmentos captan la luz, la luz impulsa el transporte de electrones, se forma un gradiente de protones y la ATP sintasa hace ATP (<strong>fotofosforilación</strong>).</p>
+<h3>Pigmentos</h3>
+<ul>
+<li><strong>Clorofilas:</strong> típicas de la fotosíntesis oxigénica.</li>
+<li><strong>Bacterioclorofilas:</strong> en muchas bacterias fotosintéticas anoxigénicas.</li>
+<li><strong>Carotenoides:</strong> ayudan a captar luz y protegen del daño fotooxidativo.</li>
+</ul>
+<p>Cada pigmento aprovecha longitudes de onda distintas, y se organizan en complejos fotosintéticos.</p>
+<h3>Dónde están los pigmentos</h3>
+<ul>
+<li>Membranas fotosintéticas: <strong>cromatóforos o lamelas</strong> (bacterias rojas) y <strong>tilacoides</strong> (cianobacterias).</li>
+<li><strong>Clorosomas:</strong> en bacterias verdes del azufre y verdes no del azufre; unidos a la membrana sin mediación de proteínas; con bacterioclorofila c, d o e; captan <strong>luz de baja intensidad</strong>.</li>
+<li><strong>Cloroplastos:</strong> en eucariotas.</li>
+</ul>
+<h3>Fotofosforilación cíclica y no cíclica</h3>
+<div class="tw"><table class="t"><thead><tr><th></th><th>Cíclica</th><th>No cíclica (acíclica)</th></tr></thead><tbody>
+<tr><td>Electrones</td><td>Vuelven al centro de reacción</td><td>No vuelven: hay que reponerlos con un donador externo (H₂O, H₂S)</td></tr>
+<tr><td>Produce</td><td>Solo ATP (sin poder reductor neto)</td><td>ATP y poder reductor (NADPH)</td></tr>
+</tbody></table></div>
+<h3>Fotoautótrofos y fotoheterótrofos</h3>
+<ul>
+<li><strong>Fotoautótrofos:</strong> luz + CO₂; necesitan poder reductor para fijar el CO₂. Ej.: cianobacterias y bacterias verdes del azufre.</li>
+<li><strong>Fotoheterótrofos:</strong> luz + carbono orgánico; muchos hacen fotosíntesis anoxigénica. Ej.: algunas bacterias púrpuras no del azufre y heliobacterias; transforman materia orgánica en aguas iluminadas con poco O₂.</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th></th><th>Oxigénica</th><th>Anoxigénica</th></tr></thead><tbody>
+<tr><td>Energía</td><td>Luz</td><td>Luz</td></tr>
+<tr><td>Donador de electrones</td><td><strong>H₂O</strong></td><td><strong>H₂S</strong>, H₂ u otros</td></tr>
+<tr><td>¿Libera O₂?</td><td>Sí</td><td>No</td></tr>
+<tr><td>Ejemplo</td><td>Cianobacterias</td><td>Bacterias verdes y púrpuras del azufre</td></tr>
+</tbody></table></div>
+<div class="tw"><table class="t"><thead><tr><th>Grupo</th><th>Características</th><th>Importancia ambiental</th></tr></thead><tbody>
+<tr><td>Cianobacterias</td><td>Fotosíntesis oxigénica</td><td>Producción primaria y liberación de O₂</td></tr>
+<tr><td>Bacterias púrpuras del azufre</td><td>Anoxigénica; usan azufre reducido</td><td>Ciclo del azufre</td></tr>
+<tr><td>Bacterias verdes del azufre</td><td>Anoxigénica; adaptadas a luz débil</td><td>Producción primaria en zonas iluminadas sin O₂</td></tr>
+<tr><td>Bacterias púrpuras no del azufre</td><td>Muchas fotoheterótrofas</td><td>Transformación de materia orgánica</td></tr>
+</tbody></table></div>
+<h3>Distribución en una columna de agua</h3>
+<figure class="fig"><svg viewBox="0 0 520 260" role="img" aria-label="Columna de agua en tres capas: arriba, con luz y oxígeno, cianobacterias; en medio, con luz pero sin oxígeno y con H2S, bacterias púrpuras y verdes del azufre; abajo, oscuro y anóxico, anaerobios no fotótrofos">
+<rect x="20" y="20" width="300" height="70" class="fl2" fill-opacity=".25"/><rect x="20" y="90" width="300" height="80" class="fl3" fill-opacity=".3"/><rect x="20" y="170" width="300" height="70" class="flsurf2"/>
+<g font-size="13" fill="currentColor">
+<text x="170" y="50" text-anchor="middle" font-weight="700">Cianobacterias</text><text x="170" y="70" text-anchor="middle">mucha luz y O₂</text>
+<text x="170" y="122" text-anchor="middle" font-weight="700">Bacterias púrpuras y verdes del azufre</text><text x="170" y="142" text-anchor="middle">luz, sin O₂, con H₂S</text>
+<text x="170" y="200" text-anchor="middle" font-weight="700">Anaerobios no fotótrofos</text><text x="170" y="220" text-anchor="middle">sin luz ni O₂</text>
+<text x="340" y="40">↓ luz</text><text x="340" y="60">↓ O₂</text><text x="340" y="232">↑ H₂S</text>
+</g>
+</svg><figcaption>Cada grupo se sitúa según la luz, el oxígeno y los donadores de electrones disponibles.</figcaption></figure>
+<div class="eco"><p><strong>Importancia de la fototrofía:</strong> producción primaria (materia orgánica a partir de CO₂), ciclo del carbono, ciclo del oxígeno (las cianobacterias liberan O₂), ciclo del azufre (algunas oxidan azufre reducido) y organización de las comunidades acuáticas.</p></div>` },
+    ],
+    map: { t: 'Metabolismo microbiano', c: [
+      { t: 'Necesidades', c: [{ t: 'Carbono: auto / hetero' }, { t: 'Energía: foto / quimio' }, { t: 'Electrones: lito / organo' }] },
+      { t: 'ATP', c: [{ t: 'Nivel de sustrato' }, { t: 'Fosforilación oxidativa' }, { t: 'Fotofosforilación' }] },
+      { t: 'Redox', c: [{ t: 'Torre de electrones' }, { t: '½O₂/H₂O +0,82 V' }, { t: 'Transporte inverso' }] },
+      { t: 'Quimioorganótrofos', c: [{ t: 'Fermentación' }, { t: 'Respiración aerobia' }, { t: 'Respiración anaerobia: NO₃⁻, SO₄²⁻, Fe³⁺' }] },
+      { t: 'Quimiolitótrofos', c: [{ t: 'Nitrosomonas, Nitrobacter' }, { t: 'Acidithiobacillus' }] },
+      { t: 'Fotótrofos', c: [{ t: 'Oxigénica: cianobacterias' }, { t: 'Anoxigénica: púrpuras y verdes' }, { t: 'Cíclica / no cíclica' }] },
+    ] },
+    cards: [
+      { f: 'Anabolismo y catabolismo', b: 'Anabolismo: síntesis de moléculas complejas a partir de sencillas. Catabolismo: rotura de moléculas complejas en sencillas.' },
+      { f: 'Las cuatro cosas que necesita una bacteria', b: 'Fuente de carbono, de energía y de electrones, más agua y otros elementos (N, P, S).' },
+      { f: 'Foto- y quimio-', b: 'Fuente de energía: luz (foto-) o reacciones químicas (quimio-).' },
+      { f: 'Lito- y organo-', b: 'Fuente de electrones: compuestos inorgánicos (lito-) u orgánicos (organo-).' },
+      { f: 'Auto- y hetero-', b: 'Fuente de carbono: CO₂ (auto-) o compuestos orgánicos (hetero-).' },
+      { f: 'Tipo metabólico de E. coli', b: 'Quimioorganoheterótrofo: la glucosa le da carbono, electrones y energía.' },
+      { f: 'Tipo metabólico de las cianobacterias', b: 'Fotolitoautótrofas: luz, H₂O como donador y CO₂.' },
+      { f: 'Tipo metabólico de Nitrosomonas', b: 'Quimiolitoautótrofa: oxida NH₃ para obtener energía y electrones y fija CO₂.' },
+      { f: 'Fosforilación a nivel de sustrato', b: 'ATP formado directamente en ciertas reacciones (glucólisis, fermentación), sin cadena de transporte.' },
+      { f: 'Fosforilación oxidativa', b: 'Cadena de transporte de electrones → gradiente de H⁺ → ATP sintasa. En la respiración aerobia y anaerobia.' },
+      { f: 'Fotofosforilación', b: 'La luz impulsa el transporte de electrones y el gradiente de protones que usa la ATP sintasa.' },
+      { f: 'Potencial redox (Eh)', b: 'Tendencia de un medio a aceptar o ceder electrones. Bajo (negativo): cede; alto (positivo): acepta.' },
+      { f: 'Torre de electrones', b: 'Ordena los pares redox por E₀′: arriba los que ceden electrones, abajo los que los aceptan (½O₂/H₂O, +0,82 V). Más salto, más energía.', m: 'Una cascada que mueve el molino.' },
+      { f: 'ATP por glucosa en la respiración aerobia', b: 'Unos 30–32 ATP.' },
+      { f: 'Transporte inverso de electrones', b: 'Gastar energía del gradiente de H⁺ para reducir NAD⁺ cuando el donador inorgánico no tiene potencial suficiente (Fe²⁺, azufre reducido).' },
+      { f: 'Fermentación', b: 'Oxidación parcial; ATP solo por fosforilación a nivel de sustrato; sin cadena; aceptor orgánico derivado del sustrato; reoxida el NADH.' },
+      { f: 'Productos de la fermentación alcohólica y de la láctica', b: 'Alcohólica: etanol + CO₂. Láctica: ácido láctico.' },
+      { f: 'Reacción de Stickland', b: 'Fermentación de pares de aminoácidos (p. ej., alanina → glicina): ácidos orgánicos, NH₃ y a veces CO₂.' },
+      { f: 'Respiración aerobia frente a anaerobia', b: 'Ambas tienen cadena y fosforilación oxidativa. Aerobia: aceptor O₂. Anaerobia: NO₃⁻, SO₄²⁻, Fe³⁺, fumarato, TMAO.' },
+      { f: 'Desnitrificación frente a DNRA', b: 'Las dos reducen nitrato. Desnitrificación → N₂ (se pierde N). DNRA → NH₄⁺ (se conserva N).' },
+      { f: 'Clorosomas', b: 'Estructuras de bacterias verdes con bacterioclorofila c, d o e, unidas a la membrana sin proteínas; captan luz muy débil.' },
+      { f: 'Fotofosforilación cíclica frente a no cíclica', b: 'Cíclica: los e⁻ vuelven al centro de reacción; solo ATP. No cíclica: donador externo (H₂O, H₂S); ATP + NADPH.' },
+      { f: 'Fotosíntesis oxigénica frente a anoxigénica', b: 'Oxigénica: H₂O como donador, libera O₂ (cianobacterias). Anoxigénica: H₂S, H₂…, sin O₂ (bacterias verdes y púrpuras del azufre).' },
+      { f: 'Carotenoides', b: 'Pigmentos que ayudan a captar luz y protegen frente al daño fotooxidativo.' },
+    ],
+    quiz: [
+      { q: 'Un microorganismo que obtiene energía de la luz, usa H₂S como donador y fija CO₂ es…', o: ['quimiolitoautótrofo', 'fotolitoautótrofo', 'fotoorganoheterótrofo', 'quimioorganoheterótrofo'], a: 1 },
+      { q: 'Nitrobacter oxida NO₂⁻ y fija CO₂. Es…', o: ['quimiolitoautótrofo', 'fotolitoautótrofo', 'quimioorganoheterótrofo', 'fotoorganoautótrofo'], a: 0 },
+      { q: 'El prefijo «lito-» se refiere a…', o: ['la fuente de carbono', 'la fuente de electrones inorgánica', 'la luz', 'el oxígeno'], a: 1 },
+      { q: 'La fermentación obtiene ATP por…', o: ['fosforilación oxidativa', 'fosforilación a nivel de sustrato', 'fotofosforilación', 'transporte inverso'], a: 1 },
+      { q: 'En la torre de electrones, el par que más tiende a ACEPTAR electrones es…', o: ['NAD⁺/NADH', '2H⁺/H₂', '½O₂/H₂O', 'CO₂/glucosa'], a: 2 },
+      { q: 'El transporte inverso de electrones sirve para…', o: ['hacer ATP sin gradiente', 'obtener NADH cuando el donador no tiene potencial suficiente', 'eliminar O₂', 'fermentar'], a: 1 },
+      { q: 'La reducción de nitrato a N₂ se llama…', o: ['DNRA', 'nitrificación', 'desnitrificación', 'amonificación'], a: 2 },
+      { q: 'La respiración anaerobia con sulfato produce…', o: ['N₂', 'H₂S', 'CH₄', 'O₂'], a: 1 },
+      { q: 'La fotofosforilación NO cíclica produce…', o: ['solo ATP', 'ATP y NADPH', 'solo NADPH', 'CO₂'], a: 1 },
+      { q: 'La fotosíntesis anoxigénica usa como donador…', o: ['H₂O', 'H₂S', 'O₂', 'NO₃⁻'], a: 1 },
+      { q: 'Los clorosomas están en…', o: ['cianobacterias', 'bacterias verdes', 'bacterias rojas', 'plantas'], a: 1 },
+      { q: 'La fermentación ABE produce…', o: ['ácido láctico', 'acetona, butanol y etanol', 'ácido propiónico', 'etanol y CO₂ solamente'], a: 1 },
+    ],
+    order: [{ t: 'Respiración aerobia de la glucosa', i: ['Glucólisis', 'Oxidación del piruvato', 'Ciclo de Krebs', 'Cadena respiratoria y fosforilación oxidativa'] },
+      { t: 'Torre de electrones (de donador a aceptor)', i: ['CO₂ / glucosa', '2H⁺ / H₂', 'NAD⁺ / NADH', 'Fumarato / succinato', 'NO₃⁻ / NO₂⁻', 'Fe³⁺ / Fe²⁺', '½O₂ / H₂O'] }],
+    match: [
+      { t: 'Organismo y tipo metabólico', p: [['E. coli', 'Quimioorganoheterótrofo'], ['Cianobacteria', 'Fotolitoautótrofo'], ['Nitrosomonas', 'Quimiolitoautótrofo'], ['Rhodopseudomonas palustris', 'Fotoorganoheterótrofo']] },
+      { t: 'Aceptor final y proceso', p: [['O₂', 'Respiración aerobia'], ['NO₃⁻ → N₂', 'Desnitrificación'], ['SO₄²⁻ → H₂S', 'Sulfatorreducción'], ['Fe³⁺ → Fe²⁺', 'Reducción de hierro'], ['Molécula orgánica del sustrato', 'Fermentación']] },
+    ],
+    prac: ['tipoMetab', 'vf5'],
+    links: [
+      { t: 'Vídeo: fosforilación oxidativa y ATP sintasa', u: 'https://www.youtube.com/watch?v=LQmTKxI4Wn4', d: 'El vídeo enlazado en la diapositiva de las formas de obtener ATP.' },
+      { t: 'Vídeo: cómo captan la luz los pigmentos', u: 'https://www.youtube.com/watch?v=Nom9CQci2OA', d: 'El vídeo enlazado en la diapositiva de los pigmentos.' },
+    ],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 5 (II) · CICLOS BIOGEOQUÍMICOS Y CAMBIO CLIMÁTICO                */
+  /* ===================================================================== */
+  T.push({
+    id: 'ciclos', group: 't5', title: 'Tema 5 (II) · Ciclos biogeoquímicos y cambio climático', short: '5.II · Ciclos biogeoquímicos',
+    src: 'Diapositivas del Tema 5 «Papel de los microorganismos en los ciclos biogeoquímicos» (Prof.ª Silvana T. Tapia)',
+    intro: R`Qué papel tienen los microorganismos en los ciclos del <strong>carbono, nitrógeno, azufre, fósforo e hierro</strong>, qué proceso hace cada grupo con y sin oxígeno, y cómo influyen en los <strong>gases de efecto invernadero</strong> (arrozales, ganadería, agricultura), la eutrofización (Mar Menor), las floraciones tóxicas, el permafrost y la mitigación del cambio climático.`,
+    sheet: R`
+# Conceptos
+- **Ciclo biogeoquímico**: circulación y transformación de un elemento entre seres vivos y medio físico
+- 4 compartimentos: **atmósfera, hidrosfera, litosfera, biosfera**
+- **Reservorio**: donde se almacena (N₂ en la atmósfera) · **flujo**: el paso entre reservorios (fijación de N₂)
+- Funciones microbianas: **descomposición**, **transformación** de elementos, **regulación** de nutrientes
+- **Mineralización**: orgánico → inorgánico (N orgánico → NH₄⁺) · **inmovilización**: inorgánico → biomasa
+- Factores: O₂, temperatura, pH, humedad, nutrientes, potencial redox
+# Carbono
+| Con O₂ | Sin O₂ |
+|---|---|
+| Fotosíntesis oxigénica y quimiosíntesis: CO₂ → MO | Fotosíntesis anoxigénica: CO₂ → MO |
+| Respiración aerobia: MO → CO₂ | **Homoacetogénesis**: CO₂ + H₂ → acetato |
+| **Metanotrofía aerobia**: CH₄ → CO₂ | Fermentación y respiración anaerobia: MO → CO₂ |
+| | **Metanogénesis** (arqueas): CO₂ + H₂ / acetato → CH₄ |
+| | Oxidación anaerobia del metano (**ANME**): CH₄ → CO₂ |
+# Nitrógeno
+- N₂ = **78 %** del aire pero pocos lo asimilan (**factor limitante**); los eucariotas **no** fijan N
+| Proceso | Transformación | Quién | O₂ |
+|---|---|---|---|
+| **Fijación** | N₂ → NH₄⁺ | *Rhizobium*, *Azotobacter* | |
+| **Amonificación** | N orgánico → NH₄⁺ | Descomponedores | |
+| **Nitrificación** | NH₄⁺ → NO₂⁻ → NO₃⁻ | *Nitrosomonas* → *Nitrobacter* | **Solo con O₂** |
+| **Desnitrificación** | NO₃⁻ → NO₂⁻ → NO → N₂O → N₂ | *Pseudomonas*, *Paracoccus* | Sin O₂ |
+| **Anammox** | NH₄⁺ + NO₂⁻ → N₂ | Brocadiae (**solo bacterias**) | Sin O₂ |
+| **DNRA** | NO₃⁻ → NO₂⁻ → NH₄⁺ | *Klebsiella*, *Shewanella* | Sin O₂ |
+- Exceso humano (fertilizantes, combustibles) → **eutrofización, N₂O, lluvia ácida**, nitratos en acuíferos
+# Azufre
+- Reservorio: **litosfera** (sulfatos, sulfuros, combustibles) · plantas absorben **SO₄²⁻**
+- Oxidación: H₂S → S⁰ → SO₄²⁻ (*Thiobacillus*; **acidifica**) · fotosíntesis anoxigénica (*Chromatium*, *Chlorobium*)
+- **Reducción desasimilatoria**: SO₄²⁻ → H₂S (*Desulfovibrio*, anaerobias estrictas) · putrefacción → H₂S
+- Consecuencias: sulfuros metálicos, **corrosión**, acidificación
+# Fósforo
+- Ciclo **sedimentario**: **sin fase gaseosa**; casi no cambia de estado de oxidación (PO₄³⁻)
+1. **Solubilización** (ácidos orgánicos) · 2. **Mineralización** (fosfatasas, fitasas) · 3. **Inmovilización** · 4. **Polifosfatos** (PAO: captan P con O₂, lo sueltan sin O₂ → eliminación de P en depuradoras) · 5. **Micorrizas**
+# Hierro
+- **Oxidación** Fe²⁺ → Fe³⁺ (*Gallionella*, *Leptospirillum*, *Sulfolobus*): precipita, lodos, corrosión
+- **Reducción** Fe³⁺ → Fe²⁺ (*Geobacter*, *Shewanella*): más soluble; biorremediación de metales
+# Gases de efecto invernadero
+- Sin GEI la Tierra estaría a **−18 °C** (con ellos, 14–15 °C)
+- **CO₂** (respiración / fijación) · **CH₄** (metanógenas lo hacen, metanótrofas lo comen) · **N₂O** (nitrificación y desnitrificación)
+- **Arrozales y humedales**: anaerobiosis → CH₄; las metanótrofas filtran parte · mitigación: **AWD** (humedecer y secar) ≈ −50 % CH₄
+- **Ganadería**: CH₄ entérico; ≈ **14,5 %** de las emisiones humanas · aditivos, genética, **digestores** (biometano)
+- **Agricultura**: N₂O cuando sobra fertilizante y el **WFPS > 60–80 %** · regla de las **4R**, inhibidores, riego por goteo
+# Cambio climático
+- Más T → más descomposición · sequías · inundaciones (anaerobiosis) · estratificación y menos O₂ en el agua
+- **Floraciones de cianobacterias** (microcistinas) y biotoxinas marinas (PSP, DSP, ASP…) · **Mar Menor**: nitratos agrícolas
+- **Permafrost**: libera CO₂ y CH₄ (retroalimentación) y microbios antiguos
+- **Bomba biológica de carbono**: el fitoplancton fija C que se hunde
+`,
+    theory: [
+      { t: 'Ciclos biogeoquímicos y papel de los microorganismos', h: R`
+<p><strong>Ciclos biogeoquímicos:</strong> procesos por los que los elementos químicos circulan y se transforman entre los seres vivos y el medio físico, a través de cuatro compartimentos: <strong>atmósfera</strong> (CO₂, N₂, O₂), <strong>hidrosfera</strong> (agua y sustancias disueltas), <strong>litosfera</strong> (rocas, minerales y suelos) y <strong>biosfera</strong> (organismos y materia orgánica). Los elementos pasan de uno a otro por procesos biológicos, químicos y geológicos.</p>
+<ul>
+<li><strong>Reservorio:</strong> compartimento donde se almacena un elemento (el nitrógeno en la atmósfera).</li>
+<li><strong>Flujo:</strong> movimiento del elemento entre reservorios (la fijación biológica del N₂ atmosférico al suelo).</li>
+</ul>
+<h3>Tres funciones de los microorganismos</h3>
+<ol>
+<li><strong>Descomposición</strong> de materia orgánica: degradan restos y residuos y liberan compuestos sencillos.</li>
+<li><strong>Transformación</strong> de elementos: cambian la forma química del C, N, S y Fe con su metabolismo.</li>
+<li><strong>Regulación</strong> de la disponibilidad de nutrientes para otros organismos.</li>
+</ol>
+<div class="two">
+<div class="note"><p><strong>Mineralización:</strong> nutrientes orgánicos → formas inorgánicas (N orgánico → amonio).</p></div>
+<div class="note"><p><strong>Inmovilización:</strong> nutrientes inorgánicos → biomasa microbiana.</p></div>
+</div>
+<h3>Factores que regulan la actividad microbiana</h3>
+<div class="tw"><table class="t"><thead><tr><th>Factor</th><th>Efecto</th></tr></thead><tbody>
+<tr><td>Oxígeno</td><td>Decide si es posible la respiración aerobia y otros procesos</td></tr>
+<tr><td>Temperatura</td><td>Velocidad del metabolismo</td></tr>
+<tr><td>pH</td><td>Actividad enzimática y disponibilidad de nutrientes</td></tr>
+<tr><td>Humedad</td><td>Transporte de sustancias y difusión del oxígeno</td></tr>
+<tr><td>Nutrientes y materia orgánica</td><td>Recursos metabólicos disponibles</td></tr>
+<tr><td>Potencial redox</td><td>Qué oxidaciones y reducciones son posibles</td></tr>
+</tbody></table></div>` },
+      { t: 'Ciclo del carbono', h: R`
+<p>El carbono forma parte de todas las moléculas orgánicas. <strong>Reservorios:</strong> atmósfera (CO₂ y CH₄), océanos (carbono inorgánico disuelto y materia orgánica), suelos y sedimentos, biomasa y rocas (carbonatos y carbono orgánico fósil).</p>
+<p><strong>Procesos:</strong> fijación de CO₂, respiración, descomposición, <strong>metanogénesis</strong> (producción microbiana de CH₄) y <strong>oxidación del metano</strong>.</p>
+<h3>En aerobiosis</h3>
+<div class="tw"><table class="t"><thead><tr><th>Tipo metabólico</th><th>Proceso</th><th>Microorganismos</th><th>Transformación</th></tr></thead><tbody>
+<tr><td>Fotoautótrofos oxigénicos</td><td>Fotosíntesis oxigénica</td><td>Cianobacterias, microalgas (y plantas)</td><td>CO₂ → materia orgánica</td></tr>
+<tr><td>Quimiolitoautótrofos aerobios</td><td>Quimiosíntesis</td><td>Nitrificantes, oxidantes del azufre</td><td>CO₂ → materia orgánica</td></tr>
+<tr><td>Quimioorganoheterótrofos aerobios</td><td>Respiración aerobia</td><td>Bacterias y hongos aerobios</td><td>Materia orgánica → CO₂</td></tr>
+<tr><td>Metanótrofos aerobios</td><td>Oxidación aerobia del metano</td><td>Bacterias metanótrofas</td><td>CH₄ → CO₂</td></tr>
+</tbody></table></div>
+<h3>En anaerobiosis</h3>
+<div class="tw"><table class="t"><thead><tr><th>Tipo metabólico</th><th>Proceso</th><th>Microorganismos</th><th>Transformación</th></tr></thead><tbody>
+<tr><td>Fotoautótrofos anoxigénicos</td><td>Fotosíntesis anoxigénica</td><td>Bacterias púrpuras y verdes del azufre</td><td>CO₂ → materia orgánica</td></tr>
+<tr><td>Quimioautótrofos anaerobios</td><td><strong>Homoacetogénesis</strong></td><td>Bacterias homoacetógenas</td><td>CO₂ + H₂ → acetato</td></tr>
+<tr><td>Quimioorganoheterótrofos</td><td>Fermentación</td><td>Bacterias fermentadoras y levaduras</td><td>Materia orgánica → compuestos sencillos + CO₂</td></tr>
+<tr><td>Quimioorganoheterótrofos</td><td>Respiración anaerobia</td><td>Desnitrificantes y sulfatorreductoras</td><td>Materia orgánica → CO₂</td></tr>
+<tr><td>Metanógenos</td><td><strong>Metanogénesis</strong></td><td><strong>Arqueas</strong> metanógenas</td><td>CO₂ + H₂, acetato o compuestos metilados → CH₄</td></tr>
+<tr><td>Metanótrofos anaerobios</td><td>Oxidación anaerobia del metano</td><td>Arqueas <strong>ANME</strong> y algunas bacterias</td><td>CH₄ → CO₂</td></tr>
+</tbody></table></div>
+<div class="eco"><p>Importancia: reciclaje de materia orgánica, almacenamiento y liberación de carbono en suelos, emisión y consumo de CO₂ y CH₄ (gases de efecto invernadero) y regulación del clima.</p></div>` },
+      { t: 'Ciclo del nitrógeno', h: R`
+<ul>
+<li>Formas inorgánicas y orgánicas, con distintos estados de oxidación: N₂, NH₄⁺, NO₂⁻, NO₃⁻.</li>
+<li>Imprescindible para <strong>proteínas y ácidos nucleicos</strong>: toda la vida depende de él.</li>
+<li>El <strong>N₂ atmosférico (78 %)</strong> es el gran reservorio, pero <strong>pocos organismos lo asimilan</strong>: es un <strong>factor limitante</strong>. <strong>Los eucariotas no fijan nitrógeno.</strong></li>
+<li>Las plantas absorben NO₃⁻ o NH₄⁺; los animales toman el N de aminoácidos, proteínas y ácidos nucleicos y excretan urea, ácido úrico, amoniaco…</li>
+</ul>
+<figure class="fig"><svg class="wide" viewBox="0 0 680 300" role="img" aria-label="Ciclo del nitrógeno: el N2 se fija a amonio; el nitrógeno orgánico vuelve a amonio por amonificación; el amonio pasa a nitrito y nitrato por nitrificación con oxígeno; el nitrato vuelve a N2 por desnitrificación sin oxígeno o a amonio por DNRA; el anammox une amonio y nitrito para dar N2 sin oxígeno">
+${ARW}
+<g font-size="14" fill="currentColor" text-anchor="middle">
+<rect x="280" y="10" width="120" height="40" rx="9" class="fl1" fill-opacity=".25"/><text x="340" y="36" font-weight="700">N₂</text>
+<rect x="40" y="130" width="140" height="40" rx="9" class="fl2" fill-opacity=".25"/><text x="110" y="156" font-weight="700">NH₄⁺</text>
+<rect x="40" y="245" width="140" height="40" rx="9" class="flsurf2"/><text x="110" y="270" font-weight="700">N orgánico</text>
+<rect x="290" y="245" width="110" height="40" rx="9" class="fl3" fill-opacity=".25"/><text x="345" y="270" font-weight="700">NO₂⁻</text>
+<rect x="520" y="130" width="130" height="40" rx="9" class="fl3" fill-opacity=".4"/><text x="585" y="156" font-weight="700">NO₃⁻</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M285 40 Q150 60 120 125" marker-end="url(#mah)"/>
+<path d="M90 245 L90 175" marker-end="url(#mah)"/>
+<path d="M130 245 L130 175" marker-start="url(#mah)" stroke-dasharray="4 3"/>
+<path d="M175 165 Q240 220 290 255" marker-end="url(#mah)" class="stac"/>
+<path d="M400 255 Q480 220 540 172" marker-end="url(#mah)" class="stac"/>
+<path d="M585 128 Q520 40 405 32" marker-end="url(#mah)"/>
+<path d="M520 158 Q350 120 185 150" marker-end="url(#mah)" stroke-dasharray="6 4"/>
+<path d="M320 245 Q330 150 335 55" marker-end="url(#mah)" stroke-dasharray="2 3"/>
+</g>
+<g font-size="12" fill="currentColor">
+<text x="150" y="80">fijación</text>
+<text x="20" y="215">amonificación</text><text x="136" y="208">asimilación</text>
+<text x="205" y="240" class="flac">nitrificación (O₂)</text><text x="435" y="250" class="flac">nitrificación (O₂)</text>
+<text x="500" y="62">desnitrificación (sin O₂)</text>
+<text x="380" y="132">DNRA (sin O₂)</text>
+<text x="345" y="200">anammox</text><text x="345" y="214">(+NH₄⁺, sin O₂)</text>
+</g>
+</svg><figcaption>Las transformaciones microbianas del nitrógeno. La nitrificación necesita O₂; desnitrificación, anammox y DNRA ocurren sin O₂.</figcaption></figure>
+<div class="tw"><table class="t"><thead><tr><th>Proceso</th><th>Transformación</th><th>Microorganismos</th></tr></thead><tbody>
+<tr><td>Fijación biológica</td><td>N₂ → NH₃/NH₄⁺</td><td><em>Rhizobium</em>, <em>Azotobacter</em></td></tr>
+<tr><td>Amonificación</td><td>N orgánico (materia en descomposición, orina, estiércol) → NH₃/NH₄⁺</td><td>Diversos descomponedores</td></tr>
+<tr><td>Asimilación</td><td>NO₃⁻ / NH₃ → compuestos orgánicos</td><td><em>Pseudomonas</em>, <em>Azotobacter</em>, <em>Mycobacterium</em>, <em>Corynebacterium</em></td></tr>
+<tr><td>Nitrificación (<strong>solo con O₂</strong>)</td><td>NH₄⁺ → NO₂⁻ → NO₃⁻, en dos etapas</td><td><em>Nitrosomonas</em> (y arqueas oxidantes de amonio) → <em>Nitrobacter</em></td></tr>
+<tr><td>Desnitrificación (sin O₂)</td><td>NO₃⁻ → NO₂⁻ → NO → N₂O → N₂</td><td><em>Pseudomonas</em>, <em>Paracoccus</em>, <em>Bacillus</em></td></tr>
+<tr><td>Anammox (sin O₂)</td><td>NH₄⁺ + NO₂⁻ → N₂ + 2 H₂O</td><td>Bacterias del grupo Brocadiae (<strong>solo bacterias</strong>)</td></tr>
+<tr><td>DNRA (sin O₂)</td><td>NO₃⁻ → NO₂⁻ → NH₄⁺</td><td><em>Klebsiella</em>, <em>Enterobacter</em>, <em>Vibrio</em>, <em>Shewanella</em>, <em>Bacillus</em>, <em>Clostridium</em></td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>Nitrificación: «<strong>Nitroso</strong> hace nitr<strong>ito</strong>, <strong>Nitro</strong>bacter hace nitr<strong>ato</strong>»: primero el corto (<strong>-oso/-ito</strong>), luego el largo (<strong>-ato</strong>). Y la <strong>nitri</strong>ficación necesita oxígeno; la <strong>desnitri</strong>ficación lo «des»-necesita.</p></div>
+<p><strong>Anammox</strong> (<em>anaerobic ammonium oxidation</em>): oxidación del amonio con nitrito como aceptor, sin oxígeno. Sirve para <strong>eliminar nitrógeno de las aguas residuales</strong> y forma parte del ciclo natural.</p>
+<div class="two">
+<div class="note"><p><strong>Pérdida de N del suelo:</strong> eliminación de la vegetación, erosión o incendios de la capa superior, lixiviación y desnitrificación en suelos poco drenados.</p></div>
+<div class="note"><p><strong>Recuperación:</strong> fijación simbiótica (<em>Rhizobium</em>-leguminosa), descargas eléctricas (rayos: N₂ → NH₃/NH₄⁺) y fijación industrial (fertilizantes).</p></div>
+</div>
+<div class="eco"><p><strong>Impacto humano:</strong> exceso de fertilizantes nitrogenados, quema de combustibles fósiles, lixiviación de nitratos a los acuíferos. <strong>Consecuencias:</strong> eutrofización, emisiones de <strong>N₂O</strong> (gas de efecto invernadero) y lluvia ácida. Las depuradoras eliminan el nitrógeno biológicamente.</p></div>` },
+      { t: 'Ciclo del azufre', h: R`
+<p>Se almacena en la <strong>litosfera</strong> (rocas sedimentarias, sulfatos, sulfuros, combustibles fósiles). Es necesario para aminoácidos y proteínas. Llega a la atmósfera y al suelo por meteorización de rocas (sulfatos), volcanes, incendios y actividad bacteriana (SO₂ y H₂S, que huele a podrido). Plantas y algas lo absorben como <strong>sulfato (SO₄²⁻)</strong>.</p>
+<div class="tw"><table class="t"><thead><tr><th>Proceso</th><th>Transformación</th><th>Microorganismos</th></tr></thead><tbody>
+<tr><td>Oxidación de sulfuros y a sulfato (con O₂)</td><td>H₂S + O₂ → S⁰; S⁰ + O₂ + H₂O → SO₄²⁻</td><td>Quimiolitótrofas: <em>Thiobacillus</em></td></tr>
+<tr><td>Fotosíntesis anoxigénica</td><td>H₂S + luz + CO₂ → S⁰…</td><td>Bacterias púrpuras y verdes del azufre: <em>Chromatium</em>, <em>Chlorobium</em></td></tr>
+<tr><td>Asimilación</td><td>SO₄²⁻ → aminoácidos</td><td>Plantas, algas y hongos</td></tr>
+<tr><td>Reducción desasimilatoria de sulfato (anaerobia)</td><td>SO₄²⁻ → H₂S</td><td>Anaerobias estrictas: <em>Desulfovibrio</em></td></tr>
+<tr><td>Descomposición o putrefacción (anaerobia)</td><td>Materia orgánica → H₂S</td><td>Diversas bacterias</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Con O₂:</strong> muchos oxidan H₂S y otros compuestos reducidos hasta sulfato; algunas de estas oxidaciones <strong>acidifican</strong> el medio.</li>
+<li><strong>Sin O₂:</strong> las sulfatorreductoras usan sulfato como aceptor final y producen sulfuros, que pueden ser tóxicos y reaccionar con metales.</li>
+</ul>
+<div class="eco"><p>Consecuencias: reciclaje del azufre, formación de <strong>sulfuros metálicos</strong> en sedimentos, <strong>corrosión</strong> y acidificación (Temas 10-11, biocorrosión).</p></div>` },
+      { t: 'Ciclo del fósforo', h: R`
+<p>Ciclo de tipo <strong>sedimentario</strong> (litosfera, hidrosfera y biosfera). El P es esencial (ATP, ADN, membranas). A diferencia del C y el N, <strong>no tiene fase gaseosa</strong>, y sus transformaciones microbianas <strong>no suelen cambiar su estado de oxidación</strong> (PO₄³⁻): lo que cambia es su solubilidad, por rotura enzimática o inmovilización. Las rocas fosfatadas no son asimilables: liberan iones al suelo y al agua.</p>
+<ol>
+<li><strong>Solubilización de fosfatos inorgánicos:</strong> bacterias solubilizadoras segregan ácidos orgánicos (glucurónico, cítrico, oxálico) → baja el pH → quelación de cationes → se liberan H₂PO₄⁻ y HPO₄²⁻.</li>
+<li><strong>Mineralización del fósforo orgánico:</strong> de organismos muertos y desechos (ADN, fitatos); bacterias saprófitas con enzimas extracelulares (<strong>fosfatasas, fitasas</strong>, fosfonatasas) liberan fósforo.</li>
+<li><strong>Inmovilización</strong> (asimilación): lo contrario de la mineralización; los microorganismos compiten con las plantas por el P soluble y lo retienen en su biomasa hasta morir.</li>
+<li><strong>Acumulación de polifosfatos:</strong> las bacterias <strong>PAO</strong> (acumuladoras de polifosfato) captan fosfato con O₂ y lo guardan como polifosfato (gránulos de volutina); sin O₂ lo liberan. Es la base de la <strong>eliminación biológica del fósforo</strong> en depuradoras y explica la liberación de P en fondos anóxicos de lagos.</li>
+<li><strong>Simbiosis con micorrizas.</strong></li>
+</ol>
+<div class="eco"><p>Los microorganismos regulan el P disponible para las plantas y su reciclaje; el exceso de fósforo disponible favorece la <strong>eutrofización</strong>.</p></div>` },
+      { t: 'Ciclo del hierro', h: R`
+<p>Las bacterias pasan el hierro entre sus formas <strong>ferrosa (Fe²⁺)</strong> y <strong>férrica (Fe³⁺)</strong>; el oxígeno y las condiciones redox mandan.</p>
+<div class="tw"><table class="t"><thead><tr><th>Proceso</th><th>Quién</th><th>Consecuencia</th></tr></thead><tbody>
+<tr><td><strong>Oxidación</strong> Fe²⁺ → Fe³⁺ (energía para quimiolitótrofos)</td><td><em>Gallionella</em>, <em>Leptospirillum</em>, <em>Sulfolobus</em></td><td>El Fe³⁺ insoluble precipita: lodos gelatinosos y corrosión de tuberías</td></tr>
+<tr><td><strong>Reducción</strong> Fe³⁺ → Fe²⁺ (aceptor en respiración anaerobia)</td><td><em>Geobacter</em>, <em>Shewanella</em></td><td>El Fe²⁺ es más soluble: más disponible para las plantas, degradación de materia orgánica y biorremediación de metales</td></tr>
+</tbody></table></div>` },
+      { t: 'Microorganismos y gases de efecto invernadero', h: R`
+<p>Los <strong>gases de efecto invernadero (GEI)</strong> absorben y emiten radiación infrarroja y retienen calor: gracias a ellos la Tierra está a unos <strong>14–15 °C</strong> de media (sin ellos, a unos <strong>−18 °C</strong>); su exceso por la actividad humana intensifica el calentamiento. Principales: <strong>CO₂</strong> (el más emitido: combustibles fósiles, deforestación), <strong>CH₄</strong> (potente pero dura menos en la atmósfera: gas natural, ganadería, agricultura, vertederos), <strong>N₂O</strong> (suelos, fertilizantes), gases fluorados (HFC, PFC, SF₆, NF₃), vapor de agua y ozono.</p>
+<div class="tw"><table class="t"><thead><tr><th>Gas</th><th>Procesos microbianos</th><th>Importancia</th></tr></thead><tbody>
+<tr><td>CO₂</td><td>La respiración y la descomposición lo liberan; los autótrofos lo fijan</td><td>Ciclo del carbono</td></tr>
+<tr><td>CH₄</td><td>Las arqueas metanógenas lo producen; los metanótrofos lo consumen</td><td>Humedales, arrozales, rumiantes, vertederos</td></tr>
+<tr><td>N₂O</td><td>Se genera en la nitrificación y la desnitrificación; algunos lo reducen a N₂</td><td>Suelos agrícolas, aguas residuales</td></tr>
+</tbody></table></div>
+<h3>Humedales y arrozales</h3>
+<ul>
+<li>El agua bloquea el aire → <strong>anaerobiosis</strong> → las arqueas metanógenas degradan la materia orgánica a CH₄.</li>
+<li>Antes de escapar, mucho CH₄ pasa por zonas con O₂ (interfaz agua-sedimento, alrededor de las raíces), donde las bacterias <strong>metanótrofas</strong> aerobias lo oxidan a CO₂: un <strong>filtro biológico</strong>.</li>
+<li>El que escapa sale por difusión lenta, burbujeo desde el sedimento o a través de los tallos huecos de las plantas.</li>
+<li>Como el CH₄ calienta mucho más que el CO₂, el equilibrio arqueas/metanótrofas es clave. <strong>Mitigación:</strong> humedecimiento y secado alterno (<strong>AWD</strong>), que airea el suelo, frena a las arqueas y favorece a las metanótrofas: emisiones a la mitad.</li>
+</ul>
+<h3>Ganadería</h3>
+<ul>
+<li><strong>Metano entérico:</strong> los rumiantes liberan CH₄ en la digestión; N₂O y CO₂ por estiércol y fertilizantes. La ganadería supone en torno al <strong>14,5 %</strong> de las emisiones humanas.</li>
+<li>Los sistemas extensivos mediterráneos son vulnerables al calor, la sequía y los eventos extremos (informe del MITECO).</li>
+<li><strong>Mitigación:</strong> aditivos en el pienso (ciertas algas) que inhiben a los metanógenos del rumen; selección genética y mejor nutrición; <strong>digestores anaerobios</strong> del estiércol para producir biometano; menos desperdicio y consumo moderado de proteína animal.</li>
+</ul>
+<h3>Agricultura</h3>
+<ul>
+<li>El N₂O sale por <strong>nitrificación</strong> (NH₄⁺ → NO₃⁻ → N₂O) y, en menor cantidad, por <strong>desnitrificación</strong>.</li>
+<li>Desencadenantes: <strong>exceso de fertilizante</strong>; humedad crítica cuando el espacio poroso lleno de agua (<strong>WFPS</strong>) supera el <strong>60–80 %</strong> (lluvia o riego justo tras abonar); suelos cálidos; suelos ácidos (dificultan el último paso de la desnitrificación, N₂O → N₂).</li>
+<li><strong>Mitigación:</strong> regla de las <strong>4R</strong> (fuente, dosis, momento y lugar correctos), <strong>inhibidores</strong> de la nitrificación o de la ureasa y riego localizado (goteo) para no encharcar.</li>
+</ul>
+<div class="mnemo"><p>Arrozal = <strong>CH₄</strong> (sin aire, metanógenas). Vaca = <strong>CH₄</strong> entérico. Campo abonado y mojado = <strong>N₂O</strong>. «Agua quieta da metano; abono y lluvia dan nitroso».</p></div>` },
+      { t: 'Cambio climático, comunidades y mitigación', h: R`
+<h3>Efectos sobre las comunidades microbianas</h3>
+<ul>
+<li><strong>Más temperatura</strong> y cambios de humedad: aceleran la descomposición y cambian el carbono almacenado.</li>
+<li><strong>Sequías:</strong> menos agua; cambian actividad y composición.</li>
+<li><strong>Inundaciones:</strong> menos O₂; favorecen metabolismos anaerobios.</li>
+<li>Cambios de pH y salinidad: alteran diversidad y actividad.</li>
+<li><strong>Agua:</strong> más estratificación (menos mezcla, zonas pobres en O₂), metabolismos anaerobios y <strong>floraciones de cianobacterias</strong>.</li>
+</ul>
+<h3>Eutrofización: el Mar Menor</h3>
+<p>Laguna costera salada con poca renovación (poca comunicación con el Mediterráneo): los nitratos y otros nutrientes de la agricultura intensiva del Campo de Cartagena y de las aguas residuales se acumulan → eutrofización (episodios como el de 2016).</p>
+<h3>Toxinas</h3>
+<ul>
+<li><strong>Agua dulce:</strong> algunas cianobacterias forman floraciones y producen <strong>microcistinas</strong> (malestar gastrointestinal, daño hepático, incluso parálisis). No todas las cianobacterias ni todas las floraciones son tóxicas.</li>
+<li><strong>Agua salada:</strong> microalgas con biotoxinas que se acumulan en moluscos filtradores y peces: PSP (paralizantes), DSP (diarreicas), ASP (amnésicas, <em>Pseudo-nitzschia</em>), NSP (neurotóxicas), AZP (azaspirácidos) y CFP (ciguatoxinas).</li>
+<li>Exposición: piel (irritación), inhalación (tos), ingestión (náuseas, vómitos, diarrea; en casos graves daños neurológicos o hepáticos). Muy peligroso para perros.</li>
+<li>Prevención: respetar cierres y avisos, evitar el baño en agua de color raro, con espuma o mal olor, y no consumir marisco de zonas cerradas.</li>
+</ul>
+<h3>Deshielo del permafrost</h3>
+<p>Al descongelarse, los microbios descomponen materia orgánica acumulada durante milenios y liberan <strong>CO₂ y CH₄</strong> (retroalimentación del calentamiento); además pueden reactivarse bacterias y virus de decenas de miles de años, con riesgos sanitarios (patógenos, genes de resistencia).</p>
+<h3>Los microorganismos como aliados</h3>
+<ul>
+<li>Potenciar la <strong>metanotrofía</strong>.</li>
+<li>Optimizar las depuradoras para emitir menos CH₄ y N₂O.</li>
+<li>Conservar el carbono del suelo.</li>
+<li>Microalgas y cianobacterias para fijar CO₂ y producir biomasa.</li>
+<li><strong>Biorremediación</strong> (Temas 10-11).</li>
+</ul>
+<div class="key"><p><strong>Bomba biológica de carbono:</strong> el fitoplancton marino (microalgas y cianobacterias) hace una parte muy importante de la fotosíntesis del planeta, y parte del carbono que fija se hunde a aguas profundas cuando muere o forma agregados.</p></div>` },
+    ],
+    map: { t: 'Ciclos biogeoquímicos', c: [
+      { t: 'Conceptos', c: [{ t: 'Reservorio / flujo' }, { t: 'Mineralización / inmovilización' }] },
+      { t: 'Carbono', c: [{ t: 'Fijación, respiración' }, { t: 'Metanogénesis (arqueas)' }, { t: 'Metanotrofía' }, { t: 'Homoacetogénesis' }] },
+      { t: 'Nitrógeno', c: [{ t: 'Fijación' }, { t: 'Amonificación' }, { t: 'Nitrificación (O₂)' }, { t: 'Desnitrificación, anammox, DNRA' }] },
+      { t: 'Azufre', c: [{ t: 'Oxidación: Thiobacillus' }, { t: 'Reducción: Desulfovibrio' }] },
+      { t: 'Fósforo', c: [{ t: 'Sin fase gaseosa' }, { t: 'Solubilización, mineralización' }, { t: 'PAO' }] },
+      { t: 'Hierro', c: [{ t: 'Oxidación: Gallionella' }, { t: 'Reducción: Geobacter' }] },
+      { t: 'Clima', c: [{ t: 'CH₄: arrozales, rumiantes' }, { t: 'N₂O: fertilizantes' }, { t: 'Permafrost, floraciones' }] },
+    ] },
+    cards: [
+      { f: 'Ciclo biogeoquímico', b: 'Proceso por el que un elemento circula y se transforma entre los seres vivos y el medio físico (atmósfera, hidrosfera, litosfera y biosfera).' },
+      { f: 'Reservorio y flujo', b: 'Reservorio: compartimento donde se almacena un elemento (N₂ en la atmósfera). Flujo: su paso entre reservorios (fijación de N₂).' },
+      { f: 'Mineralización e inmovilización', b: 'Mineralización: orgánico → inorgánico (N orgánico → NH₄⁺). Inmovilización: inorgánico → biomasa microbiana.' },
+      { f: 'Metanogénesis', b: 'Producción de CH₄ por arqueas metanógenas en anaerobiosis, a partir de CO₂ + H₂, acetato o compuestos metilados.' },
+      { f: 'Homoacetogénesis', b: 'CO₂ + H₂ → acetato, por bacterias homoacetógenas en anaerobiosis.' },
+      { f: 'ANME', b: 'Arqueas que oxidan el metano sin oxígeno (CH₄ → CO₂).' },
+      { f: '¿Por qué el N es limitante si es el 78 % del aire?', b: 'Porque muy pocos organismos (solo procariotas) pueden asimilar el N₂; los eucariotas no fijan nitrógeno.' },
+      { f: 'Nitrificación', b: 'NH₄⁺ → NO₂⁻ (Nitrosomonas) → NO₃⁻ (Nitrobacter). Solo en aerobiosis.' },
+      { f: 'Desnitrificación', b: 'NO₃⁻ → NO₂⁻ → NO → N₂O → N₂, sin oxígeno (Pseudomonas, Paracoccus, Bacillus). Devuelve N a la atmósfera.' },
+      { f: 'Anammox', b: 'NH₄⁺ + NO₂⁻ → N₂ + 2 H₂O, sin oxígeno; solo bacterias (Brocadiae). Elimina N en depuradoras.' },
+      { f: 'DNRA', b: 'Reducción desasimilatoria de nitrato a amonio (NO₃⁻ → NO₂⁻ → NH₄⁺), sin O₂: conserva el nitrógeno.' },
+      { f: 'Consecuencias del exceso de nitrógeno', b: 'Eutrofización, emisiones de N₂O, lluvia ácida y nitratos en acuíferos.' },
+      { f: 'Reducción desasimilatoria de sulfato', b: 'SO₄²⁻ → H₂S por bacterias anaerobias estrictas como Desulfovibrio.' },
+      { f: 'Oxidación del azufre', b: 'H₂S → S⁰ → SO₄²⁻ por quimiolitótrofos como Thiobacillus; acidifica el medio.' },
+      { f: 'Dos rasgos del ciclo del fósforo', b: 'Es sedimentario, sin fase gaseosa, y el P apenas cambia de estado de oxidación (PO₄³⁻).' },
+      { f: 'Bacterias PAO', b: 'Acumuladoras de polifosfato: captan P con O₂ y lo liberan sin O₂. Base de la eliminación biológica de P en depuradoras.' },
+      { f: 'Solubilización de fosfatos', b: 'Bacterias que segregan ácidos orgánicos (cítrico, oxálico, glucurónico), bajan el pH y liberan fosfato soluble.' },
+      { f: 'Oxidación y reducción del hierro', b: 'Oxidación Fe²⁺ → Fe³⁺ (Gallionella, Leptospirillum): precipita. Reducción Fe³⁺ → Fe²⁺ (Geobacter, Shewanella): se solubiliza.' },
+      { f: 'Temperatura de la Tierra sin gases de efecto invernadero', b: 'Unos −18 °C (con ellos, 14–15 °C).' },
+      { f: 'Por qué emiten metano los arrozales', b: 'La inundación crea anaerobiosis y las arqueas metanógenas degradan la materia orgánica a CH₄.' },
+      { f: 'Técnica AWD', b: 'Humedecimiento y secado alterno de arrozales: airea el suelo, frena a las metanógenas y favorece a las metanótrofas; reduce el CH₄ a la mitad.' },
+      { f: 'WFPS', b: 'Espacio poroso lleno de agua. Por encima del 60–80 % se disparan las emisiones de N₂O del suelo.' },
+      { f: 'Regla de las 4R', b: 'Fertilizante con la fuente, la dosis, el momento y el lugar correctos.' },
+      { f: 'Peso de la ganadería en las emisiones humanas', b: 'Alrededor del 14,5 %.' },
+      { f: 'Microcistinas', b: 'Toxinas de cianobacterias de agua dulce: malestar gastrointestinal, daño hepático e incluso parálisis.' },
+      { f: 'Bomba biológica de carbono', b: 'Parte del carbono que fija el fitoplancton se hunde a aguas profundas al morir o agregarse.' },
+      { f: 'Riesgos del deshielo del permafrost', b: 'Liberación de CO₂ y CH₄ (retroalimentación) y reactivación de microbios antiguos, posibles patógenos o con resistencias.' },
+    ],
+    quiz: [
+      { q: 'La nitrificación…', o: ['ocurre sin oxígeno', 'pasa de NH₄⁺ a NO₃⁻ y necesita O₂', 'produce N₂', 'la hacen los eucariotas'], a: 1 },
+      { q: 'El anammox lo realizan…', o: ['arqueas', 'solo bacterias', 'hongos', 'plantas'], a: 1 },
+      { q: '¿Qué proceso conserva el nitrógeno en el ecosistema?', o: ['Desnitrificación', 'DNRA', 'Anammox', 'Lixiviación'], a: 1 },
+      { q: 'La metanogénesis la llevan a cabo…', o: ['bacterias aerobias', 'arqueas en anaerobiosis', 'cianobacterias', 'hongos'], a: 1 },
+      { q: 'Desulfovibrio…', o: ['oxida H₂S a sulfato', 'reduce sulfato a H₂S', 'fija N₂', 'oxida Fe²⁺'], a: 1 },
+      { q: '¿Qué ciclo NO tiene fase gaseosa?', o: ['Carbono', 'Nitrógeno', 'Fósforo', 'Azufre'], a: 2 },
+      { q: 'Las bacterias PAO liberan fosfato cuando…', o: ['hay oxígeno', 'no hay oxígeno', 'hace frío', 'hay luz'], a: 1 },
+      { q: 'Geobacter y Shewanella…', o: ['oxidan Fe²⁺', 'reducen Fe³⁺ a Fe²⁺', 'fijan CO₂ con luz', 'producen CH₄'], a: 1 },
+      { q: 'En un suelo agrícola, ¿cuándo se disparan las emisiones de N₂O?', o: ['Suelo seco sin abonar', 'Tras abonar y con WFPS > 60–80 %', 'En invierno con heladas', 'Con riego por goteo'], a: 1 },
+      { q: 'La técnica AWD en arrozales reduce sobre todo…', o: ['CO₂', 'CH₄', 'N₂O', 'SO₂'], a: 1 },
+      { q: 'La mineralización transforma…', o: ['inorgánico en biomasa', 'orgánico en inorgánico', 'N₂ en NH₄⁺', 'sulfato en sulfuro'], a: 1 },
+    ],
+    order: [{ t: 'Desnitrificación', i: ['NO₃⁻', 'NO₂⁻', 'NO', 'N₂O', 'N₂'] }, { t: 'Nitrificación', i: ['NH₄⁺', 'NO₂⁻ (Nitrosomonas)', 'NO₃⁻ (Nitrobacter)'] }],
+    match: [
+      { t: 'Microorganismo y proceso', p: [['Rhizobium', 'Fijación de N₂'], ['Nitrosomonas', 'NH₄⁺ → NO₂⁻'], ['Desulfovibrio', 'SO₄²⁻ → H₂S'], ['Thiobacillus', 'S⁰ → SO₄²⁻'], ['Gallionella', 'Fe²⁺ → Fe³⁺'], ['Arqueas metanógenas', '→ CH₄']] },
+      { t: 'Ambiente y gas', p: [['Arrozal inundado', 'CH₄'], ['Rumen', 'CH₄ entérico'], ['Campo abonado y encharcado', 'N₂O'], ['Permafrost que se deshiela', 'CO₂ y CH₄']] },
+    ],
+    prac: ['cicloGen', 'vf5'],
+    links: [
+      { t: 'MITECO · Ganadería extensiva y cambio climático', u: 'https://www.miteco.gob.es/content/dam/miteco/es/cambio-climatico/temas/impactos-vulnerabilidad-y-adaptacion/informe_ganaderia_extensiva_tcm30-435573.pdf', d: 'El informe citado en las diapositivas sobre la vulnerabilidad de la ganadería extensiva en España.' },
+      { t: 'RTVE Lab · Salvar el Mar Menor', u: 'https://lab.rtve.es/las-claves/salvar-el-mar-menor-2019-12-10/', d: 'El reportaje enlazado en la diapositiva de la eutrofización del Mar Menor.' },
+      { t: 'BBC Mundo · Microbios del permafrost', u: 'https://www.bbc.com/mundo/vert-earth-39851987', d: 'El artículo enlazado en la diapositiva del deshielo.' },
+    ],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 6 (I) · CRECIMIENTO MICROBIANO                                   */
+  /* ===================================================================== */
+  const growthCurve = t => t < 2 ? 3 : t < 8 ? 3 + (t - 2) : t < 14 ? 9 : 9 - 0.35 * (t - 14);
+  T.push({
+    id: 'crecimiento', group: 't6', title: 'Tema 6 (I) · Crecimiento microbiano', short: '6.I · Crecimiento',
+    src: 'Diapositivas del Tema 6, sesión 1 (Prof. Miguel Ángel Rodríguez González)',
+    intro: R`Qué es crecer para un microorganismo, la <strong>fisión binaria</strong>, el <strong>tiempo de generación</strong> y las cuentas (N = N₀·2ⁿ con logaritmos), la <strong>curva de crecimiento</strong>, cómo se <strong>mide</strong> el crecimiento (y la gran anomalía del recuento en placa), el <strong>quimiostato</strong> y la depuradora, y los grupos según la temperatura.`,
+    sheet: R`
+# Crecer
+- Aumento ordenado de **todos los componentes** → más masa → **más células** (fisión binaria o gemación)
+- Cenocíticos (hongos filamentosos, actinomicetos): crece la colonia, no el nº de células → se mide **biomasa**
+- Casi siempre estudiamos **poblaciones**, no células sueltas
+# Fisión binaria
+1. **Replicación** del cromosoma circular desde **oriC**, en ambas direcciones
+2. **Segregación** de las copias mientras la célula se alarga
+3. **División**: **FtsZ** (tipo tubulina) forma el **anillo Z** y recluta al **divisoma**; el sistema **Min** evita los polos
+4. **Separación** en dos hijas idénticas
+- *E. coli*: ciclo de **20 min** aunque replicar le lleva 40 (empieza nuevas rondas antes de acabar)
+- Bacilos: pared nueva a lo largo (**MreB**, tipo actina) · cocos: solo desde el septo · gemación (levaduras, *Caulobacter*) · «letras chinas» (*Corynebacterium*)
+# Tiempo de generación (g)
+- Tiempo en duplicarse la población · *E. coli* ≈ **20 min** · mayoría 1–3 h · *M. tuberculosis* ≈ 15–20 h · suelo/océano: días
+# Las cuentas
+- **N = N₀ · 2ⁿ** · **n = t / g**
+- **log N = log N₀ + 0,301 · n** (recta: cada generación suma 0,301)
+- **n = (log N − log N₀) / 0,301** · **g = t / n**
+? log (a·b) = log a + log b · log 2ⁿ = n · 0,301 · log 10ˣ = x
+# Curva de crecimiento (cultivo cerrado, batch)
+| Fase | Qué pasa |
+|---|---|
+| **Latencia** | Sin aumento neto; fabrican enzimas. Larga si cambian a medio pobre o están dañadas |
+| **Exponencial** | Velocidad máxima, g mínimo; crecimiento equilibrado; **más sensibles a antimicrobianos** |
+| **Estacionaria** | Se agota un nutriente o se acumulan tóxicos; divisiones = muertes; **antibióticos y endosporas** |
+| **Muerte** | Caída exponencial (más lenta); crecimiento críptico |
+! El frío **no mata**: alarga la latencia y el g
+# Medir el crecimiento
+| Método | Mide | Pega |
+|---|---|---|
+| Peso seco, análisis químico | Biomasa | Mucha biomasa, laborioso |
+| **Turbidimetría** (DO) | Biomasa, rápida y no destructiva | Solo suspensiones; calibrar; DO < 0,5–0,7 |
+| **Petroff-Hausser**, DAPI, citometría | Totales (vivas + muertas) | ≥ 10⁶ cél/ml |
+| **Recuento en placa** | Viables cultivables (**ufc**) | 1–2 días; **30–300 colonias** |
+| NMP, filtración (0,45 µm) | Viables en aguas | Estimación |
+- **ufc/ml = n / (D × V)** · ej. 37 col. en 10⁻⁷ con 0,1 ml → 3,7 × 10⁹ ufc/ml
+- **Gran anomalía**: microscopio **100–1000 veces** más que la placa (suelo: 10⁹ cél/g frente a 10⁷ ufc/g) → necesidades desconocidas, oligótrofos, dependencia de otros, viables no cultivables
+# Quimiostato (cultivo continuo)
+- Entra medio y sale cultivo al mismo ritmo · **D = F / V** · balance **dX/dt = µX − DX**
+- Estado estacionario: **µ = D** · **g = 0,693 / D**
+- Usos: imitar la naturaleza, producción continua, competencia, **depuradoras**
+- EDAR: TRH = 1/D de horas → las nitrificantes se lavarían → se **recirculan fangos** (edad del fango de días)
+# Temperatura
+| Grupo | Óptima | Ejemplo |
+|---|---|---|
+| Psicrófilos | ≤ 15 °C | *Polaromonas vacuolata* |
+| Psicrotolerantes | 20–40 (crecen a 0) | ***Listeria*** (nevera) |
+| Mesófilos | 25–40 | *E. coli* (37) |
+| Termófilos | 45–80 | *Geobacillus stearothermophilus* |
+| Hipertermófilos | > 80 | *Pyrolobus fumarii* (106); *Methanopyrus* hasta 122 |
+`,
+    theory: [
+      { t: 'Qué significa crecer', h: R`
+<p>Para un microorganismo, crecer es un <strong>aumento ordenado de todos sus componentes</strong>, que lleva a más masa celular y, por fisión binaria o gemación, a <strong>más células</strong>. En los <strong>cenocíticos</strong> (hongos filamentosos, actinomicetos) aumenta el tamaño de la colonia, no el número de células.</p>
+<div class="two">
+<div class="note"><p><strong>Nivel celular:</strong> el ciclo celular: replicación y segregación del cromosoma, síntesis de envueltas y división.</p></div>
+<div class="note"><p><strong>Nivel poblacional:</strong> la cinética del crecimiento y los factores ambientales que cambian el tiempo de generación.</p></div>
+</div>
+<p>En microbiología casi siempre se estudian <strong>poblaciones</strong>: una célula sola es demasiado pequeña para seguirla.</p>` },
+      { t: 'El ciclo celular: fisión binaria', h: R`
+<ol>
+<li><strong>Replicación:</strong> el cromosoma circular se replica de forma semiconservativa desde un único origen (<strong>oriC</strong>) en las dos direcciones.</li>
+<li><strong>Segregación:</strong> las dos copias se separan hacia cada mitad de la célula mientras esta se alarga.</li>
+<li><strong>División:</strong> la proteína <strong>FtsZ</strong> (parecida a la tubulina) forma un anillo en el centro (<strong>anillo Z</strong>) y recluta al <strong>divisoma</strong>, que fabrica pared y membrana nuevas en el septo. El <strong>sistema Min</strong> impide que el anillo se forme en los polos.</li>
+<li><strong>Separación:</strong> el septo se completa y quedan dos hijas genéticamente idénticas.</li>
+</ol>
+<div class="key"><p>En condiciones óptimas <em>E. coli</em> se divide cada <strong>20 min</strong>, aunque replicar su cromosoma le lleva unos <strong>40</strong>: empieza nuevas rondas de replicación antes de terminar la anterior.</p></div>
+<h3>No todas crecen igual</h3>
+<ul>
+<li><strong>Bacilos:</strong> la pared nueva se inserta en muchos puntos a lo largo del cilindro (dirigido por <strong>MreB</strong>, parecida a la actina) y se alargan antes de dividirse.</li>
+<li><strong>Cocos:</strong> crecen solo desde el septo; el plano de las divisiones sucesivas da cadenas, racimos, tétradas…</li>
+<li><strong>Gemación:</strong> la hija sale como una yema, más pequeña (levaduras como <em>Saccharomyces cerevisiae</em>; bacterias como <em>Caulobacter</em> e <em>Hyphomicrobium</em>).</li>
+<li>Casos peculiares: división «en chasquido» de <em>Corynebacterium</em> (agrupaciones en V o en «letras chinas») y ramificaciones de los actinomicetos.</li>
+</ul>
+<div class="ojo"><p>En microorganismos filamentosos o que forman agregados no se pueden contar células: se mide <strong>biomasa</strong>.</p></div>` },
+      { t: 'Velocidad, tiempo de generación y crecimiento exponencial', h: R`
+<ul>
+<li><strong>Velocidad de crecimiento:</strong> cambio en el número de células o en la biomasa por unidad de tiempo.</li>
+<li><strong>Tiempo de generación (g)</strong> o de duplicación: lo que tarda una célula en dar dos, es decir, en duplicarse la población.</li>
+<li><strong>Crecimiento exponencial:</strong> la población se duplica en cada intervalo constante (cada g).</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th>Microorganismo</th><th>Tiempo de generación</th></tr></thead><tbody>
+<tr><td><em>Escherichia coli</em> (laboratorio)</td><td class="num">≈ 20 min</td></tr>
+<tr><td>Mayoría de bacterias en medio de cultivo</td><td class="num">1–3 h</td></tr>
+<tr><td><em>Mycobacterium tuberculosis</em></td><td class="num">≈ 15–20 h</td></tr>
+<tr><td>Bacterias del suelo o del océano</td><td class="num">Días o más</td></tr>
+</tbody></table></div>
+<p>Depende de la especie (genética) y de las condiciones: nutrientes, temperatura, pH, oxígeno y agua disponible.</p>` },
+      { t: 'Las matemáticas, paso a paso', h: R`
+<h3>Paso 1 · De la fisión binaria a N = N₀ · 2ⁿ</h3>
+<p>1 célula → 2 → 4 → 8: cada generación multiplica por 2. Tras n generaciones hay 2ⁿ (tras 10, 2¹⁰ = 1024). Si se parte de N₀ células, cada una hace lo mismo:</p>
+<div class="key"><p><strong>N = N₀ · 2ⁿ</strong> &nbsp;·&nbsp; N: células en el tiempo t; N₀: células al principio; n: generaciones. &nbsp; <strong>n = t / g</strong></p></div>
+<h3>Paso 2 · ¿Por qué logaritmos?</h3>
+<p>Porque pasar de 10³ a 10⁹ células no cabe en un eje normal y multiplicar por 2 una y otra vez da una curva difícil de leer. Tres reglas (base 10):</p>
+<ul>
+<li><strong>log 10ˣ = x</strong>: el logaritmo cuenta órdenes de magnitud (log 10⁶ = 6).</li>
+<li><strong>log (a · b) = log a + log b</strong>: log (5 × 10⁷) = 0,699 + 7 = 7,699.</li>
+<li><strong>log aⁿ = n · log a</strong>: log 2ⁿ = n · 0,301.</li>
+</ul>
+<p>Aplicadas a N = N₀ · 2ⁿ:</p>
+<div class="key"><p><strong>log N = log N₀ + 0,301 · n</strong> — la ecuación de una recta: cada generación suma 0,301 al logaritmo. Por eso, en escala logarítmica, la fase exponencial es una <strong>línea recta</strong>.</p></div>
+<h3>Paso 3 · Despejar n y calcular g</h3>
+<p><strong>n = (log N − log N₀) / 0,301</strong> &nbsp; y &nbsp; <strong>g = t / n</strong></p>
+<div class="ej"><p>N₀ = 5 × 10⁷ células/ml, N = 10⁸ células/ml, t = 2 h. log 10⁸ = 8; log (5 × 10⁷) = 7,699. n = (8 − 7,699) / 0,301 = <strong>1</strong> generación → g = 2 h / 1 = <strong>2 h</strong>.</p></div>
+<div class="ej"><p><strong>La leche fuera de la nevera:</strong> N₀ = 10 bacterias, g = 20 min. A las 2 h: n = 120/20 = 6 → 10 · 2⁶ = <strong>640</strong>. A las 4 h: n = 12 → 10 · 2¹² ≈ <strong>4,1 × 10⁴</strong>. A las 8 h: n = 24 → 10 · 2²⁴ ≈ <strong>1,7 × 10⁸</strong>. ¿A las 24 h 10²²? No: antes llega la fase estacionaria.</p></div>` },
+      { t: 'La curva de crecimiento (cultivo cerrado)', h: R`
+<p><strong>Cultivo discontinuo (batch):</strong> recipiente cerrado al que no se añaden nutrientes ni del que se quitan residuos.</p>
+<div data-w="plot" data-id="curva"></div>
+<div class="tw"><table class="t"><thead><tr><th>Fase</th><th>Velocidad</th><th>Qué pasa</th></tr></thead><tbody>
+<tr><td><strong>Latencia</strong></td><td>dN/dt = 0</td><td>Sin aumento neto: las células fabrican las enzimas y componentes que les faltan. Es <strong>larga</strong> si vienen de un medio rico a uno pobre, si están dañadas o envejecidas; casi desaparece si se pasan en fase exponencial al mismo medio.</td></tr>
+<tr><td><strong>Exponencial</strong></td><td>dN/dt = µN</td><td>Velocidad máxima y constante (g mínimo). Crecimiento <strong>equilibrado</strong>: todo aumenta al mismo ritmo. Células más homogéneas y <strong>más sensibles a los antimicrobianos</strong>.</td></tr>
+<tr><td><strong>Estacionaria</strong></td><td>dN/dt = 0</td><td>Se agota un nutriente esencial o se acumulan residuos tóxicos: <strong>divisiones = muertes</strong>. Metabolismo secundario: se producen <strong>antibióticos</strong> y se forman <strong>endosporas</strong>.</td></tr>
+<tr><td><strong>Muerte</strong></td><td>dN/dt = −k<sub>d</sub>·N</td><td>Las viables bajan de forma exponencial, más despacio que el crecimiento; puede haber <strong>crecimiento críptico</strong> a costa de las que mueren.</td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>«<strong>L-E-E-M</strong>»: <strong>L</strong>atencia (se prepara), <strong>E</strong>xponencial (se dispara), <strong>E</strong>stacionaria (se para), <strong>M</strong>uerte (se acaba).</p></div>
+<div class="key"><p>El crecimiento exponencial solo dura mientras hay recursos: en un sistema cerrado siempre llega la estacionaria. <strong>El frío no mata</strong>: alarga la latencia y el tiempo de generación (por eso la leche dura más en la nevera).</p></div>` },
+      { t: 'Cómo se mide el crecimiento', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Método</th><th>Mide</th><th>Cómo</th><th>Ventaja</th><th>Limitación</th></tr></thead><tbody>
+<tr><td>Peso seco</td><td>Biomasa</td><td>Centrifugar, secar y pesar</td><td>Directo; vale con hongos filamentosos y agregados</td><td>Necesita mucha biomasa</td></tr>
+<tr><td>Análisis químico</td><td>Biomasa</td><td>Proteína, ADN o N total</td><td>Proporcional a la biomasa</td><td>Laborioso</td></tr>
+<tr><td>Turbidimetría</td><td>Biomasa</td><td>Espectrofotómetro o nefelómetro (DO)</td><td>Rápida, no destructiva, en tiempo real</td><td>Solo suspensiones homogéneas; hay que calibrar</td></tr>
+<tr><td>Recuento directo</td><td>Vivas y muertas</td><td>Cámara de Petroff-Hausser, fluorescencia, citometría</td><td>Rápido; también las no cultivables</td><td>No distingue vivas de muertas; ≥ 10⁶ células/ml</td></tr>
+<tr><td>Recuento en placa</td><td>Solo cultivables</td><td>Diluciones seriadas y siembra: ufc/ml</td><td>Solo cuenta células capaces de dividirse</td><td>1–2 días; solo cultivables</td></tr>
+<tr><td>NMP y filtración</td><td>Solo cultivables</td><td>Tubos en serie (NMP); filtro de 0,45 µm</td><td>Muestras con pocos microorganismos (aguas)</td><td>NMP: estimación estadística</td></tr>
+</tbody></table></div>
+<h3>Turbidimetría</h3>
+<ul>
+<li><strong>Espectrofotómetro:</strong> a menos luz transmitida (más absorbancia, DO), más células. <strong>Nefelómetro:</strong> a más luz dispersada (a 90°), más células.</li>
+<li>La DO es proporcional al número de células solo en un intervalo (≈ DO &lt; 0,5–0,7): por encima, <strong>diluir</strong>.</li>
+<li>Necesita una <strong>curva de calibrado</strong> (DO frente a ufc) para cada microorganismo y condición.</li>
+<li>No sirve con agregados, filamentos o medios turbios, y no distingue vivas de muertas.</li>
+</ul>
+<h3>Cámara de Petroff-Hausser</h3>
+<div class="ej"><p>Media de <strong>12 células</strong> por cuadro grande × 25 cuadros = 300 células/mm² → profundidad 0,02 mm (× 50) = 1,5 × 10⁴ células/mm³ → × 1000 mm³/ml = <strong>1,5 × 10⁷ células/ml</strong>.</p></div>
+<p>Limitaciones: no distingue vivas de muertas, necesita ≥ 10⁶ células/ml y las bacterias móviles o muy pequeñas cuestan de contar. Alternativas: fluorescencia con <strong>DAPI</strong> o kits vivo/muerto y <strong>citometría de flujo</strong> (muy usadas en aguas y suelos).</p>
+<h3>Recuento de viables en placa</h3>
+<div class="key"><p><strong>ufc/ml = n / (D × V)</strong> &nbsp;·&nbsp; n: colonias; D: dilución sembrada; V: volumen sembrado (ml).</p></div>
+<div class="ej"><p>37 colonias en la dilución 10⁻⁷ sembrando 0,1 ml: 37 / (10⁻⁷ × 0,1) = <strong>3,7 × 10⁹ ufc/ml</strong>.</p></div>
+<ul>
+<li>Solo valen las placas con <strong>30–300 colonias</strong> (con menos el error estadístico es grande; con más se fusionan).</li>
+<li>Siembra en superficie: 0,1 ml con asa de Drigalski.</li>
+<li>Se dice <strong>ufc</strong> (unidades formadoras de colonias) porque una colonia puede venir de una célula o de un agregado.</li>
+</ul>
+<h3>La gran anomalía del recuento en placa</h3>
+<p>En muestras ambientales, el recuento al microscopio es <strong>100–1000 veces mayor</strong> que en placa (suelo agrícola: ≈ 10⁹ células/g al microscopio frente a ≈ 10⁷ ufc/g en agar nutritivo). Causas:</p>
+<ul>
+<li><strong>Necesidades desconocidas:</strong> nutrientes, factores de crecimiento o condiciones (O₂, pH) que el medio no reproduce.</li>
+<li><strong>Crecimiento muy lento:</strong> oligótrofos adaptados a muy pocos nutrientes.</li>
+<li><strong>Dependencia de otros:</strong> necesitan metabolitos o señales de otros microorganismos.</li>
+<li><strong>Latencia:</strong> células viables pero no cultivables.</li>
+</ul>` },
+      { t: 'Cultivo continuo: el quimiostato', h: R`
+<div class="tw"><table class="t"><thead><tr><th></th><th>Discontinuo (batch)</th><th>Continuo (quimiostato)</th></tr></thead><tbody>
+<tr><td>Sistema</td><td>Cerrado: no entra ni sale nada</td><td>Abierto: entra medio fresco y sale cultivo al mismo ritmo</td></tr>
+<tr><td>Nutrientes y residuos</td><td>Se agotan y se acumulan</td><td>Se renuevan continuamente</td></tr>
+<tr><td>Fases</td><td>Latencia, exponencial, estacionaria y muerte</td><td>Estado estacionario: densidad y velocidad constantes</td></tr>
+<tr><td>Velocidad</td><td>Máxima solo en la exponencial, poco tiempo</td><td>La fija el experimentador con la tasa de dilución</td></tr>
+<tr><td>Duración</td><td>Horas o días</td><td>Semanas o meses</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Tasa de dilución: D = F / V</strong> (h⁻¹), F: flujo de medio (ml/h), V: volumen. Es la fracción del volumen que se renueva cada hora.</li>
+<li><strong>Balance de células:</strong> dX/dt = µ·X − D·X (lo que crece menos lo que se lava).</li>
+<li><strong>Estado estacionario:</strong> <strong>µ = D</strong>: la velocidad específica de crecimiento iguala a la de dilución.</li>
+<li>Al fijar D se fija el tiempo de generación: <strong>g = ln 2 / µ = 0,693 / D</strong>.</li>
+</ul>
+<div class="key"><p>El cultivo continuo «congela» a la población en crecimiento equilibrado el tiempo que se quiera.</p></div>
+<h3>Para qué sirve</h3>
+<ul>
+<li><strong>Estudiar a los microorganismos como viven en la naturaleza:</strong> despacio y con pocos nutrientes.</li>
+<li><strong>Producir de forma continua</strong> biomasa, enzimas o metabolitos.</li>
+<li><strong>Ver quién gana la competencia:</strong> con un nutriente limitante gana la especie que crece mejor con menos sustrato (enriquecimiento, Tema 7).</li>
+<li><strong>Diseñar depuradoras:</strong> el reactor de una EDAR o un digestor de biogás son cultivos continuos.</li>
+</ul>
+<div class="eco"><p><strong>El reactor biológico de una depuradora:</strong> el agua pasa por el reactor en horas (tiempo de residencia hidráulico, <strong>TRH = 1/D</strong>), pero las bacterias <strong>nitrificantes</strong> crecen muy despacio: se «lavarían» y el amonio saldría sin tratar. Solución: <strong>recircular los fangos</strong> del decantador al reactor, de modo que la biomasa se queda días o semanas (<strong>edad del fango</strong>) aunque el agua solo esté unas horas.</p></div>` },
+      { t: 'La temperatura: valores cardinales', h: R`
+<p>Cada microorganismo tiene una temperatura <strong>mínima</strong>, <strong>óptima</strong> y <strong>máxima</strong>. Por debajo de la mínima la membrana se vuelve rígida y el transporte se ralentiza; por encima de la máxima, las proteínas se desnaturalizan y la membrana se vuelve demasiado fluida.</p>
+<div class="tw"><table class="t"><thead><tr><th>Grupo</th><th>Óptima</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Psicrófilos</td><td class="num">≤ 15 °C</td><td><em>Polaromonas vacuolata</em> (4 °C), hielo marino</td></tr>
+<tr><td>Psicrotolerantes</td><td class="num">20–40 °C (crecen a 0 °C)</td><td><em>Listeria</em>: crece en la nevera</td></tr>
+<tr><td>Mesófilos</td><td class="num">25–40 °C</td><td><em>Escherichia coli</em> (37 °C)</td></tr>
+<tr><td>Termófilos</td><td class="num">45–80 °C</td><td><em>Geobacillus stearothermophilus</em> (60 °C)</td></tr>
+<tr><td>Hipertermófilos</td><td class="num">&gt; 80 °C</td><td><em>Pyrolobus fumarii</em> (106 °C); <em>Methanopyrus kandleri</em> crece hasta 122 °C</td></tr>
+</tbody></table></div>
+<div class="ojo"><p>Refrigerar a 4 °C frena a los mesófilos patógenos, pero <strong>no a los psicrotolerantes</strong> como <em>Listeria</em>. Los intervalos de esta tabla son los del Tema 6; en el Tema 2 se daban otros límites (psicrófilos 0–10, mesófilos 10–45 °C): la idea es la misma.</p></div>` },
+    ],
+    plots: {
+      curva: { fns: [{ f: growthCurve, lbl: 'log nº de células viables' }], x: [0, 20], y: [2, 10], xstep: 2, h: 280, xl: 'tiempo (h)', yl: 'log células/ml',
+        alt: 'Curva de crecimiento: plana en latencia hasta las 2 h, recta ascendente en fase exponencial hasta las 8 h, meseta en fase estacionaria hasta las 14 h y descenso lento en fase de muerte' },
+    },
+    map: { t: 'Crecimiento microbiano', c: [
+      { t: 'Célula', c: [{ t: 'Fisión binaria: oriC, FtsZ, Min' }, { t: 'Gemación' }] },
+      { t: 'Población', c: [{ t: 'g: E. coli 20 min' }, { t: 'N = N₀·2ⁿ' }, { t: 'log N = log N₀ + 0,301·n' }] },
+      { t: 'Curva', c: [{ t: 'Latencia' }, { t: 'Exponencial' }, { t: 'Estacionaria' }, { t: 'Muerte' }] },
+      { t: 'Medida', c: [{ t: 'Biomasa: peso seco, DO' }, { t: 'Totales: Petroff-Hausser' }, { t: 'Viables: placa (ufc), NMP' }, { t: 'Gran anomalía' }] },
+      { t: 'Quimiostato', c: [{ t: 'D = F/V' }, { t: 'µ = D' }, { t: 'Depuradora: recirculación de fangos' }] },
+      { t: 'Temperatura', c: [{ t: 'Psicrófilos … hipertermófilos' }, { t: 'Listeria: psicrotolerante' }] },
+    ] },
+    cards: [
+      { f: 'Qué es crecer para un microorganismo', b: 'Aumento ordenado de todos sus componentes, que lleva a más masa y más células.' },
+      { f: 'Proteína del anillo Z', b: 'FtsZ (parecida a la tubulina): forma un anillo en el centro y recluta al divisoma.' },
+      { f: 'Sistema Min', b: 'Impide que el anillo Z se forme en los polos de la célula.' },
+      { f: 'MreB', b: 'Proteína parecida a la actina que dirige la inserción de pared a lo largo de los bacilos.' },
+      { f: '¿Cómo se divide E. coli cada 20 min si replicar le lleva 40?', b: 'Inicia nuevas rondas de replicación antes de terminar la anterior.' },
+      { f: 'Tiempo de generación', b: 'Tiempo que tarda la población en duplicarse. E. coli ≈ 20 min; mayoría 1–3 h; M. tuberculosis ≈ 15–20 h.' },
+      { f: 'Ecuación del crecimiento exponencial', b: 'N = N₀ · 2ⁿ, con n = t/g. En logaritmos: log N = log N₀ + 0,301·n.' },
+      { f: 'Cómo calcular el número de generaciones', b: 'n = (log N − log N₀) / 0,301.' },
+      { f: '¿Por qué la fase exponencial es una recta en escala logarítmica?', b: 'Porque log N = log N₀ + 0,301·n: cada generación suma siempre 0,301.' },
+      { f: 'Fase de latencia', b: 'Sin aumento neto; las células sintetizan lo que les falta. Larga si pasan de medio rico a pobre o están dañadas.' },
+      { f: 'Fase exponencial', b: 'Velocidad máxima y constante, crecimiento equilibrado, células más sensibles a los antimicrobianos.' },
+      { f: 'Fase estacionaria', b: 'Nutriente agotado o tóxicos acumulados: divisiones = muertes. Metabolismo secundario: antibióticos y endosporas.' },
+      { f: '¿El frío mata a las bacterias?', b: 'No: alarga la latencia y el tiempo de generación.' },
+      { f: 'Turbidimetría: límites', b: 'Solo suspensiones homogéneas, hay que calibrar, DO lineal solo hasta ≈ 0,5–0,7 y no distingue vivas de muertas.' },
+      { f: 'Cámara de Petroff-Hausser', b: 'Recuento directo al microscopio: rápido, pero cuenta vivas y muertas y necesita ≥ 10⁶ células/ml.' },
+      { f: 'Fórmula del recuento en placa', b: 'ufc/ml = n / (D × V). Solo placas con 30–300 colonias.' },
+      { f: '¿Por qué ufc y no células?', b: 'Porque una colonia puede salir de una célula o de un agregado.' },
+      { f: 'La gran anomalía del recuento en placa', b: 'El recuento al microscopio es 100–1000 veces mayor que en placa: necesidades desconocidas, oligótrofos lentos, dependencia de otros, viables no cultivables.' },
+      { f: 'Tasa de dilución', b: 'D = F/V: fracción del volumen del quimiostato que se renueva por hora.' },
+      { f: 'Estado estacionario del quimiostato', b: 'µ = D: la velocidad de crecimiento iguala a la de dilución. g = 0,693/D.' },
+      { f: '¿Por qué se recirculan fangos en una depuradora?', b: 'Porque las nitrificantes crecen más despacio de lo que tarda el agua en pasar (TRH = 1/D) y se lavarían; así la biomasa se queda días o semanas.' },
+      { f: 'Psicrotolerante típico de la nevera', b: 'Listeria: óptima de 20–40 °C pero crece a 0 °C.' },
+      { f: 'Hipertermófilo récord', b: 'Methanopyrus kandleri, que crece hasta 122 °C (Pyrolobus fumarii: óptima 106 °C).' },
+    ],
+    quiz: [
+      { q: 'Partes de 100 bacterias con g = 30 min. ¿Cuántas habrá a las 2 h?', o: ['400', '800', '1600', '3200'], a: 2, w: 'n = 120/30 = 4; 100 · 2⁴ = 1600.' },
+      { q: 'En la fase exponencial, en escala logarítmica, la curva es…', o: ['una exponencial', 'una recta', 'una meseta', 'una parábola'], a: 1 },
+      { q: 'Se producen antibióticos y se forman endosporas en la fase…', o: ['de latencia', 'exponencial', 'estacionaria', 'de muerte'], a: 2 },
+      { q: 'Las células son más sensibles a los antimicrobianos en la fase…', o: ['de latencia', 'exponencial', 'estacionaria', 'de muerte'], a: 1 },
+      { q: '45 colonias en la dilución 10⁻⁶ sembrando 0,1 ml dan…', o: ['4,5 × 10⁶ ufc/ml', '4,5 × 10⁸ ufc/ml', '4,5 × 10⁵ ufc/ml', '4,5 × 10⁷ ufc/ml'], a: 1, w: '45 / (10⁻⁶ × 0,1) = 4,5 × 10⁸.' },
+      { q: '¿Qué método cuenta también las células no cultivables?', o: ['Recuento en placa', 'NMP', 'Recuento directo al microscopio', 'Filtración y siembra'], a: 2 },
+      { q: 'Una placa con 520 colonias…', o: ['se cuenta igual', 'no vale: se fusionan las colonias', 'se multiplica por 10', 'indica contaminación'], a: 1 },
+      { q: 'En un quimiostato en estado estacionario…', o: ['µ > D', 'µ = D', 'µ < D', 'no hay crecimiento'], a: 1 },
+      { q: 'La proteína FtsZ…', o: ['replica el ADN', 'forma el anillo de división', 'da forma de bacilo', 'impide la división en los polos'], a: 1 },
+      { q: 'Listeria crece en la nevera porque es…', o: ['psicrófila estricta', 'psicrotolerante', 'termófila', 'mesófila estricta'], a: 1 },
+      { q: 'El recuento al microscopio de un suelo suele ser, respecto al de placa…', o: ['igual', '10 veces menor', '100–1000 veces mayor', '10⁶ veces mayor'], a: 2 },
+    ],
+    order: [{ t: 'Fases de la curva de crecimiento', i: ['Latencia', 'Exponencial', 'Estacionaria', 'Muerte'] },
+      { t: 'Fisión binaria', i: ['Replicación desde oriC', 'Segregación de las copias', 'Anillo Z (FtsZ) y divisoma', 'Separación de las hijas'] }],
+    match: [{ t: 'Método y qué mide', p: [['Peso seco', 'Biomasa'], ['Turbidimetría', 'Biomasa (DO)'], ['Petroff-Hausser', 'Células totales'], ['Recuento en placa', 'Viables cultivables'], ['Filtración 0,45 µm', 'Viables en aguas']] }],
+    ex: [
+      { id: 'c1', set: 'Problemas de crecimiento', n: '1', t: 'Tiempo de generación', lvl: 1,
+        q: R`Un cultivo pasa de <strong>2 × 10³</strong> a <strong>6,4 × 10⁴</strong> células/ml en <strong>100 min</strong> de fase exponencial. Calcula el número de generaciones y el tiempo de generación.`,
+        hint: 'n = (log N − log N₀) / 0,301 y g = t / n.',
+        s: ['log N₀ = log 2 + 3 = 0,301 + 3 = 3,301.', 'log N = log 6,4 + 4 = 0,806 + 4 = 4,806.', 'n = (4,806 − 3,301) / 0,301 = 1,505 / 0,301 = <strong>5 generaciones</strong> (comprobación: 6,4 × 10⁴ / 2 × 10³ = 32 = 2⁵).', 'g = t / n = 100 / 5 = <strong>20 min</strong>.'],
+        a: 'n = 5; g = 20 min.' },
+      { id: 'c2', set: 'Problemas de crecimiento', n: '2', t: '¿Cuántas habrá?', lvl: 1,
+        q: R`Un alimento se contamina con <strong>50 bacterias</strong> que se dividen cada <strong>40 min</strong>. ¿Cuántas habrá a las <strong>6 h</strong> si siguen en fase exponencial?`,
+        hint: 'Primero n = t / g con t en minutos.',
+        s: ['t = 6 h = 360 min → n = 360 / 40 = 9 generaciones.', 'N = N₀ · 2ⁿ = 50 · 2⁹ = 50 · 512 = <strong>25 600</strong> bacterias (≈ 2,6 × 10⁴).', 'Con logaritmos: log N = log 50 + 9 · 0,301 = 1,699 + 2,709 = 4,408 → N = 10⁴·⁴⁰⁸ ≈ 2,56 × 10⁴.'],
+        a: '25 600 bacterias.' },
+      { id: 'c3', set: 'Problemas de crecimiento', n: '3', t: 'Recuento en placa', lvl: 1,
+        q: R`De una muestra de suelo (1 g en 9 ml) se hacen diluciones decimales y se siembran 0,1 ml. Las placas dan: 10⁻⁴ → incontables; 10⁻⁵ → <strong>168</strong> colonias; 10⁻⁶ → <strong>15</strong> colonias. ¿Cuántas ufc/g tiene el suelo?`,
+        hint: 'Solo vale la placa con 30–300 colonias.',
+        s: ['Solo sirve la placa de 10⁻⁵ (168 colonias, entre 30 y 300); la de 10⁻⁶ tiene menos de 30.', 'ufc/g = n / (D × V) = 168 / (10⁻⁵ × 0,1) = 168 / 10⁻⁶ = <strong>1,68 × 10⁸ ufc/g</strong>.', '(La primera suspensión 1 g + 9 ml ya es la dilución 10⁻¹, que va incluida en la cuenta de diluciones.)'],
+        a: '1,68 × 10⁸ ufc/g.' },
+      { id: 'c4', set: 'Problemas de crecimiento', n: '4', t: 'Petroff-Hausser', lvl: 2,
+        q: R`En una cámara de Petroff-Hausser (25 cuadros = 1 mm², profundidad 0,02 mm) cuentas una media de <strong>8 células</strong> por cuadro grande. ¿Cuántas células/ml hay? ¿Por qué el recuento en placa de la misma muestra puede salir menor?`,
+        hint: '× 25 → por mm²; × 50 → por mm³; × 1000 → por ml.',
+        s: ['8 × 25 = 200 células/mm².', '200 × 50 (1 / 0,02 mm) = 10⁴ células/mm³.', '10⁴ × 1000 = <strong>10⁷ células/ml</strong>.', 'La placa sale menor porque el microscopio cuenta también las <strong>muertas</strong> y las <strong>no cultivables</strong>, y en la placa un agregado da una sola colonia.'],
+        a: '10⁷ células/ml.' },
+      { id: 'c5', set: 'Problemas de crecimiento', n: '5', t: 'Quimiostato', lvl: 2,
+        q: R`Un quimiostato de <strong>2 l</strong> recibe <strong>500 ml/h</strong> de medio. Calcula la tasa de dilución, la velocidad de crecimiento en estado estacionario y el tiempo de generación. ¿Qué pasa si subes el flujo por encima de lo que la bacteria puede crecer?`,
+        hint: 'D = F / V; en estado estacionario µ = D; g = 0,693 / D.',
+        s: ['D = F / V = 0,5 l/h / 2 l = <strong>0,25 h⁻¹</strong>.', 'En estado estacionario µ = D = <strong>0,25 h⁻¹</strong>.', 'g = 0,693 / 0,25 = <strong>2,77 h</strong> (≈ 2 h 46 min).', 'Si D supera la velocidad máxima de crecimiento, se lavan más células de las que se forman y el cultivo se <strong>lava</strong> (desaparece): es lo que les pasaría a las nitrificantes de una depuradora sin recirculación de fangos.'],
+        a: 'D = µ = 0,25 h⁻¹; g ≈ 2,8 h.' },
+    ],
+    prac: ['creci', 'ufcGen', 'vf6'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 6 (II) · CONTROL DEL CRECIMIENTO: MÉTODOS FÍSICOS Y QUÍMICOS     */
+  /* ===================================================================== */
+  T.push({
+    id: 'control', group: 't6', title: 'Tema 6 (II) · Control del crecimiento: muerte, métodos físicos y químicos', short: '6.II · Control del crecimiento',
+    src: 'Diapositivas del Tema 6, sesiones 2 y 3 (Prof. Miguel Ángel Rodríguez González)',
+    intro: R`La <strong>cinética de muerte</strong> (los microbios no mueren todos a la vez) y los valores <strong>D, z y F</strong>, la diferencia entre esterilizar, desinfectar y antisepsia, los <strong>métodos físicos</strong> (calor húmedo y seco, filtración, radiaciones) y los <strong>agentes químicos</strong> (desinfectantes, antisépticos y esterilizantes químicos).`,
+    sheet: R`
+# Cinética de muerte
+- Exponencial (1.er orden): **N = N₀ · e⁻ᵏᵗ** · en log, recta: **log N = log N₀ − t / D**
+- **Valor D**: tiempo (a una T o dosis) que mata el **90 %** = baja un orden de magnitud
+- **Valor z**: subida de T que divide D **entre 10** (endosporas ≈ **10 °C**)
+- **Valor F**: tiempo equivalente a 121 °C · conservas: **12D** de *C. botulinum* (D₁₂₁ ≈ 0,2 min → F₀ ≈ 2,5–3 min)
+- Nº de reducciones = **log N₀ − log N final** · tiempo = **nº × D**
+- Eficacia: carga inicial · tipo (**esporas ≫ vegetativas**; estacionaria > exponencial) · entorno (materia orgánica, grasa, pH)
+! Doble de bacterias **no** es doble de tiempo: solo log 2 ≈ 0,3 D más
+# Autoclave: por qué 121 °C 15–20 min
+- 10⁶ esporas, D₁₂₁ = 1,5 min, objetivo 10⁻⁶ → **12 reducciones** × 1,5 = **18 min**
+- A 111 °C (z = 10): D = 15 min → 180 min
+# Vocabulario
+- **Esterilización**: todo, **incluidas esporas** (objetos, medios)
+- **Desinfección**: patógenos vegetativos, no siempre esporas (objetos)
+- **Antisepsia**: química sobre **piel y mucosas**
+- **Higienización**: hasta niveles seguros (superficies de alimentos)
+- **Quimioterapia**: dentro del hospedador
+- **-cida** mata · **-stático** frena mientras está presente
+# Métodos físicos
+| Método | Mecanismo | Condiciones | Para |
+|---|---|---|---|
+| **Calor húmedo** (autoclave) | Desnaturaliza proteínas, funde membranas | **121 °C, 15–20 min**; glucosa 115 °C 30 min | Medios, material, residuos |
+| **Calor seco** | Oxida | Horno **160–170 °C, 2–3 h** · flameado · incineración > 800 °C | Vidrio, metal, aceites, asas |
+| **Filtración** | Retiene (no mata) | **0,22 µm**; HEPA (99,97 % de 0,3 µm) | Líquidos termolábiles |
+| **Ionizantes** (γ, X, e⁻) | Rompen ADN, radicales | **25 kGy** | Plástico envasado, especias |
+| **UV** | **Dímeros de timina** | **253,7 nm** (ADN absorbe a 260) | Superficies, aire, agua clara |
+- Calor húmedo actúa a menos T que el seco (el agua rompe los puentes de H)
+| Tratamiento | Condiciones | ¿Esteriliza? |
+|---|---|---|
+| Ebullición | 100 °C, 10–30 min | No |
+| **Tindalización** | 100 °C 30 min, 3 días | Casi siempre |
+| Pasteurización LTLT | **63 °C, 30 min** | No |
+| Pasteurización HTST | **72 °C, 15 s** | No |
+| **UHT** | **135–150 °C, 2–5 s** | Esterilización comercial |
+- UV: **no atraviesa** vidrio, plástico, papel ni agua turbia
+# Agentes químicos
+| Grupo | Ejemplo | ¿Esporas? |
+|---|---|---|
+| Alcoholes | Etanol **70 %** (mejor que 96) | No |
+| Halógenos | Lejía, povidona yodada | A dosis altas |
+| Fenoles | Fenol, triclosán (Lister) | No |
+| Amonios cuaternarios | Benzalconio | No |
+| Biguanidas | Clorhexidina | No |
+| Metales | Ag, Cu | No |
+| **Aldehídos** | Glutaraldehído 2 %, formaldehído | **Sí** |
+| **Peróxidos** | H₂O₂, ácido peracético | **Sí** |
+| **Gases** | **Óxido de etileno** | **Sí** |
+- Resistencia: **priones > endosporas > micobacterias > virus sin envoltura** > hongos > bacterias vegetativas > virus con envoltura
+- Evaluación: coeficiente fenol, CMI/CMB, normas UNE-EN
+`,
+    theory: [
+      { t: 'Cinética de muerte microbiana', h: R`
+<p>Los microorganismos <strong>no mueren todos a la vez</strong>: la muerte sigue una cinética <strong>exponencial (de primer orden)</strong>, N = N₀ · e⁻ᵏᵗ, que en escala logarítmica es una recta de pendiente −1/D:</p>
+<div class="key"><p><strong>log N = log N₀ − t / D</strong> &nbsp;·&nbsp; <strong>Valor D</strong> (tiempo de reducción decimal): tiempo, a una temperatura o dosis determinada, necesario para matar el <strong>90 %</strong> de la población, es decir, para reducirla <strong>un orden de magnitud</strong>.</p></div>
+<div data-w="plot" data-id="muerte"></div>
+<div class="ej"><p>D₁₂₁ = 1,5 min → en 1,5 min queda 1 de cada 10; en 3 min, 1 de cada 100.</p></div>
+<h3>Valores z y F</h3>
+<ul>
+<li><strong>D depende de la temperatura:</strong> la misma población necesita ≈ 40 min a 50 °C, ≈ 12 min a 60 °C y ≈ 3 min a 70 °C para reducirse un 90 %.</li>
+<li><strong>Valor z:</strong> aumento de temperatura que <strong>reduce D diez veces</strong>. Para las endosporas, ≈ <strong>10 °C</strong>: subir 10 °C acorta el tratamiento diez veces.</li>
+<li><strong>Valor F:</strong> tiempo total equivalente a 121 °C que recibe un producto. En conservas se exige el <strong>criterio 12D</strong>: reducir 12 órdenes de magnitud las esporas de <em>Clostridium botulinum</em> (con D₁₂₁ ≈ 0,2 min, F₀ ≈ 2,5–3 min).</li>
+</ul>
+<h3>De qué depende la eficacia</h3>
+<ul>
+<li><strong>Número inicial</strong> de microorganismos (más carga, más tiempo).</li>
+<li><strong>Tipo y estado:</strong> esporas ≫ células vegetativas; fase estacionaria más resistente que la exponencial.</li>
+<li><strong>Entorno:</strong> materia orgánica, grasas, pH, agua.</li>
+</ul>
+<div class="ej"><p><strong>¿Por qué el autoclave va a 121 °C durante 15–20 min?</strong> N₀ = 10⁶ endosporas, D₁₂₁ = 1,5 min, objetivo 10⁻⁶ (una espora en un millón de lotes). Reducciones: 6 − (−6) = <strong>12 (12D)</strong>. Tiempo = 12 × 1,5 = <strong>18 min</strong>. Con 10 veces más contaminación (10⁷): 13 × 1,5 = 19,5 min, solo 1,5 min más. Si el autoclave solo llegase a 111 °C (z = 10 °C): D₁₁₁ = 15 min → harían falta 180 min; con los 18 min habituales solo habría 1,2 reducciones y quedarían ≈ 6,3 × 10⁴ esporas.</p></div>
+<div class="key"><p>Por eso las conservas caseras hervidas a 100 °C no quedan estériles (las endosporas sobreviven) y la olla exprés sí se acerca (115–120 °C, como un autoclave casero). Y el doble de contaminación no exige el doble de tiempo: solo log 2 ≈ 0,3 D más.</p></div>
+<p>Las endosporas de <em>Geobacillus stearothermophilus</em> se usan como <strong>indicador biológico</strong> del autoclave por su gran resistencia al calor.</p>` },
+      { t: 'Cada palabra significa algo distinto', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Término</th><th>Qué hace</th><th>Sobre qué</th></tr></thead><tbody>
+<tr><td><strong>Esterilización</strong></td><td>Elimina <strong>todas</strong> las formas de vida, <strong>incluidas las endosporas</strong></td><td>Objetos y medios</td></tr>
+<tr><td><strong>Desinfección</strong></td><td>Elimina o inactiva los patógenos vegetativos, no necesariamente las esporas</td><td>Objetos inanimados</td></tr>
+<tr><td><strong>Antisepsia</strong></td><td>Compuestos químicos que destruyen o inhiben patógenos vegetativos</td><td><strong>Piel y mucosas</strong></td></tr>
+<tr><td><strong>Higienización</strong></td><td>Reduce la carga a niveles seguros para la salud pública</td><td>Superficies en contacto con alimentos</td></tr>
+<tr><td><strong>Quimioterapia</strong></td><td>Agentes químicos que destruyen o inhiben microorganismos</td><td>Dentro del hospedador</td></tr>
+</tbody></table></div>
+<p><strong>-cida</strong> (bactericida, fungicida, virucida): <strong>mata</strong>. <strong>-stático</strong> (bacteriostático, fungistático): impide el crecimiento <strong>solo mientras está presente</strong>.</p>
+<div class="mnemo"><p>El instrumental del quirófano se <strong>esteriliza</strong>; la mesa se <strong>desinfecta</strong>; la piel antes de una inyección se trata con un <strong>antiséptico</strong>.</p></div>` },
+      { t: 'Métodos físicos', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Método</th><th>¿Esteriliza?</th><th>Mecanismo</th><th>Condiciones</th><th>Para qué</th></tr></thead><tbody>
+<tr><td><strong>Calor húmedo</strong></td><td>Sí</td><td>Vapor: desnaturaliza proteínas y altera membranas</td><td>Autoclave 121 °C, 15–20 min</td><td>Medios, material, residuos</td></tr>
+<tr><td><strong>Calor seco</strong></td><td>Sí</td><td>Oxida los componentes; necesita más T</td><td>Horno 160–170 °C 2–3 h · flameado · incineración</td><td>Vidrio, metal, aceites; asas; residuos</td></tr>
+<tr><td><strong>Filtración</strong></td><td>Sí*</td><td>No mata: retiene por tamaño</td><td>Membrana de 0,22 µm; HEPA para el aire</td><td>Líquidos termolábiles: antibióticos, vitaminas, sueros</td></tr>
+<tr><td><strong>Ionizantes</strong></td><td>Sí</td><td>Rompen el ADN y forman radicales</td><td>Rayos γ, X, electrones: 25 kGy</td><td>Material sanitario de plástico envasado; especias</td></tr>
+<tr><td><strong>Ultravioleta</strong></td><td>¿?</td><td>Dímeros de timina en el ADN</td><td>Lámparas germicidas de 253,7 nm</td><td>Superficies, aire y agua clara: cabinas</td></tr>
+</tbody></table></div>
+<p>* La filtración no retiene la mayoría de los virus. Ebullición y pasteurización <strong>no esterilizan</strong>.</p>
+<h3>Calor húmedo: el autoclave</h3>
+<p>El calor inactiva por desnaturalización de proteínas y fusión de los lípidos de membrana al romper enlaces débiles (sobre todo puentes de hidrógeno). Con agua estos enlaces se rompen más fácilmente, así que <strong>el calor húmedo actúa a menor temperatura que el seco</strong>. Autoclave: <strong>121 °C, 15–20 min</strong>, vapor saturado a ≈ 1 atm por encima de la atmosférica (Chamberland, 1879). Grandes volúmenes: 30–40 min (el centro tarda en calentarse). Medios con glucosa: <strong>115 °C, 30 min</strong> (si no, se carameliza).</p>
+<div class="tw"><table class="t"><thead><tr><th>Tratamiento</th><th>Condiciones</th><th>¿Esteriliza?</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Ebullición</td><td>100 °C, 10–30 min</td><td>No: las esporas sobreviven</td><td>Agua de bebida en emergencias</td></tr>
+<tr><td><strong>Tindalización</strong></td><td>100 °C, 30 min, 3 días seguidos</td><td>Casi siempre</td><td>Productos que no toleran 121 °C: entre calentamientos germinan las esporas y la siguiente ebullición mata a las vegetativas</td></tr>
+<tr><td>Pasteurización lenta (LTLT)</td><td>63 °C, 30 min</td><td>No</td><td>Leche, vino, zumos</td></tr>
+<tr><td>Pasteurización rápida (HTST)</td><td>72 °C, 15 s</td><td>No</td><td>Leche fresca (necesita nevera)</td></tr>
+<tr><td><strong>UHT</strong></td><td>135–150 °C, 2–5 s</td><td>Esterilización comercial</td><td>Leche de brik: meses a temperatura ambiente</td></tr>
+</tbody></table></div>
+<p>Pasteur ideó el calentamiento suave para que el vino no se agriase; hoy se pasteuriza sobre todo para eliminar patógenos de la leche (<em>Mycobacterium bovis</em>, <em>Listeria</em>, <em>Brucella</em>).</p>
+<h3>Calor seco</h3>
+<p>Sin agua hace falta más energía; además oxida los componentes celulares y concentra los electrolitos. <strong>Horno Pasteur</strong> 160–170 °C 2–3 h (vidrio, metal, aceites y grasas que el vapor no atraviesa); <strong>flameado</strong> al rojo vivo (asas, agujas, bocas de tubos); <strong>incineración</strong> &gt; 800 °C (residuos biológicos).</p>
+<h3>Filtración</h3>
+<p>Quita los microorganismos de un líquido o gas <strong>sin calentarlo</strong>: el método para soluciones termolábiles. <strong>0,22 µm</strong>: esterilizante (retiene bacterias); <strong>0,45 µm</strong>: hongos y recuento de bacterias en aguas. Filtros de <strong>profundidad</strong> (maraña de fibras: prefiltros y <strong>HEPA</strong>, que retienen ≥ 99,97 % de las partículas de 0,3 µm) y de <strong>membrana</strong> (poros uniformes, tamizado: líquidos y recuento en aguas).</p>
+<h3>Radiaciones ionizantes</h3>
+<p>Rayos gamma (⁶⁰Co, ¹³⁷Cs), rayos X y haces de electrones. <strong>Muy penetrantes</strong>: esterilizan productos ya envasados (jeringas, guantes, placas de Petri, especias). <strong>10 Gy</strong> matan a una persona; <strong>25 kGy</strong> es la dosis habitual para esterilizar material sanitario. Efectos: letal directo (roturas de las dos cadenas del ADN), letal indirecto (la radiólisis del agua genera radicales OH·, H· y H₂O₂) y mutagénico.</p>
+<h3>Radiación ultravioleta</h3>
+<p>Lámparas germicidas de <strong>253,7 nm</strong>: forman <strong>dímeros de timina</strong> que bloquean la replicación. El ADN absorbe al máximo a <strong>260 nm</strong> (las proteínas a 280 y &lt; 220 nm), y el espectro germicida coincide con el del ADN porque del cromosoma solo hay una copia (de proteínas y ARN hay muchas que se resintetizan). <strong>Limitación:</strong> poco penetrante; no atraviesa vidrio, la mayoría de plásticos, papel ni agua turbia: solo superficies, aire y agua clara.</p>
+<h3>¿Qué método elegirías?</h3>
+<div class="tw"><table class="t"><thead><tr><th>Caso</th><th>Método</th><th>Por qué</th></tr></thead><tbody>
+<tr><td>Medio de cultivo con glucosa</td><td>Autoclave 115 °C, 30 min</td><td>Esterilizar sin caramelizar la glucosa</td></tr>
+<tr><td>Antibiótico termolábil</td><td>Filtración 0,22 µm</td><td>Líquido que no resiste el calor</td></tr>
+<tr><td>Placas de Petri de plástico</td><td>Radiación gamma</td><td>El plástico se funde en el autoclave; ya envasadas</td></tr>
+<tr><td>Pipetas de vidrio</td><td>Calor seco (160–180 °C) o autoclave</td><td>El vidrio aguanta; el seco no deja humedad</td></tr>
+<tr><td>Interior de una cabina</td><td>UV + etanol 70 %</td><td>Superficie: basta desinfectar</td></tr>
+<tr><td>Residuos biológicos</td><td>Autoclave o incineración</td><td>Inactivarlo todo antes de tirarlo</td></tr>
+<tr><td>Leche de brik</td><td>UHT + envasado aséptico</td><td>Esteriliza alterando poco el sabor</td></tr>
+<tr><td>Especias para exportar</td><td>Radiación ionizante</td><td>Producto seco que no se puede calentar ni mojar</td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>Para elegir, cuatro preguntas: ¿esterilizar o basta desinfectar? ¿Resiste el calor? ¿Es líquido, sólido o superficie? ¿Es de un solo uso o está envasado?</p></div>` },
+      { t: 'Agentes químicos: desinfectantes y antisépticos', h: R`
+<div class="two">
+<div class="note"><p><strong>Toxicidad no selectiva</strong> (dañan también al hospedador → solo uso externo): esterilizantes (todo, incluidas esporas), desinfectantes (objetos y superficies), antisépticos (piel y mucosas) e higienizantes.</p></div>
+<div class="note"><p><strong>Toxicidad selectiva</strong> (uso in vivo): quimioterápicos antimicrobianos, sintéticos (sulfamidas, quinolonas) o naturales (antibióticos). Ver <a href="#micro.antibioticos">6.III</a>.</p></div>
+</div>
+<div class="tw"><table class="t"><thead><tr><th>Grupo</th><th>Ejemplos</th><th>Cómo actúan</th><th>Usos</th><th>¿Esporas?</th></tr></thead><tbody>
+<tr><td>Alcoholes</td><td>Etanol e isopropanol al 70 %</td><td>Desnaturalizan proteínas y disuelven lípidos (hace falta agua)</td><td>Piel, superficies, material</td><td>No</td></tr>
+<tr><td>Halógenos</td><td>Hipoclorito (lejía), cloro, povidona yodada</td><td>Oxidantes</td><td>Agua potable, superficies, heridas</td><td>A dosis altas</td></tr>
+<tr><td>Fenoles</td><td>Fenol, cresoles, triclosán</td><td>Dañan la membrana y desnaturalizan proteínas</td><td>Superficies; histórico (Lister)</td><td>No</td></tr>
+<tr><td>Amonios cuaternarios</td><td>Cloruro de benzalconio</td><td>Detergentes catiónicos: alteran la membrana</td><td>Superficies, industria alimentaria</td><td>No</td></tr>
+<tr><td>Biguanidas</td><td>Clorhexidina</td><td>Alteran la membrana</td><td>Piel, mucosas, colutorios</td><td>No</td></tr>
+<tr><td>Metales</td><td>Plata, cobre (antes mercurio)</td><td>Se unen a grupos −SH de proteínas</td><td>Recubrimientos, apósitos</td><td>No</td></tr>
+<tr><td><strong>Aldehídos</strong></td><td>Glutaraldehído, formaldehído</td><td>Alquilan proteínas y ácidos nucleicos</td><td>Esterilización química de material</td><td><strong>Sí</strong></td></tr>
+<tr><td><strong>Peróxidos</strong></td><td>H₂O₂, ácido peracético</td><td>Oxidantes (radicales libres)</td><td>Material médico, superficies</td><td><strong>Sí</strong></td></tr>
+<tr><td><strong>Gases</strong></td><td>Óxido de etileno</td><td>Alquilante; muy penetrante</td><td>Material termolábil envasado</td><td><strong>Sí</strong></td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>Matan esporas los «<strong>A-P-G</strong>»: <strong>A</strong>ldehídos, <strong>P</strong>eróxidos y <strong>G</strong>ases (óxido de etileno). Los demás, no (los halógenos solo a dosis altas).</p></div>
+<h3>Esterilización química (cuando no se puede usar calor)</h3>
+<ul>
+<li><strong>Óxido de etileno:</strong> gas alquilante muy penetrante; esteriliza a 37–63 °C material termolábil envasado (jeringas, catéteres). Tóxico: exige horas de aireación.</li>
+<li><strong>Ácido peracético:</strong> oxidante rápido y esporicida; endoscopios. Se descompone en ácido acético, agua y oxígeno.</li>
+<li><strong>Peróxido de hidrógeno</strong> en vapor o plasma: oxida a ≈ 45–55 °C sin residuos tóxicos; instrumental delicado (no celulosa ni líquidos).</li>
+<li><strong>Glutaraldehído 2 %:</strong> desinfección de alto nivel en ≈ 20 min; esterilización por inmersión ≈ 10 h. Endoscopios. Irritante.</li>
+<li><strong>Formaldehído</strong> (gas o vapor): descontaminación de cabinas y salas. Tóxico y cancerígeno.</li>
+</ul>
+<div class="key"><p>Solo si el material no resiste el calor: son más lentos, caros y tóxicos. Si se puede, el <strong>autoclave</strong> sigue siendo el método de elección.</p></div>
+<h3>No todos resisten igual</h3>
+<figure class="fig"><svg viewBox="0 0 520 290" role="img" aria-label="Escalera de resistencia a desinfectantes, de más resistentes a más sensibles: priones, endosporas bacterianas, micobacterias, virus sin envoltura, hongos, bacterias vegetativas y virus con envoltura">
+<g font-size="14" fill="currentColor">
+<rect x="20" y="15" width="340" height="32" rx="6" class="fl1" fill-opacity=".55"/><text x="34" y="36">Priones</text>
+<rect x="20" y="53" width="310" height="32" rx="6" class="fl1" fill-opacity=".47"/><text x="34" y="74">Endosporas bacterianas</text>
+<rect x="20" y="91" width="280" height="32" rx="6" class="fl1" fill-opacity=".4"/><text x="34" y="112">Micobacterias (ácidos micólicos)</text>
+<rect x="20" y="129" width="250" height="32" rx="6" class="fl1" fill-opacity=".33"/><text x="34" y="150">Virus sin envoltura</text>
+<rect x="20" y="167" width="220" height="32" rx="6" class="fl1" fill-opacity=".26"/><text x="34" y="188">Hongos</text>
+<rect x="20" y="205" width="190" height="32" rx="6" class="fl1" fill-opacity=".19"/><text x="34" y="226">Bacterias vegetativas</text>
+<rect x="20" y="243" width="160" height="32" rx="6" class="fl1" fill-opacity=".12"/><text x="34" y="264">Virus con envoltura</text>
+<text x="380" y="36">▲ más resistentes</text><text x="380" y="264">▼ más sensibles</text>
+</g>
+</svg><figcaption>Resistencia a los desinfectantes.</figcaption></figure>
+<p><strong>Factores de eficacia:</strong> concentración y tiempo de contacto (<strong>el alcohol al 70 % es mejor que al 96 %</strong>), temperatura y pH, materia orgánica (lo «gasta» o bloquea), número inicial de microorganismos, <strong>biopelículas</strong> (protegen a las células) y tipo de microorganismo.</p>
+<p><strong>Evaluación:</strong> coeficiente fenol (práctica 4a), CMI y concentración mínima bactericida, y ensayos normalizados por fases (normas <strong>UNE-EN</strong>): en suspensión, sobre superficies y en condiciones de uso.</p>` },
+    ],
+    plots: {
+      muerte: { fns: [
+        { f: t => 6 - t / 40, lbl: '50 °C (D ≈ 40 min)' },
+        { f: t => 6 - t / 12, lbl: '60 °C (D ≈ 12 min)', c: 2 },
+        { f: t => 6 - t / 3, lbl: '70 °C (D ≈ 3 min)', c: 3 },
+      ], x: [0, 40], y: [0, 6.2], xstep: 5, h: 280, xl: 'tiempo de exposición (min)', yl: 'log supervivientes (ufc/ml)', legend: true,
+        alt: 'Curvas de supervivencia: rectas descendentes en escala logarítmica desde 10⁶; cuanto mayor la temperatura, más pendiente (menor valor D)' },
+    },
+    map: { t: 'Control del crecimiento', c: [
+      { t: 'Muerte', c: [{ t: 'Exponencial' }, { t: 'D: −90 %' }, { t: 'z: D ÷ 10' }, { t: 'F, 12D' }] },
+      { t: 'Términos', c: [{ t: 'Esterilizar: todo' }, { t: 'Desinfectar: objetos' }, { t: 'Antisepsia: piel' }, { t: '-cida / -stático' }] },
+      { t: 'Físicos', c: [{ t: 'Calor húmedo: 121 °C' }, { t: 'Calor seco: 160–170 °C' }, { t: 'Filtración 0,22 µm' }, { t: 'Ionizantes 25 kGy' }, { t: 'UV 253,7 nm' }] },
+      { t: 'Químicos', c: [{ t: 'Alcoholes 70 %' }, { t: 'Halógenos, fenoles, amonios' }, { t: 'Esporicidas: aldehídos, peróxidos, óxido de etileno' }] },
+    ] },
+    cards: [
+      { f: 'Valor D', b: 'Tiempo, a una temperatura o dosis dada, que mata el 90 % de la población (la reduce un orden de magnitud).' },
+      { f: 'Valor z', b: 'Aumento de temperatura que reduce el valor D diez veces; ≈ 10 °C para las endosporas.' },
+      { f: 'Valor F y criterio 12D', b: 'F: tiempo equivalente a 121 °C. 12D: reducir 12 órdenes de magnitud las esporas de C. botulinum en conservas.' },
+      { f: '¿Por qué el autoclave va a 121 °C 15–20 min?', b: '10⁶ esporas con D₁₂₁ = 1,5 min hasta 10⁻⁶: 12 reducciones × 1,5 = 18 min.' },
+      { f: '¿Doble contaminación, doble tiempo?', b: 'No: solo log 2 ≈ 0,3 valores D más.' },
+      { f: 'Indicador biológico del autoclave', b: 'Endosporas de Geobacillus stearothermophilus.' },
+      { f: 'Esterilización frente a desinfección', b: 'Esterilización: elimina todo, incluidas esporas. Desinfección: patógenos vegetativos de objetos, no necesariamente esporas.' },
+      { f: 'Antisepsia', b: 'Agentes químicos sobre piel y mucosas contra patógenos vegetativos.' },
+      { f: 'Bactericida frente a bacteriostático', b: 'Bactericida mata. Bacteriostático impide el crecimiento solo mientras está presente.' },
+      { f: '¿Por qué el calor húmedo actúa a menos temperatura que el seco?', b: 'Con agua los puentes de hidrógeno se rompen más fácilmente.' },
+      { f: 'Condiciones del autoclave y del horno', b: 'Autoclave: 121 °C 15–20 min (glucosa 115 °C 30 min). Horno: 160–170 °C 2–3 h.' },
+      { f: 'Tindalización', b: '100 °C 30 min tres días seguidos: entre calentamientos germinan las esporas y la siguiente ebullición las mata.' },
+      { f: 'Pasteurización LTLT, HTST y UHT', b: 'LTLT 63 °C 30 min; HTST 72 °C 15 s; UHT 135–150 °C 2–5 s (esterilización comercial).' },
+      { f: 'Poro de un filtro esterilizante', b: '0,22 µm (0,45 µm para hongos y recuento en aguas). No retiene la mayoría de los virus.' },
+      { f: 'Filtro HEPA', b: 'Filtro de profundidad para el aire que retiene ≥ 99,97 % de las partículas de 0,3 µm.' },
+      { f: 'Dosis de radiación para esterilizar material sanitario', b: '25 kGy (10 Gy matan a una persona).' },
+      { f: 'Cómo mata la UV', b: 'Forma dímeros de timina (253,7 nm; el ADN absorbe a 260 nm). Poco penetrante: solo superficies, aire y agua clara.' },
+      { f: 'Desinfectantes que matan esporas', b: 'Aldehídos (glutaraldehído, formaldehído), peróxidos (H₂O₂, ácido peracético) y óxido de etileno.', m: '«A-P-G»' },
+      { f: '¿Por qué etanol al 70 % y no al 96 %?', b: 'El agua es necesaria para desnaturalizar las proteínas: al 70 % es más eficaz.' },
+      { f: 'Óxido de etileno', b: 'Gas alquilante muy penetrante: esteriliza material termolábil ya envasado; tóxico, exige aireación.' },
+      { f: 'Orden de resistencia a los desinfectantes', b: 'Priones > endosporas > micobacterias > virus sin envoltura > hongos > bacterias vegetativas > virus con envoltura.' },
+    ],
+    quiz: [
+      { q: 'Con D = 2 min, ¿cuánto tiempo hace falta para pasar de 10⁸ a 10² células?', o: ['6 min', '12 min', '16 min', '20 min'], a: 1, w: '6 reducciones × 2 min = 12 min.' },
+      { q: 'Si z = 10 °C y D₁₂₁ = 1 min, D₁₁₁ vale…', o: ['0,1 min', '1 min', '10 min', '100 min'], a: 2 },
+      { q: '¿Qué tratamiento NO esteriliza?', o: ['Autoclave', 'Pasteurización HTST', 'Óxido de etileno', 'Radiación gamma'], a: 1 },
+      { q: 'Para esterilizar una solución de vitaminas que se degrada con el calor usarías…', o: ['autoclave', 'filtración 0,22 µm', 'horno', 'UV'], a: 1 },
+      { q: 'Las placas de Petri de plástico se esterilizan con…', o: ['autoclave', 'calor seco', 'radiación gamma', 'etanol'], a: 2 },
+      { q: 'La UV no sirve para esterilizar líquidos en frascos porque…', o: ['no daña el ADN', 'no atraviesa el vidrio', 'necesita 121 °C', 'es demasiado penetrante'], a: 1 },
+      { q: '¿Qué desinfectante es esporicida?', o: ['Etanol 70 %', 'Clorhexidina', 'Glutaraldehído', 'Benzalconio'], a: 2 },
+      { q: 'Lo más resistente a los desinfectantes son…', o: ['las endosporas', 'los priones', 'las micobacterias', 'los virus con envoltura'], a: 1 },
+      { q: 'La antisepsia se aplica sobre…', o: ['objetos inanimados', 'piel y mucosas', 'medios de cultivo', 'el interior del organismo'], a: 1 },
+      { q: 'Un medio con glucosa se autoclava a…', o: ['121 °C 15 min', '115 °C 30 min', '160 °C 2 h', '100 °C 3 días'], a: 1 },
+    ],
+    order: [{ t: 'Tratamientos de la leche (de menos a más temperatura)', i: ['Pasteurización LTLT (63 °C, 30 min)', 'Pasteurización HTST (72 °C, 15 s)', 'UHT (135–150 °C, 2–5 s)'] },
+      { t: 'Resistencia a desinfectantes (de más a menos)', i: ['Priones', 'Endosporas', 'Micobacterias', 'Virus sin envoltura', 'Hongos', 'Bacterias vegetativas', 'Virus con envoltura'] }],
+    match: [{ t: 'Material y método', p: [['Medio de cultivo', 'Autoclave'], ['Antibiótico termolábil', 'Filtración 0,22 µm'], ['Jeringas de plástico envasadas', 'Radiación gamma'], ['Asa de siembra', 'Flameado'], ['Cabina de seguridad', 'UV + etanol 70 %'], ['Endoscopio', 'Ácido peracético o glutaraldehído']] }],
+    ex: [
+      { id: 'k1', set: 'Problemas de control', n: '1', t: 'Valor D y tiempo de tratamiento', lvl: 1,
+        q: R`Un lote contiene <strong>10⁵ esporas</strong> con <strong>D₁₂₁ = 2 min</strong>. ¿Cuánto tiempo a 121 °C hace falta para llegar a una probabilidad de supervivencia de 10⁻⁶? ¿Y si el lote tuviera 10⁶ esporas?`,
+        hint: 'Reducciones = log N₀ − log N final; tiempo = reducciones × D.',
+        s: ['Reducciones = 5 − (−6) = <strong>11</strong>.', 'Tiempo = 11 × 2 min = <strong>22 min</strong>.', 'Con 10⁶: 6 − (−6) = 12 reducciones × 2 = <strong>24 min</strong>. Diez veces más contaminación solo añade un valor D (2 min).'],
+        a: '22 min (24 min con 10⁶).' },
+      { id: 'k2', set: 'Problemas de control', n: '2', t: 'Valor z: el autoclave no llega', lvl: 2,
+        q: R`Unas esporas tienen <strong>D₁₂₁ = 1,5 min</strong> y <strong>z = 10 °C</strong>. Un autoclave averiado solo llega a <strong>111 °C</strong>. ¿Cuál es el nuevo D? Si se mantiene el ciclo habitual de 18 min con 10⁶ esporas, ¿cuántas quedan?`,
+        hint: 'Bajar z grados multiplica D por 10.',
+        s: ['Bajar 10 °C (un valor z) multiplica D por 10: <strong>D₁₁₁ = 15 min</strong>.', 'En 18 min: 18 / 15 = <strong>1,2 reducciones</strong>.', 'log N = 6 − 1,2 = 4,8 → N = 10⁴·⁸ ≈ <strong>6,3 × 10⁴ esporas</strong>: el material no queda estéril.', 'Para el mismo efecto (12D) harían falta 12 × 15 = 180 min.'],
+        a: 'D₁₁₁ = 15 min; quedan ≈ 6,3 × 10⁴ esporas.' },
+    ],
+    prac: ['valorD', 'metodoGen', 'vf6'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 6 (III) · ANTIBIÓTICOS Y RESISTENCIA                             */
+  /* ===================================================================== */
+  T.push({
+    id: 'antibioticos', group: 't6', title: 'Tema 6 (III) · Antibióticos, resistencia y medio ambiente', short: '6.III · Antibióticos y resistencia',
+    src: 'Diapositivas del Tema 6, sesiones 3 y 4 (Prof. Miguel Ángel Rodríguez González)',
+    intro: R`Qué hace bueno a un quimioterápico, un poco de historia, quién produce los antibióticos, cómo se clasifican, sus <strong>dianas</strong> (pared, membrana, ribosoma 70S, ácidos nucleicos, folato), cómo se mide su actividad (<strong>CMI</strong>, antibiograma, E-test), los <strong>mecanismos de resistencia</strong>, la transferencia horizontal y la parte ambiental: contaminación por antibióticos, <strong>CMS</strong>, coselección, <strong>resistoma</strong> y el enfoque <strong>Una sola salud</strong>.`,
+    sheet: R`
+# Quimioterápico ideal
+- **Toxicidad selectiva** (índice terapéutico = dosis tóxica / terapéutica: cuanto mayor, más seguro) · **microbicida** · amplio espectro · **sin resistencias** · sin efectos secundarios · buena farmacocinética
+- Natural (**antibiótico**: lo produce un microorganismo) · **semisintético** (amoxicilina) · **sintético** (sulfamidas, quinolonas)
+# Historia
+- 1874 Roberts (antagonismo de *Penicillium*) · 1909 **Ehrlich**, Salvarsán («bala mágica») · 1928 **Fleming**, penicilina · 1935 **Domagk**, Prontosil (sulfamida) · 1940 **Florey y Chain** purifican la penicilina (Nobel 1945) · 1944 **Waksman y Schatz**, estreptomicina (*Streptomyces griseus*)
+# Productores
+- ***Streptomyces*** y actinomicetos: **≈ 2/3** de los naturales (estreptomicina, tetraciclinas, cloranfenicol, eritromicina, vancomicina)
+- *Bacillus* (bacitracina), *Paenibacillus* (polimixina), *Penicillium* (penicilinas), *Acremonium* (cefalosporinas)
+- **Metabolitos secundarios** (fase estacionaria): competir en el suelo → la resistencia es **anterior** al uso clínico
+# Dianas
+| Diana | Antibióticos |
+|---|---|
+| **Pared** (peptidoglicano) | **β-lactámicos** (bloquean PBP), **vancomicina** (D-Ala-D-Ala), bacitracina |
+| **Membrana** | **Polimixinas** (LPS), daptomicina |
+| **Ribosoma 30S** | **Aminoglucósidos** (errores de lectura, cida), **tetraciclinas** (stático) |
+| **Ribosoma 50S** | **Macrólidos**, **cloranfenicol**, linezolid (státicos) |
+| **ADN girasa** | **Quinolonas** (cida) |
+| **ARN polimerasa** | **Rifampicina** (cida) |
+| **Ácido fólico** | **Sulfamidas** (análogas del PABA) + **trimetoprim** (sinergia) |
+- β-lactámicos: solo matan bacterias **en crecimiento** (las autolisinas abren la pared y estallan)
+- **No actúan sobre virus** (sin pared, ribosomas ni metabolismo propio)
+? Mnemotecnia ribosoma: **«a los 30 AT, a los 50 CML»** → 30S: Aminoglucósidos, Tetraciclinas · 50S: Cloranfenicol, Macrólidos, Linezolid
+# Actividad
+- **CMI**: mínima concentración que **inhibe** el crecimiento visible (macrodilución, 5 × 10⁵ ufc/ml, 18–24 h)
+- **CMB**: la que **mata ≥ 99,9 %** · CMB ≫ CMI → bacteriostático
+- **Kirby-Bauer**: halo → S / I / R (puntos de corte **EUCAST**) · **mayor halo, menor CMI**
+- **E-test**: tira con gradiente; la elipse corta en la CMI
+# Resistencia
+- **Intrínseca** (de la especie: vancomicina no cruza la membrana externa; micoplasmas sin pared) · **clínica** (puntos de corte) · **adquirida** (mutación o transferencia)
+- **Tolerancia / persistencia**: células latentes que sobreviven sin ser resistentes (biopelículas)
+- 4 estrategias: **menos permeabilidad** · **modificar la diana** (MRSA) · **inactivar** (β-lactamasas) · **bombas de eflujo**
+- **El antibiótico selecciona, no crea** (Luria y Delbrück, 1943): 10¹⁰ bacterias y mutación 1/10⁸ → ≈ 100 resistentes antes de tratar
+# Transferencia horizontal
+- **Conjugación** (plásmidos, pilus; la principal) · **transformación** (ADN libre; competentes) · **transducción** (fagos)
+- **Plásmidos R** · **transposones** · **integrones** (intI1, casetes; **qacEΔ1 + sul1**) · **intI1** = marcador de contaminación humana
+- **ESKAPE**: *Enterococcus faecium*, *S. aureus*, *Klebsiella*, *Acinetobacter*, *Pseudomonas*, *Enterobacter*
+- 1,27 M muertes atribuibles (2019) · 1,91 M previstas en 2050 · 39 M acumuladas 2025-2050
+# Ambiente
+- Se excretan sin metabolizar → EDAR (no los eliminan; ríos: ng/l–µg/l) · India: 31 mg/l de ciprofloxacino
+- **CMS**: concentración más baja a la que la resistente gana; ciprofloxacino ≈ **230 veces < CMI**
+- **Coselección**: **corresistencia** (genes juntos en un plásmido: metales + antibióticos) · **resistencia cruzada** (una bomba para varios)
+- EDAR = **puntos calientes** (reducen 1–3 órdenes) · reservorios: suelos, sedimentos
+- **Resistoma** (Wright, 2007): todos los genes de resistencia de un ambiente · permafrost de **30 000 años** · CTX-M ← *Kluyvera*; qnrA ← *Shewanella algae*
+# Una sola salud
+- Uso prudente, **SIGRE** · tratamiento **cuaternario** (Directiva 2024/3019, EDAR ≥ 150 000 h-e, 80 % pagado por farmacéutica y cosmética) · sin promotores del crecimiento (**2006**), sin profilaxis rutinaria (**2022**) · **PRAN** (2014) · **PROA** en hospitales
+`,
+    theory: [
+      { t: 'El quimioterápico ideal y un poco de historia', h: R`
+<ol>
+<li><strong>Toxicidad selectiva:</strong> daña al microorganismo y no al hospedador. Se mide con el <strong>índice terapéutico</strong> = dosis tóxica / dosis terapéutica (cuanto mayor, más seguro).</li>
+<li><strong>Microbicida</strong> mejor que solo microbiostático, sobre todo en inmunodeprimidos.</li>
+<li><strong>Amplio espectro:</strong> útil antes de identificar al patógeno… aunque altera más la microbiota.</li>
+<li><strong>Que no genere resistencias:</strong> exige uso racional y buscar nuevos agentes.</li>
+<li><strong>Sin efectos secundarios:</strong> ni alergénico ni tóxico a largo plazo.</li>
+<li><strong>Buena farmacocinética:</strong> soluble, alcanza rápido la concentración eficaz y se mantiene.</li>
+</ol>
+<p>Pueden ser <strong>naturales</strong> (antibióticos: penicilina, estreptomicina), <strong>semisintéticos</strong> (antibiótico natural modificado: amoxicilina, a partir de la penicilina) o <strong>sintéticos</strong> (análogos de factores de crecimiento: sulfamidas, quinolonas).</p>
+<div class="tw"><table class="t"><thead><tr><th>Año</th><th>Quién</th><th>Qué</th></tr></thead><tbody>
+<tr><td>1874</td><td>W. Roberts</td><td>Describe el antagonismo de <em>Penicillium</em> sobre bacterias</td></tr>
+<tr><td>1909</td><td>P. Ehrlich</td><td>Salvarsán contra la sífilis: la «bala mágica»</td></tr>
+<tr><td>1928</td><td>A. Fleming</td><td><em>Penicillium</em> inhibe a <em>Staphylococcus</em> en una placa contaminada</td></tr>
+<tr><td>1935</td><td>G. Domagk</td><td>Prontosil, primera sulfamida eficaz in vivo</td></tr>
+<tr><td>1940</td><td>Florey y Chain</td><td>Purifican la penicilina y la prueban en clínica (Nobel 1945)</td></tr>
+<tr><td>1944</td><td>Waksman y Schatz</td><td>Estreptomicina de <em>Streptomyces griseus</em></td></tr>
+</tbody></table></div>
+<p>Fleming vio que la lisozima de las lágrimas y luego un hongo contaminante (<em>Penicillium notatum</em>) inhibían a las bacterias, pero no pudo purificar la penicilina; Duchesne ya había descrito algo parecido en 1897. Woods (1940) explicó que las sulfamidas actúan imitando al PABA.</p>` },
+      { t: 'Quién produce los antibióticos y cómo se clasifican', h: R`
+<p><strong>Antibiótico:</strong> sustancia producida por un microorganismo que, a baja concentración, inhibe o mata a otros microorganismos, con toxicidad selectiva.</p>
+<div class="tw"><table class="t"><thead><tr><th>Productor</th><th>Grupo</th><th>Antibióticos</th></tr></thead><tbody>
+<tr><td><em>Streptomyces</em> y otros actinomicetos</td><td>Actinomicetos del suelo</td><td>Estreptomicina, tetraciclinas, cloranfenicol (<em>Streptomyces</em>); eritromicina (<em>Saccharopolyspora</em>); vancomicina (<em>Amycolatopsis</em>): <strong>casi dos tercios</strong> de los naturales</td></tr>
+<tr><td><em>Bacillus</em> y <em>Paenibacillus</em></td><td>Formadoras de esporas</td><td>Bacitracina (<em>Bacillus</em>), polimixina (<em>Paenibacillus polymyxa</em>)</td></tr>
+<tr><td><em>Penicillium</em></td><td>Hongos</td><td>Penicilinas</td></tr>
+<tr><td><em>Acremonium</em> (<em>Cephalosporium</em>)</td><td>Hongos</td><td>Cefalosporinas</td></tr>
+</tbody></table></div>
+<div class="eco"><p>Son <strong>metabolitos secundarios</strong>: no hacen falta para crecer y se producen sobre todo en fase estacionaria. En el suelo sirven para <strong>competir</strong> (antibiosis) y, a dosis bajas, como señales. Por eso los genes de resistencia existían en el ambiente <strong>mucho antes</strong> del uso clínico.</p></div>
+<h3>Cinco criterios de clasificación</h3>
+<ul>
+<li><strong>Espectro:</strong> amplio (Gram + y Gram −: tetraciclinas, cloranfenicol, aminoglucósidos) o reducido (penicilina G: sobre todo Gram +).</li>
+<li><strong>Estructura química:</strong> β-lactámicos, aminoglucósidos, macrólidos, tetraciclinas, polipéptidos, glucopéptidos…</li>
+<li><strong>Origen:</strong> natural, semisintético o sintético.</li>
+<li><strong>Diana:</strong> pared, membrana, proteínas, ácidos nucleicos, metabolismo.</li>
+<li><strong>Tipo de acción:</strong> bactericida (β-lactámicos, aminoglucósidos, quinolonas) o bacteriostático (tetraciclinas, macrólidos, sulfamidas).</li>
+</ul>
+<div class="ojo"><p>Los antibióticos <strong>no actúan sobre virus</strong>: no tienen pared, ribosomas ni metabolismo propio. Tomar amoxicilina para la gripe no cura y solo selecciona bacterias resistentes.</p></div>
+<h3>Espectro de acción</h3>
+<ul>
+<li><strong>Penicilinas:</strong> sobre todo Gram +; la membrana externa de las Gram − dificulta su entrada (salvo las de amplio espectro, como la ampicilina).</li>
+<li><strong>Polimixinas:</strong> Gram −: se unen al LPS.</li>
+<li><strong>Tetraciclinas:</strong> amplísimo espectro, incluidas clamidias y rickettsias.</li>
+<li><strong>Isoniazida:</strong> solo micobacterias.</li>
+<li>Antifúngicos y antivirales: otras dianas (ergosterol, enzimas virales).</li>
+</ul>
+<p>En la práctica 4, la penicilina solo inhibió a las Gram positivas y el ácido nalidíxico inhibió a todas las bacterias probadas.</p>` },
+      { t: 'Las dianas de los antibióticos', h: R`
+<figure class="fig"><svg class="wide" viewBox="0 0 680 280" role="img" aria-label="Bacteria con las cinco dianas: 1 pared celular (beta-lactámicos, vancomicina, bacitracina); 2 membrana (polimixinas, daptomicina); 3 ribosomas 70S (aminoglucósidos y tetraciclinas en 30S; macrólidos, cloranfenicol y linezolid en 50S); 4 ácidos nucleicos (quinolonas en la ADN girasa, rifampicina en la ARN polimerasa); 5 síntesis de ácido fólico (sulfamidas y trimetoprim)">
+<rect x="40" y="40" width="300" height="200" rx="100" fill="none" stroke="currentColor" stroke-width="7" class="st2"/>
+<rect x="52" y="52" width="276" height="176" rx="88" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M150 120 q20 -30 40 0 t40 0 t40 0" fill="none" stroke="currentColor" stroke-width="2.5" class="stac"/>
+<g class="fl3"><circle cx="120" cy="175" r="9"/><circle cx="145" cy="185" r="9"/><circle cx="170" cy="175" r="9"/></g>
+<g font-size="15" font-weight="700" fill="currentColor" text-anchor="middle"><text x="190" y="36">1</text><text x="190" y="78">2</text><text x="225" y="108">4</text><text x="145" y="210">3</text><text x="265" y="190">5</text></g>
+<text x="265" y="172" font-size="12" text-anchor="middle" fill="currentColor">folato</text>
+<g font-size="13" fill="currentColor">
+<text x="370" y="40"><tspan font-weight="700">1 Pared:</tspan> β-lactámicos, vancomicina, bacitracina</text>
+<text x="370" y="80"><tspan font-weight="700">2 Membrana:</tspan> polimixinas, daptomicina</text>
+<text x="370" y="120"><tspan font-weight="700">3 Ribosoma 70S:</tspan></text>
+<text x="380" y="138">30S: aminoglucósidos, tetraciclinas</text>
+<text x="380" y="156">50S: macrólidos, cloranfenicol, linezolid</text>
+<text x="370" y="196"><tspan font-weight="700">4 Ácidos nucleicos:</tspan> quinolonas (girasa),</text>
+<text x="380" y="214">rifampicina (ARN polimerasa)</text>
+<text x="370" y="252"><tspan font-weight="700">5 Folato:</tspan> sulfamidas, trimetoprim</text>
+</g>
+</svg><figcaption>Las cinco dianas: todas son exclusivas o distintas en las bacterias (toxicidad selectiva).</figcaption></figure>
+<h3>Pared: β-lactámicos y vancomicina</h3>
+<ul>
+<li><strong>Diana:</strong> las transpeptidasas que entrecruzan el peptidoglicano (<strong>PBP</strong>, proteínas de unión a penicilina).</li>
+<li><strong>Acción:</strong> el anillo β-lactámico se une a la PBP y la bloquea: la pared nueva queda sin entrecruzar.</li>
+<li><strong>Efecto:</strong> las autolisinas siguen abriendo la pared y la célula estalla por presión osmótica; por eso <strong>solo matan bacterias en crecimiento</strong>.</li>
+<li>Familias: <strong>penicilinas</strong> (penicilina G, ampicilina, amoxicilina), <strong>cefalosporinas</strong> (cefalexina, ceftriaxona), <strong>carbapenémicos</strong> (imipenem, meropenem: último recurso) e <strong>inhibidores de β-lactamasas</strong> (ácido clavulánico: amoxicilina-clavulánico).</li>
+<li>Resistencia: las <strong>β-lactamasas</strong> hidrolizan el anillo.</li>
+<li>La <strong>vancomicina</strong> no es un β-lactámico: se une al extremo <strong>D-Ala-D-Ala</strong> de los precursores. Es demasiado grande para cruzar la membrana externa de las Gram −.</li>
+</ul>
+<h3>Proteínas, ácidos nucleicos y membrana</h3>
+<div class="tw"><table class="t"><thead><tr><th>Antibiótico</th><th>Diana</th><th>Mecanismo</th><th>Efecto</th></tr></thead><tbody>
+<tr><td>Aminoglucósidos (estreptomicina, gentamicina)</td><td>30S</td><td>Errores de lectura del ARNm: proteínas anómalas</td><td>Bactericida</td></tr>
+<tr><td>Tetraciclinas</td><td>30S</td><td>Impiden la entrada del aminoacil-ARNt</td><td>Bacteriostático</td></tr>
+<tr><td>Macrólidos (eritromicina, azitromicina)</td><td>50S</td><td>Bloquean la salida de la cadena y la translocación</td><td>Bacteriostático</td></tr>
+<tr><td>Cloranfenicol</td><td>50S</td><td>Inhibe la peptidil transferasa</td><td>Bacteriostático</td></tr>
+<tr><td>Oxazolidinonas (linezolid)</td><td>50S</td><td>Impiden el inicio de la traducción</td><td>Bacteriostático</td></tr>
+<tr><td>Quinolonas (ác. nalidíxico, ciprofloxacino)</td><td>ADN girasa / topoisomerasa IV</td><td>Roturas del ADN que no se reparan</td><td>Bactericida</td></tr>
+<tr><td>Rifampicina</td><td>ARN polimerasa</td><td>Bloquea el inicio de la transcripción</td><td>Bactericida</td></tr>
+<tr><td>Polimixinas (colistina)</td><td>LPS y membranas</td><td>Desorganizan las membranas como un detergente</td><td>Bactericida</td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>«<strong>A los 30, AT; a los 50, CML</strong>»: en la subunidad <strong>30S</strong>, <strong>A</strong>minoglucósidos y <strong>T</strong>etraciclinas; en la <strong>50S</strong>, <strong>C</strong>loranfenicol, <strong>M</strong>acrólidos y <strong>L</strong>inezolid. De los de ribosoma, solo los aminoglucósidos son bactericidas.</p></div>
+<h3>Quimioterápicos de síntesis: el ácido fólico</h3>
+<p>PABA → (dihidropteroato sintasa) → dihidrofolato → (dihidrofolato reductasa) → tetrahidrofolato → purinas y timidina → ADN.</p>
+<ul>
+<li>Las <strong>sulfamidas</strong> son <strong>análogos estructurales del PABA</strong>: compiten con él por la primera enzima (inhibición competitiva).</li>
+<li>El <strong>trimetoprim</strong> bloquea la dihidrofolato reductasa. Juntos (<strong>cotrimoxazol</strong>) bloquean dos pasos de la misma ruta: <strong>sinergia</strong>.</li>
+<li><strong>¿Por qué son selectivas?</strong> Las bacterias fabrican su ácido fólico; nosotros lo tomamos de la dieta y no tenemos la primera enzima.</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th>Quimioterápico</th><th>Diana</th></tr></thead><tbody>
+<tr><td>Sulfamidas, sulfonas, ácido p-aminosalicílico</td><td>Síntesis de ácido fólico</td></tr>
+<tr><td>Trimetoprim</td><td>Dihidrofolato reductasa</td></tr>
+<tr><td>Isoniazida</td><td>Síntesis de ácidos micólicos (tuberculosis)</td></tr>
+<tr><td>Quinolonas</td><td>ADN girasa y topoisomerasa IV</td></tr>
+<tr><td>Nitrofuranos</td><td>Metabolismo y ADN (infecciones urinarias)</td></tr>
+<tr><td>5-fluorocitosina</td><td>Síntesis de ADN y ARN (antifúngico)</td></tr>
+</tbody></table></div>` },
+      { t: 'Cómo se mide la actividad: CMI y antibiograma', h: R`
+<div class="key"><p><strong>Concentración mínima inhibitoria (CMI):</strong> mínima cantidad de antimicrobiano necesaria para <strong>inhibir el crecimiento visible</strong>. Macrodilución en caldo: diluciones dobles (512, 256 … 0,5 µg/ml), inóculo final ≈ 5 × 10⁵ ufc/ml, 18–24 h a 35–37 °C; la CMI es el primer tubo transparente.</p></div>
+<p><strong>CMB</strong> (concentración mínima bactericida): se siembran los tubos transparentes en medio sin antibiótico; es la menor concentración que <strong>mata ≥ 99,9 %</strong> del inóculo. Si la CMB es mucho mayor que la CMI, el antibiótico es <strong>bacteriostático</strong> para esa bacteria.</p>
+<h3>Pruebas de difusión</h3>
+<ul>
+<li><strong>Kirby-Bauer (antibiograma):</strong> discos con una carga fija sobre un césped de la bacteria; el antibiótico difunde y forma un gradiente; el diámetro del <strong>halo</strong> se interpreta con los puntos de corte <strong>EUCAST</strong>: S (sensible), I (sensible aumentando la exposición), R (resistente).</li>
+<li><strong>E-test</strong> (epsilometría): tira con un gradiente continuo; la elipse de inhibición corta la tira en el valor de la <strong>CMI</strong>: sencillez de la difusión con resultado cuantitativo.</li>
+<li><strong>Relación halo–CMI:</strong> <strong>cuanto mayor el halo, menor la CMI</strong>; la recta de regresión permite fijar los puntos de corte.</li>
+</ul>` },
+      { t: 'Resistencia a los antibióticos', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Concepto</th><th>Qué es</th></tr></thead><tbody>
+<tr><td><strong>Resistencia intrínseca</strong></td><td>Propia de la especie por su estructura o metabolismo: la vancomicina no cruza la membrana externa de las Gram −; los micoplasmas, sin pared, no se afectan por β-lactámicos</td></tr>
+<tr><td><strong>Resistencia clínica</strong></td><td>Definida con puntos de corte (CMI o halo): no responde a las dosis alcanzables en el paciente</td></tr>
+<tr><td><strong>Resistencia adquirida</strong></td><td>Variante que aparece en una población sensible, por <strong>mutación</strong> o por genes adquiridos por <strong>transferencia horizontal</strong></td></tr>
+<tr><td><strong>Tolerancia y persistencia</strong></td><td>Células latentes o lentas sobreviven al tratamiento <strong>sin ser resistentes</strong>: su CMI no cambia y su descendencia vuelve a ser sensible (frecuentes en biopelículas)</td></tr>
+</tbody></table></div>
+<h3>Cuatro estrategias bioquímicas</h3>
+<ol>
+<li><strong>Reducir la permeabilidad:</strong> menos porinas o envoltura menos permeable (<em>P. aeruginosa</em> frente a penicilinas).</li>
+<li><strong>Modificar la diana:</strong> PBP alteradas (<strong>MRSA</strong>), ADN girasa mutada (quinolonas), metilación del ARNr (macrólidos).</li>
+<li><strong>Inactivación enzimática:</strong> degradarlo (<strong>β-lactamasas</strong>, carbapenemasas) o modificarlo (acetil-, fosfo- y nucleotidiltransferasas de aminoglucósidos; cloranfenicol acetiltransferasa).</li>
+<li><strong>Bombas de eflujo:</strong> lo expulsan antes de que actúe (tetraciclinas); algunas expulsan muchos distintos (multirresistencia).</li>
+</ol>
+<div class="mnemo"><p>Las cuatro como un portero de discoteca: «<strong>no entras</strong>» (permeabilidad), «<strong>he cambiado la cerradura</strong>» (diana), «<strong>te rompo</strong>» (enzimas) y «<strong>a la calle</strong>» (eflujo).</p></div>
+<h3>Mutación y selección: el antibiótico selecciona, no crea</h3>
+<p>Si la resistencia aparece por mutación con una frecuencia de 1 por 10⁸ divisiones y hay 10¹⁰ bacterias, ya hay unas <strong>100 resistentes antes de empezar el tratamiento</strong>. El antibiótico mata a las sensibles y deja crecer a las resistentes. <strong>Luria y Delbrück (1943)</strong> demostraron que las mutaciones aparecen al azar, antes de la exposición. Por eso se combinan fármacos: es muy improbable que una célula tenga dos mutaciones a la vez.</p>
+<h3>Transferencia horizontal</h3>
+<p>La transmisión <strong>vertical</strong> (madre a hijas) multiplica la resistencia dentro de un clon; la <strong>horizontal</strong> la reparte entre especies y explica que genes de bacterias ambientales acaben en patógenos.</p>
+<div class="tw"><table class="t"><thead><tr><th>Mecanismo</th><th>Cómo</th></tr></thead><tbody>
+<tr><td><strong>Conjugación</strong></td><td>Plásmidos (y transposones) por contacto célula a célula con un pilus; incluso entre géneros distintos. <strong>La vía principal</strong></td></tr>
+<tr><td><strong>Transformación</strong></td><td>Captación de ADN libre de bacterias muertas; solo bacterias competentes (<em>S. pneumoniae</em>, <em>Bacillus</em>, <em>Acinetobacter</em>); el ADN libre persiste en suelos y sedimentos</td></tr>
+<tr><td><strong>Transducción</strong></td><td>Un bacteriófago empaqueta por error ADN del hospedador y lo inyecta en otra bacteria; limitada por la especificidad del fago</td></tr>
+</tbody></table></div>
+<h3>Elementos genéticos móviles</h3>
+<ul>
+<li><strong>Plásmidos R:</strong> ADN circular extracromosómico con genes de resistencia y a menudo de conjugación (descubiertos en Japón a finales de los 50 en <em>Shigella</em>).</li>
+<li><strong>Transposones:</strong> «genes saltarines» entre cromosoma y plásmidos.</li>
+<li><strong>Integrones:</strong> plataformas que capturan y expresan <strong>casetes</strong> gracias a una integrasa (<strong>intI</strong>) y acumulan resistencias en hilera. En el integrón de clase 1: intI1 inserta los casetes en attI; los casetes no tienen promotor; <strong>qacEΔ1</strong> (desinfectantes, amonios cuaternarios) y <strong>sul1</strong> (sulfamidas).</li>
+<li>Islas genómicas y elementos integrativos conjugativos.</li>
+</ul>
+<div class="eco"><p>El gen <strong>intI1</strong> abunda en aguas residuales, estiércol y lodos: se usa como <strong>marcador de contaminación de origen humano y animal</strong>.</p></div>
+<h3>Un problema de salud global</h3>
+<ul>
+<li><strong>1,27 millones</strong> de muertes en 2019 atribuibles directamente a bacterias resistentes (4,95 M asociadas; Murray et al., 2022); <strong>1,91 M</strong> previstas en 2050 y <strong>39 M</strong> acumuladas entre 2025 y 2050 si no se actúa.</li>
+<li>Patógenos <strong>ESKAPE</strong>: <em>Enterococcus faecium</em> (resistente a vancomicina), <em>Staphylococcus aureus</em> (MRSA), <em>Klebsiella pneumoniae</em> (carbapenemasas), <em>Acinetobacter baumannii</em>, <em>Pseudomonas aeruginosa</em> y <em>Enterobacter</em>.</li>
+<li>Prioridad crítica OMS (2024): <em>A. baumannii</em> resistente a carbapenémicos, enterobacterias resistentes a cefalosporinas de 3.ª generación o carbapenémicos, y <em>M. tuberculosis</em> resistente a rifampicina.</li>
+</ul>` },
+      { t: 'Antibióticos y resistencia en el medio ambiente', h: R`
+<h3>Cómo llegan los antibióticos al ambiente</h3>
+<ul>
+<li>Muchos se excretan <strong>sin metabolizar</strong> en orina y heces: hospitales, hogares e industria → aguas residuales → <strong>EDAR</strong> → ríos, lagos y mar; los fangos van al suelo.</li>
+<li>Las EDAR convencionales <strong>no están diseñadas para eliminarlos</strong>: en ríos se miden ng/l a µg/l.</li>
+<li>Junto a fábricas de antibióticos de la India se midieron hasta <strong>31 mg/l de ciprofloxacino</strong> en un efluente (Larsson et al., 2007): más que en la sangre de un paciente.</li>
+<li>Ganadería y acuicultura los usan para tratar o prevenir; estiércol, purines y sedimentos se usan como abono.</li>
+</ul>
+<h3>Concentraciones bajas también seleccionan</h3>
+<div class="key"><p><strong>Concentración mínima selectiva (CMS):</strong> la concentración más baja a la que la cepa resistente crece mejor que la sensible, aunque no la inhiba. Entre la CMS y la CMI de la sensible está la <strong>ventana de selección</strong>. Para el ciprofloxacino en <em>E. coli</em>, la CMS es unas <strong>230 veces menor que la CMI</strong> (Gullberg et al., 2011): niveles parecidos a los de algunos ríos y efluentes.</p></div>
+<p>Ambientes de riesgo: efluentes de EDAR, hospitales e industria farmacéutica; suelos abonados con estiércol de animales tratados; sedimentos bajo jaulas de acuicultura; lugares con metales pesados o biocidas.</p>
+<h3>Coselección: resistencia sin antibióticos</h3>
+<ul>
+<li><strong>Corresistencia:</strong> genes de resistencia a metales o biocidas y a antibióticos viajan <strong>juntos</strong> en el mismo plásmido o integrón: seleccionar uno arrastra al otro (qacEΔ1 junto a sul1).</li>
+<li><strong>Resistencia cruzada:</strong> un mismo mecanismo protege frente a varios compuestos (una bomba de eflujo que expulsa desinfectantes y antibióticos).</li>
+<li>Agentes coselectores: cobre y zinc (aditivos de piensos, fungicidas), mercurio, cadmio, amonios cuaternarios, triclosán. Desde 2022 la UE no permite óxido de zinc a dosis medicinales en piensos porcinos.</li>
+</ul>
+<h3>Diseminación de genes de resistencia</h3>
+<ul>
+<li><strong>Las EDAR, puntos calientes:</strong> juntan bacterias de muchos orígenes, antibióticos, biocidas y nutrientes en biopelículas densas, ideales para la transferencia horizontal. Reducen los genes de resistencia 1–3 órdenes de magnitud, pero el efluente aún lleva muchos.</li>
+<li><strong>Reservorios:</strong> sedimentos y suelos retienen bacterias y ADN; los genes persisten aunque ya no haya antibiótico.</li>
+<li><strong>Vías:</strong> agua de riego y reutilizada, fangos y estiércol, aerosoles, fauna (aves, insectos), alimentos y viajes.</li>
+</ul>
+<h3>El resistoma ambiental</h3>
+<p><strong>Resistoma</strong> (Wright, 2007): el conjunto de todos los genes de resistencia de un ambiente: los ya presentes en patógenos, los «silenciosos» o crípticos y la <strong>protorresistencia</strong> (genes con otra función que podrían evolucionar a resistencia).</p>
+<ul>
+<li><strong>La resistencia es antigua:</strong> genes de resistencia a β-lactámicos, tetraciclinas y glucopéptidos en permafrost de unos <strong>30 000 años</strong> (D'Costa et al., 2011).</li>
+<li><strong>Su origen es ambiental:</strong> las β-lactamasas <strong>CTX-M</strong> vienen de <em>Kluyvera</em>; el gen <strong>qnrA</strong> (quinolonas), de <em>Shewanella algae</em>.</li>
+<li><strong>Lo nuevo es la presión:</strong> el uso masivo de antibióticos ha seleccionado y movilizado esos genes hacia los patógenos en pocas décadas.</li>
+</ul>
+<h3>Qué podemos hacer: «Una sola salud»</h3>
+<p>La salud humana, la animal y la ambiental están conectadas y la resistencia circula entre las tres (Tema 9).</p>
+<div class="tw"><table class="t"><thead><tr><th>Ámbito</th><th>Medidas</th></tr></thead><tbody>
+<tr><td>Hospital</td><td>Programas <strong>PROA</strong> (antibiótico, dosis y duración justos), higiene de manos, aislamiento, vigilancia de multirresistentes</td></tr>
+<tr><td>Hogar</td><td>Solo con receta, tomarlo como está pautado, no usarlo para virus, restos al <strong>Punto SIGRE</strong> (nunca al desagüe ni a la basura)</td></tr>
+<tr><td>Ganadería y acuicultura</td><td>Prohibidos como promotores del crecimiento (UE, <strong>2006</strong>); el Reglamento (UE) 2019/6 limita desde <strong>2022</strong> la profilaxis rutinaria; antibióticos críticos reservados para personas; vacunas y bioseguridad</td></tr>
+<tr><td>Campo</td><td>Compostar o digerir estiércol y purines antes de abonar, no aplicarlos cerca de cauces; en la UE ningún antibiótico como fitosanitario</td></tr>
+<tr><td>EDAR e industria</td><td>La Directiva (UE) <strong>2024/3019</strong> exige tratamiento <strong>cuaternario</strong> (ozono, carbón activo, membranas) en EDAR de <strong>≥ 150 000 habitantes equivalentes</strong> antes de 2045, pagado al menos en un 80 % por la industria farmacéutica y cosmética; tratar los lodos</td></tr>
+<tr><td>Vigilancia</td><td>Plan Nacional <strong>PRAN</strong> (España, 2014); medir antibióticos y genes (intI1, sul1) en aguas residuales, ríos y suelos</td></tr>
+</tbody></table></div>
+<div class="ojo"><p>En una diapositiva aparece «EDAR (&lt;150.000 hab.)»: la Directiva se refiere a las grandes, de <strong>≥ 150 000</strong> habitantes equivalentes, como dice la diapositiva anterior.</p></div>` },
+    ],
+    map: { t: 'Antibióticos y resistencia', c: [
+      { t: 'Quimioterápicos', c: [{ t: 'Toxicidad selectiva' }, { t: 'Natural / semisintético / sintético' }] },
+      { t: 'Dianas', c: [{ t: 'Pared: β-lactámicos, vancomicina' }, { t: 'Membrana: polimixinas' }, { t: '30S / 50S' }, { t: 'Quinolonas, rifampicina' }, { t: 'Folato: sulfamidas + trimetoprim' }] },
+      { t: 'Medida', c: [{ t: 'CMI / CMB' }, { t: 'Kirby-Bauer, E-test' }] },
+      { t: 'Resistencia', c: [{ t: 'Permeabilidad, diana, enzimas, eflujo' }, { t: 'Mutación + selección' }, { t: 'Conjugación, transformación, transducción' }, { t: 'Plásmidos R, integrones' }] },
+      { t: 'Ambiente', c: [{ t: 'CMS ≪ CMI' }, { t: 'Coselección' }, { t: 'EDAR: puntos calientes' }, { t: 'Resistoma' }, { t: 'Una sola salud' }] },
+    ] },
+    cards: [
+      { f: 'Toxicidad selectiva e índice terapéutico', b: 'Dañar al microorganismo y no al hospedador. Índice = dosis tóxica / dosis terapéutica: cuanto mayor, más seguro.' },
+      { f: 'Antibiótico', b: 'Sustancia producida por un microorganismo que, a baja concentración, inhibe o mata a otros, con toxicidad selectiva.' },
+      { f: 'Natural, semisintético y sintético', b: 'Natural: penicilina. Semisintético (natural modificado): amoxicilina. Sintético: sulfamidas, quinolonas.' },
+      { f: '¿Quién produce la mayoría de los antibióticos naturales?', b: 'Streptomyces y otros actinomicetos del suelo: casi dos tercios.' },
+      { f: 'Florey y Chain', b: 'Purificaron la penicilina (1939–40) y la probaron en clínica: Nobel 1945.' },
+      { f: 'Waksman y Schatz', b: 'Estreptomicina de Streptomyces griseus (1944).' },
+      { f: '¿Por qué la resistencia es anterior al uso clínico?', b: 'Los antibióticos son metabolitos secundarios con los que los microbios compiten en el suelo desde siempre.' },
+      { f: 'Cómo actúan los β-lactámicos', b: 'Bloquean las PBP (transpeptidasas del peptidoglicano); las autolisinas abren la pared y la célula estalla. Solo bacterias en crecimiento.' },
+      { f: 'Vancomicina', b: 'Glucopéptido que se une al D-Ala-D-Ala de los precursores del peptidoglicano; no cruza la membrana externa de las Gram −.' },
+      { f: 'Antibióticos de la subunidad 30S', b: 'Aminoglucósidos (errores de lectura, bactericidas) y tetraciclinas (bacteriostáticas).', m: '«A los 30, AT»' },
+      { f: 'Antibióticos de la subunidad 50S', b: 'Macrólidos, cloranfenicol y linezolid (bacteriostáticos).', m: '«A los 50, CML»' },
+      { f: 'Quinolonas y rifampicina', b: 'Quinolonas: ADN girasa / topoisomerasa IV. Rifampicina: ARN polimerasa. Ambas bactericidas.' },
+      { f: 'Polimixinas', b: 'Se unen al LPS y desorganizan las membranas como un detergente: Gram negativas.' },
+      { f: 'Sulfamidas y trimetoprim', b: 'Sulfamidas: análogos del PABA (inhibición competitiva). Trimetoprim: dihidrofolato reductasa. Juntos (cotrimoxazol): sinergia.' },
+      { f: '¿Por qué las sulfamidas no nos dañan?', b: 'Nosotros tomamos el ácido fólico de la dieta y no tenemos la primera enzima de la ruta.' },
+      { f: 'CMI', b: 'Mínima concentración de antimicrobiano que inhibe el crecimiento visible.' },
+      { f: 'CMB', b: 'Menor concentración que mata ≥ 99,9 % del inóculo. Si es mucho mayor que la CMI: bacteriostático.' },
+      { f: 'Relación halo–CMI', b: 'Cuanto mayor el halo de inhibición, menor la CMI.' },
+      { f: 'E-test', b: 'Tira con gradiente continuo de antibiótico; la elipse de inhibición corta la tira en la CMI.' },
+      { f: 'Resistencia intrínseca frente a adquirida', b: 'Intrínseca: de la especie (vancomicina y Gram −). Adquirida: aparece en una población sensible por mutación o transferencia horizontal.' },
+      { f: 'Tolerancia o persistencia', b: 'Células latentes que sobreviven al tratamiento sin ser resistentes: su CMI no cambia.' },
+      { f: 'Cuatro mecanismos de resistencia', b: 'Menos permeabilidad, modificar la diana, inactivar el antibiótico y bombas de eflujo.' },
+      { f: 'Luria y Delbrück (1943)', b: 'Demostraron que las mutaciones de resistencia aparecen al azar antes de la exposición: el antibiótico selecciona, no crea.' },
+      { f: 'Vía principal de diseminación de resistencias', b: 'La conjugación (plásmidos por contacto con un pilus).' },
+      { f: 'Integrón', b: 'Plataforma con una integrasa (intI) que captura y expresa casetes de genes de resistencia en hilera.' },
+      { f: 'intI1 como indicador', b: 'Abunda en aguas residuales, estiércol y lodos: marcador de contaminación humana y animal.' },
+      { f: 'Patógenos ESKAPE', b: 'Enterococcus faecium, Staphylococcus aureus, Klebsiella pneumoniae, Acinetobacter baumannii, Pseudomonas aeruginosa y Enterobacter.' },
+      { f: 'CMS', b: 'Concentración mínima selectiva: la más baja a la que la resistente crece mejor que la sensible. Ciprofloxacino: ≈ 230 veces menor que la CMI.' },
+      { f: 'Corresistencia frente a resistencia cruzada', b: 'Corresistencia: genes distintos juntos en el mismo plásmido. Cruzada: un mismo mecanismo (una bomba) frente a varios compuestos.' },
+      { f: 'Resistoma', b: 'Conjunto de todos los genes de resistencia de un ambiente (Wright, 2007), incluidos crípticos y protorresistencia.' },
+      { f: 'Origen ambiental de dos resistencias', b: 'β-lactamasas CTX-M ← Kluyvera; qnrA (quinolonas) ← Shewanella algae.' },
+      { f: 'Una sola salud (One Health)', b: 'La salud humana, animal y ambiental están conectadas: la resistencia circula entre las tres.' },
+      { f: 'Directiva (UE) 2024/3019', b: 'Exige tratamiento cuaternario (ozono, carbón activo) en EDAR de ≥ 150 000 h-e, pagado al menos en un 80 % por la industria farmacéutica y cosmética.' },
+    ],
+    quiz: [
+      { q: 'Los β-lactámicos actúan sobre…', o: ['el ribosoma 30S', 'las PBP de la pared', 'la ADN girasa', 'el ácido fólico'], a: 1 },
+      { q: 'Las tetraciclinas actúan sobre…', o: ['30S y son bacteriostáticas', '50S y son bactericidas', 'la membrana', 'la ARN polimerasa'], a: 0 },
+      { q: 'La rifampicina inhibe…', o: ['la ADN girasa', 'la ARN polimerasa', 'la peptidil transferasa', 'las PBP'], a: 1 },
+      { q: 'Las sulfamidas son análogos de…', o: ['la D-alanina', 'el PABA', 'el LPS', 'la timina'], a: 1 },
+      { q: 'La vancomicina no sirve contra Gram negativas porque…', o: ['no tienen peptidoglicano', 'es demasiado grande para cruzar la membrana externa', 'la inactivan siempre', 'no tienen ribosomas'], a: 1 },
+      { q: 'Si la CMB es mucho mayor que la CMI, el antibiótico es…', o: ['bactericida', 'bacteriostático', 'inactivo', 'esporicida'], a: 1 },
+      { q: 'En un antibiograma, un halo más grande indica…', o: ['mayor CMI', 'menor CMI', 'resistencia', 'contaminación'], a: 1 },
+      { q: 'MRSA resiste a los β-lactámicos por…', o: ['bombas de eflujo', 'PBP alteradas (diana modificada)', 'menos porinas', 'β-lactamasas solamente'], a: 1 },
+      { q: 'La principal vía de diseminación de resistencias entre especies es…', o: ['la transformación', 'la conjugación', 'la transducción', 'la mutación'], a: 1 },
+      { q: '¿Qué demostraron Luria y Delbrück?', o: ['Que el antibiótico induce mutaciones', 'Que las mutaciones aparecen al azar antes de la exposición', 'Que los virus son sensibles a los antibióticos', 'La estructura de la penicilina'], a: 1 },
+      { q: 'La CMS del ciprofloxacino en E. coli es, respecto a la CMI…', o: ['igual', '≈ 230 veces menor', '≈ 230 veces mayor', '10 veces mayor'], a: 1 },
+      { q: 'El gen qacEΔ1 confiere resistencia a…', o: ['sulfamidas', 'amonios cuaternarios', 'β-lactámicos', 'tetraciclinas'], a: 1 },
+      { q: 'Los antibióticos para la gripe…', o: ['curan antes', 'no actúan sobre virus y seleccionan resistentes', 'son obligatorios', 'evitan la fiebre'], a: 1 },
+    ],
+    order: [{ t: 'Historia de la quimioterapia', i: ['Roberts: antagonismo de Penicillium (1874)', 'Ehrlich: Salvarsán (1909)', 'Fleming: penicilina (1928)', 'Domagk: Prontosil (1935)', 'Florey y Chain purifican la penicilina (1940)', 'Waksman y Schatz: estreptomicina (1944)'] },
+      { t: 'Síntesis del ácido fólico', i: ['PABA', 'Dihidrofolato (bloquean las sulfamidas)', 'Tetrahidrofolato (bloquea el trimetoprim)', 'Purinas y timidina → ADN'] }],
+    match: [
+      { t: 'Antibiótico y diana', p: [['Penicilina', 'PBP (pared)'], ['Estreptomicina', 'Ribosoma 30S'], ['Eritromicina', 'Ribosoma 50S'], ['Ciprofloxacino', 'ADN girasa'], ['Rifampicina', 'ARN polimerasa'], ['Colistina', 'LPS y membranas'], ['Trimetoprim', 'Dihidrofolato reductasa']] },
+      { t: 'Mecanismo de resistencia y ejemplo', p: [['Menos porinas', 'P. aeruginosa'], ['Diana alterada', 'MRSA'], ['Inactivación enzimática', 'β-lactamasas'], ['Bombas de eflujo', 'Tetraciclinas']] },
+    ],
+    ex: [
+      { id: 'r1', set: 'Problemas de antibióticos', n: '1', t: 'Leer una CMI', lvl: 1,
+        q: R`En una macrodilución hay turbidez en los tubos de 0, 0,5, 1, 2 y 4 µg/ml y están transparentes los de 8 µg/ml en adelante. Al sembrar los tubos transparentes en agar sin antibiótico, crecen colonias de los de 8, 16 y 32 µg/ml y no de 64 o más. ¿CMI y CMB? ¿Bactericida o bacteriostático?`,
+        hint: 'CMI: primer tubo transparente. CMB: el que ya no da colonias.',
+        s: ['CMI = primer tubo sin crecimiento visible = <strong>8 µg/ml</strong>.', 'CMB = menor concentración que no da colonias (mata ≥ 99,9 %) = <strong>64 µg/ml</strong>.', 'CMB / CMI = 8: la CMB es <strong>mucho mayor</strong> que la CMI → se comporta como <strong>bacteriostático</strong> frente a esa bacteria (entre 8 y 32 µg/ml la inhibe pero no la mata).'],
+        a: 'CMI 8 µg/ml; CMB 64 µg/ml; bacteriostático.' },
+      { id: 'r2', set: 'Problemas de antibióticos', n: '2', t: '¿Cuántas resistentes hay antes de tratar?', lvl: 2,
+        q: R`Una infección tiene <strong>10¹⁰ bacterias</strong>. La resistencia al fármaco A aparece por mutación con frecuencia 10⁻⁸ y al fármaco B con 10⁻⁷. ¿Cuántas resistentes a A hay antes de tratar? ¿Y resistentes a A y B a la vez? ¿Qué conclusión sacas?`,
+        hint: 'Multiplica el tamaño de la población por la frecuencia; para las dos a la vez, multiplica las frecuencias.',
+        s: ['Resistentes a A: 10¹⁰ × 10⁻⁸ = <strong>100 bacterias</strong>, ya presentes antes del tratamiento (el antibiótico las selecciona, no las crea).', 'Resistentes a A y B a la vez: frecuencia 10⁻⁸ × 10⁻⁷ = 10⁻¹⁵ → 10¹⁰ × 10⁻¹⁵ = <strong>10⁻⁵</strong>: prácticamente ninguna.', 'Conclusión: por eso se <strong>combinan fármacos</strong> (como en la tuberculosis): es muy improbable que una célula tenga dos mutaciones a la vez. Y por eso no hay que dejar el tratamiento a medias.'],
+        a: '100 resistentes a A; ≈ 0 resistentes a ambas.' },
+    ],
+    prac: ['dianaGen', 'resistGen', 'vf6'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 7 · ECOLOGÍA MICROBIANA Y COMUNIDADES (sesión 5)                 */
+  /* ===================================================================== */
+  T.push({
+    id: 'comunidades', group: 't7', title: 'Tema 7 · Comunidades microbianas e interacciones', short: 'Tema 7 · Comunidades e interacciones',
+    src: 'Diapositivas del Tema 7.1, sesión 5 (Prof. Miguel Ángel Rodríguez González)',
+    intro: R`De la población al ecosistema (población, <strong>gremio</strong>, comunidad, consorcio), cómo se estudia una comunidad sin cultivarla (<strong>16S, 18S, ITS</strong>, metagenómica, FISH, isótopos), riqueza y uniformidad, los <strong>microambientes</strong> de un grano de suelo y los <strong>tipos de interacción</strong>: mutualismo, cooperación y sintrofía, comensalismo y cometabolismo, competencia, amensalismo, depredación y parasitismo.`,
+    sheet: R`
+# Niveles
+| Nivel | Qué es | Ejemplo (1 g de suelo) |
+|---|---|---|
+| **Población** | Una especie, mismo lugar y momento | Todas las *Nitrosomonas* |
+| **Gremio** | Poblaciones metabólicamente parecidas, mismos recursos | Oxidadores de amonio (bacterias y arqueas) |
+| **Comunidad** | Conjunto de gremios que interactúan | Celulolíticos, fijadores, nitrificantes, hongos… |
+| **Ecosistema** | Comunidades + entorno físico-químico | El suelo del campo |
+| **Hábitat** | Parte del ecosistema donde vive una población | Agregados superficiales |
+| **Microambiente** | Entorno inmediato (µm–mm), cambia rápido | Interior de un agregado de 3 mm |
+| **Nicho** | Recursos y condiciones para crecer | Oxidar NH₃ con O₂ en la superficie del agregado |
+- **Consorcio**: asociación tan estrecha que funciona como una unidad
+# Cómo se estudia
+- **Dependiente de cultivo**: medios selectivos y diferenciales · recuentos (UFC, NMP)
+- **Independiente de cultivo** (< 1 % crece en placa): **16S** (bacterias y arqueas; ≈ 1500 pb, V1–V9, se usa V3–V4; SILVA) · **18S** (eucariotas; V4, V9) · **ITS** (hongos, especie; UNITE) · **metagenómica** (genes potenciales) · **metatranscriptómica / metaproteómica** (lo que se expresa) · **FISH** (dónde y con quién) · **isótopos estables** ¹³C/¹⁵N (quién come qué)
+! El 16S no dice si la célula está viva ni activa; la PCR favorece a unos grupos
+# Diversidad
+- **Riqueza**: nº de especies · **uniformidad**: cómo se reparten · **Shannon** combina ambas
+- La contaminación y el estrés **bajan** la diversidad (dominan pocas tolerantes)
+# Microambientes
+- En un agregado de 3 mm: O₂ fuera, **anoxia dentro** → aerobios y anaerobios a milímetros; nitrificación y desnitrificación en el mismo gramo
+- La mayoría vive **adherida** a partículas (microcolonias, biopelículas)
+# Interacciones
+| Tipo | A | B | ¿Obligada? | Ejemplo |
+|---|---|---|---|---|
+| Neutralismo | 0 | 0 | — | Poblaciones separadas |
+| **Mutualismo** | + | + | **Sí** | Líquenes, *Rhizobium*-leguminosa, rumen |
+| **Cooperación** | + | + | No | *Nitrosomonas* + *Nitrobacter* |
+| **Comensalismo** | + | 0 | No | Aerobio gasta O₂ → anaerobio; cometabolismo |
+| Competencia | − | − | No | Mismo sustrato |
+| **Amensalismo** | − | 0 | No | Antibióticos, bacteriocinas |
+| Depredación | + | − | No | Protozoos, *Bdellovibrio* |
+| Parasitismo | + | − | Sí | Bacteriófagos |
+- **Simbiosis** (de Bary, 1879): asociación íntima y prolongada; incluye mutualismo, comensalismo y parasitismo
+- **Sintrofía**: se aportan sustratos; obligada si ninguna crece sin la otra (degradador de ácidos grasos + consumidor de H₂ en el digestor)
+- Cooperación del azufre: *Desulfuromonas* (acetato + S⁰ → H₂S) ⇄ *Chlorobium* (H₂S → S⁰ con luz)
+- **Cometabolismo**: *Mycobacterium vaccae* oxida ciclohexano mientras crece con propano, sin sacar energía; *Pseudomonas* usa el ciclohexanol → **biorremediación**
+`,
+    theory: [
+      { t: 'De la célula al ecosistema', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Nivel</th><th>Qué es</th><th>Ejemplo: un gramo de suelo</th></tr></thead><tbody>
+<tr><td><strong>Población</strong></td><td>Células de una misma especie en el mismo lugar y momento; a menudo descienden de una sola célula</td><td>Todas las <em>Nitrosomonas</em> de ese gramo</td></tr>
+<tr><td><strong>Gremio</strong></td><td>Poblaciones metabólicamente similares que explotan los mismos recursos de forma parecida</td><td>Los oxidadores de amonio (<em>Nitrosomonas</em>, arqueas nitrificantes…): todos sacan energía de NH₃ → NO₂⁻</td></tr>
+<tr><td><strong>Comunidad</strong></td><td>Conjunto de gremios: poblaciones de varias especies que viven asociadas e interactúan</td><td>Celulolíticos, fijadores de N₂, nitrificantes, desnitrificantes, hongos…: miles de especies</td></tr>
+<tr><td><strong>Ecosistema</strong></td><td>Las comunidades y su entorno físico y químico funcionando como una unidad</td><td>El suelo del campo: minerales, agua, aire, raíces y materia orgánica</td></tr>
+<tr><td><strong>Hábitat</strong></td><td>Parte del ecosistema donde vive una población</td><td>Los agregados del suelo superficial</td></tr>
+<tr><td><strong>Microambiente</strong></td><td>Entorno inmediato de la célula (micras a milímetros); cambia muy deprisa</td><td>El interior de un agregado de 3 mm: O₂ fuera, anoxia en el centro</td></tr>
+<tr><td><strong>Nicho</strong></td><td>Recursos y condiciones que permiten crecer a una población</td><td>Oxidar amonio con O₂ en la superficie del agregado</td></tr>
+</tbody></table></div>
+<p><strong>Comunidad microbiana:</strong> poblaciones de varias especies que interactúan desarrollando múltiples actividades funcionales (Díaz y Wacher, 2003).</p>
+<div class="key"><p>En el ambiente los microorganismos no viven como poblaciones aisladas, sino en <strong>comunidades organizadas en gremios</strong>. Su actividad cambia el microambiente y, con él, quién puede vivir allí. Un <strong>consorcio</strong> es una asociación tan estrecha entre especies que funciona como una unidad.</p></div>` },
+      { t: 'Cómo se estudia una comunidad', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Enfoque</th><th>Técnica</th><th>Qué nos dice</th></tr></thead><tbody>
+<tr><td rowspan="2">Dependiente de cultivo</td><td>Aislamiento en medios selectivos y diferenciales</td><td>Quién crece en el laboratorio; permite estudiar su fisiología</td></tr>
+<tr><td>Recuentos de viables (UFC, NMP)</td><td>Cuántos hay de un grupo funcional (prácticas 3a–3c)</td></tr>
+<tr><td rowspan="5">Independiente de cultivo</td><td>Secuenciación del gen del ARNr 16S (o 18S, ITS)</td><td>Quién está y en qué proporción (composición y diversidad)</td></tr>
+<tr><td>Metagenómica</td><td>Qué genes y funciones potenciales tiene la comunidad</td></tr>
+<tr><td>Metatranscriptómica y metaproteómica</td><td>Qué genes se expresan y qué proteínas se producen realmente</td></tr>
+<tr><td>FISH (hibridación con sondas fluorescentes)</td><td>Dónde está cada grupo y con quién convive</td></tr>
+<tr><td>Isótopos estables</td><td>Quién consume un sustrato marcado con ¹³C o ¹⁵N</td></tr>
+</tbody></table></div>
+<p>Hace falta lo independiente de cultivo porque en muchos ambientes <strong>menos del 1 %</strong> de los microorganismos crece en los medios convencionales (la gran anomalía del recuento en placa, <a href="#micro.crecimiento">Tema 6</a>).</p>
+<h3>Los genes marcadores: 16S, 18S e ITS</h3>
+<p>Son genes del ARN ribosómico, presentes en todas las células: tienen zonas <strong>conservadas</strong> (para diseñar cebadores universales) alternadas con zonas <strong>variables</strong> (para distinguir grupos).</p>
+<div class="tw"><table class="t"><thead><tr><th></th><th>ARNr 16S</th><th>ARNr 18S</th><th>ITS</th></tr></thead><tbody>
+<tr><td>Quién</td><td>Bacterias y arqueas</td><td>Eucariotas: protistas, algas, hongos, microfauna</td><td>Sobre todo hongos (código de barras oficial)</td></tr>
+<tr><td>Gen</td><td>≈ 1500 pb, 9 regiones variables (V1–V9); se secuencia V3–V4</td><td>≈ 1800 pb; regiones V4 y V9</td><td>Espaciador entre 18S y 28S (ITS1–5.8S–ITS2), muy variable</td></tr>
+<tr><td>Resolución</td><td>Género, a veces especie</td><td>Grandes grupos, a veces género</td><td>Especie</td></tr>
+<tr><td>Base de datos</td><td>SILVA</td><td>SILVA</td><td>UNITE</td></tr>
+</tbody></table></div>
+<p>Flujo: muestra → ADN de toda la comunidad → PCR del gen marcador → secuenciación masiva → comparación con bases de datos → quién está y en qué proporción.</p>
+<div class="ojo"><p><strong>Limitaciones:</strong> la PCR favorece a unos grupos, cada especie tiene un número distinto de copias del gen y el ADN no dice si la célula está viva ni activa. Para saber qué hacen: metagenómica y metatranscriptómica.</p></div>
+<h3>Riqueza y uniformidad</h3>
+<ul>
+<li><strong>Riqueza:</strong> número de especies (o de secuencias distintas).</li>
+<li><strong>Uniformidad:</strong> cómo se reparten los individuos entre especies.</li>
+<li><strong>Índices de diversidad</strong> (Shannon): combinan las dos. Dos comunidades con 5 especies tienen la misma riqueza, pero es más diversa la que las tiene repartidas por igual que la dominada por una sola.</li>
+<li>En ecología microbiana la diversidad suele <strong>bajar con la contaminación o el estrés</strong>: dominan unas pocas especies tolerantes.</li>
+</ul>` },
+      { t: 'Para una bacteria, un grano de suelo es un mundo', h: R`
+<figure class="fig"><svg viewBox="0 0 520 260" role="img" aria-label="Corte de un agregado de suelo de unos 3 mm: el oxígeno baja del 21 % en el borde a 0 en el centro; en la periferia viven aerobios, en una capa intermedia microaerófilos y en el centro anaerobios">
+<circle cx="150" cy="130" r="110" class="fl2" fill-opacity=".25" stroke="currentColor"/>
+<circle cx="150" cy="130" r="72" class="fl3" fill-opacity=".25" stroke="currentColor" stroke-dasharray="4 3"/>
+<circle cx="150" cy="130" r="38" class="fl1" fill-opacity=".35" stroke="currentColor" stroke-dasharray="4 3"/>
+<g font-size="13" fill="currentColor">
+<text x="150" y="134" text-anchor="middle" font-weight="700">0 % O₂</text>
+<line x1="230" y1="60" x2="310" y2="50" stroke="currentColor"/><text x="315" y="54">Aerobios (borde, con O₂)</text>
+<line x1="205" y1="110" x2="310" y2="110" stroke="currentColor"/><text x="315" y="114">Microaerófilos</text>
+<line x1="170" y1="150" x2="310" y2="170" stroke="currentColor"/><text x="315" y="174">Anaerobios (centro)</text>
+<text x="150" y="255" text-anchor="middle">agregado de suelo (≈ 3 mm)</text>
+</g>
+</svg><figcaption>El oxígeno no llega al centro de un agregado aunque el suelo esté bien aireado.</figcaption></figure>
+<ul>
+<li><strong>Microambientes:</strong> en pocos milímetros cambian el oxígeno, el agua, el pH y los nutrientes.</li>
+<li><strong>Consecuencia:</strong> aerobios y anaerobios conviven a escasa distancia, y procesos opuestos (<strong>nitrificación y desnitrificación</strong>) ocurren en el mismo gramo de suelo.</li>
+<li><strong>Superficies:</strong> la mayoría de los microorganismos del suelo viven <strong>adheridos</strong> a partículas, en microcolonias y biopelículas.</li>
+</ul>` },
+      { t: 'Tipos de interacciones entre poblaciones', h: R`
+<p><strong>Simbiosis</strong> («vivir juntos»; de Bary, 1879): asociación íntima y prolongada entre especies distintas, que suele implicar coevolución. En biología incluye <strong>mutualismo, comensalismo y parasitismo</strong> (en el lenguaje común se usa como sinónimo de mutualismo).</p>
+<div class="tw"><table class="t"><thead><tr><th>Interacción</th><th>A</th><th>B</th><th>¿Obligada?</th><th>En qué consiste</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Neutralismo</td><td>0</td><td>0</td><td>—</td><td>Conviven sin afectarse</td><td>Poco frecuente: poblaciones separadas o inactivas</td></tr>
+<tr><td><strong>Mutualismo</strong></td><td>+</td><td>+</td><td>Sí</td><td>Asociación estrecha y específica; ambos ganan</td><td>Líquenes, <em>Rhizobium</em>–leguminosas, rumen</td></tr>
+<tr><td><strong>Cooperación</strong></td><td>+</td><td>+</td><td>No</td><td>Metabolismos complementarios; pueden vivir por separado</td><td><em>Nitrosomonas</em> (NH₄⁺ → NO₂⁻) y <em>Nitrobacter</em> (NO₂⁻ → NO₃⁻)</td></tr>
+<tr><td><strong>Comensalismo</strong></td><td>+</td><td>0</td><td>No</td><td>Uno aprovecha productos o cambios del medio que genera el otro</td><td>Un aerobio agota el O₂ y deja crecer a un anaerobio; cometabolismo</td></tr>
+<tr><td>Competencia</td><td>−</td><td>−</td><td>No</td><td>Usan el mismo recurso limitante</td><td>Bacterias que consumen el mismo sustrato</td></tr>
+<tr><td><strong>Amensalismo</strong></td><td>−</td><td>0</td><td>No</td><td>Uno produce sustancias que inhiben al otro</td><td>Productores de antibióticos y bacteriocinas</td></tr>
+<tr><td>Depredación</td><td>+</td><td>−</td><td>No</td><td>El depredador ingiere o consume a la presa</td><td>Protozoos, <em>Bdellovibrio</em></td></tr>
+<tr><td>Parasitismo</td><td>+</td><td>−</td><td>Sí</td><td>El parásito vive a costa del hospedador</td><td>Bacteriófagos</td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>Mira los signos: <strong>++</strong> ganan los dos (obligado = mutualismo; opcional = cooperación); <strong>+0</strong> comensalismo; <strong>−0</strong> amensalismo (el «a-» de <strong>a</strong>ntibiótico); <strong>+−</strong> depredación (se lo come) o parasitismo (vive de él); <strong>−−</strong> competencia.</p></div>` },
+      { t: 'Mutualismo', h: R`
+<ul>
+<li>Interacción positiva <strong>obligada</strong>: ambas poblaciones ganan y, en ese hábitat, <strong>no pueden vivir por separado</strong>.</li>
+<li><strong>Muy específica:</strong> un miembro no se puede sustituir por cualquier otro.</li>
+<li>Requiere proximidad física; a menudo uno vive dentro del otro (<strong>endosimbiosis</strong>).</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th>Ejemplo</th><th>Qué da cada uno</th></tr></thead><tbody>
+<tr><td><strong>Líquenes</strong></td><td>El hongo (micobionte) da soporte, agua y sales; el alga o la cianobacteria (fotobionte) aporta azúcares. Colonizan rocas desnudas e inician la formación del suelo</td></tr>
+<tr><td><strong>Microbiota del rumen</strong></td><td>Los microorganismos degradan la celulosa que la vaca no puede digerir y reciben un hábitat cálido, estable y con alimento continuo</td></tr>
+<tr><td><strong><em>Rhizobium</em> y leguminosas</strong></td><td>La bacteria fija N₂ en los nódulos de la raíz y la planta le da compuestos de carbono y un ambiente protegido</td></tr>
+</tbody></table></div>` },
+      { t: 'Cooperación y sintrofía', h: R`
+<p>Interacción positiva <strong>no obligada</strong>: en un hábitat ambas ganan, pero pueden separarse y siguen siendo viables. Es <strong>poco específica</strong>: un socio puede sustituirse por otro que haga lo mismo. Ganan porque una elimina tóxicos o inhibidores para la otra (consume el O₂), se intercambian nutrientes, factores de crecimiento o sustratos, o juntas crecen más rápido o aprovechan mejor un recurso.</p>
+<figure class="fig"><svg viewBox="0 0 560 200" role="img" aria-label="Ciclo del azufre entre dos bacterias: Desulfuromonas reduce azufre elemental a H2S oxidando acetato; Chlorobium, con luz, oxida el H2S a azufre elemental fijando CO2">
+${ARW}
+<g font-size="14" fill="currentColor" text-anchor="middle">
+<rect x="20" y="60" width="170" height="70" rx="12" class="fl2" fill-opacity=".25"/><text x="105" y="90" font-weight="700">Desulfuromonas</text><text x="105" y="112" font-size="12">acetato + S⁰ → CO₂ + H₂S</text>
+<rect x="370" y="60" width="170" height="70" rx="12" class="fl3" fill-opacity=".3"/><text x="455" y="90" font-weight="700">Chlorobium</text><text x="455" y="112" font-size="12">H₂S + CO₂ + luz → S⁰ + MO</text>
+<text x="280" y="38" font-weight="700">H₂S</text><text x="280" y="186" font-weight="700">S⁰</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2"><path d="M190 75 Q280 20 370 75" marker-end="url(#mah)"/><path d="M370 118 Q280 175 190 118" marker-end="url(#mah)"/></g>
+</svg><figcaption>Cooperación no obligada: cada una crece por separado si tiene sus sustratos.</figcaption></figure>
+<div class="key"><p><strong>Sintrofía:</strong> dos o más poblaciones se aportan mutuamente nutrientes, factores de crecimiento o sustratos. Cuando en un hábitat ninguna puede crecer sin la otra, la cooperación se vuelve <strong>obligada</strong>. Ejemplo: en el digestor de una depuradora una bacteria solo degrada un ácido graso si no se acumula H₂, y otra vive de consumir ese H₂; si quitas la segunda, la primera se para.</p></div>` },
+      { t: 'Comensalismo y cometabolismo', h: R`
+<p>Interacción positiva <strong>no obligada</strong>: el comensal gana y el otro ni gana ni pierde. El comensal aprovecha:</p>
+<ul>
+<li>Un <strong>hábitat modificado</strong> (un aerobio consume el O₂ y crea un ambiente anóxico para un anaerobio).</li>
+<li><strong>Factores de crecimiento</strong> y vitaminas.</li>
+<li>Compuestos <strong>transformados</strong> más disponibles (la degradación de la celulosa libera azúcares).</li>
+<li>Productos del <strong>cometabolismo</strong> de otro.</li>
+</ul>
+<div class="ej"><p><strong>Cometabolismo del ciclohexano:</strong> <em>Mycobacterium vaccae</em>, mientras crece con propano, oxida el ciclohexano <strong>sin obtener energía de él</strong>; <em>Pseudomonas</em> aprovecha el ciclohexanol resultante.</p></div>
+<div class="eco"><p>El cometabolismo es clave en la <strong>biodegradación de contaminantes</strong> (biorremediación, Temas 10-11).</p></div>
+<div class="note"><p>Nitrificación en dos pasos (cooperación): <em>Nitrosomonas</em>: 2 NH₄⁺ + 3 O₂ → 2 NO₂⁻ + 4 H⁺ + 2 H₂O. <em>Nitrobacter</em>: 2 NO₂⁻ + O₂ → 2 NO₃⁻.</p></div>
+<div class="note"><p>El PDF del Tema 7.1 llega hasta aquí (sesión 5). El programa incluye además quorum sensing, biopelículas, tapetes microbianos y las interacciones con plantas y animales (sesiones 6 y 7); se añadirán cuando tengas esas diapositivas.</p></div>` },
+    ],
+    map: { t: 'Comunidades microbianas', c: [
+      { t: 'Niveles', c: [{ t: 'Población → gremio → comunidad → ecosistema' }, { t: 'Hábitat, microambiente, nicho' }, { t: 'Consorcio' }] },
+      { t: 'Estudio', c: [{ t: 'Cultivo: medios, UFC, NMP' }, { t: '16S / 18S / ITS' }, { t: 'Metagenómica, FISH, isótopos' }] },
+      { t: 'Diversidad', c: [{ t: 'Riqueza' }, { t: 'Uniformidad' }, { t: 'Shannon' }] },
+      { t: 'Interacciones', c: [{ t: 'Mutualismo (++, obligada)' }, { t: 'Cooperación / sintrofía' }, { t: 'Comensalismo / cometabolismo' }, { t: 'Competencia, amensalismo' }, { t: 'Depredación, parasitismo' }] },
+    ] },
+    cards: [
+      { f: 'Gremio', b: 'Poblaciones metabólicamente similares que explotan los mismos recursos de forma parecida (los oxidadores de amonio).' },
+      { f: 'Comunidad microbiana', b: 'Conjunto de gremios: poblaciones de varias especies que viven asociadas e interactúan.' },
+      { f: 'Microambiente', b: 'Entorno inmediato de una célula (micras a milímetros); cambia muy deprisa (interior de un agregado).' },
+      { f: 'Nicho', b: 'Recursos y condiciones que permiten crecer a una población.' },
+      { f: 'Consorcio', b: 'Asociación entre especies tan estrecha que funciona como una unidad.' },
+      { f: '¿Qué proporción crece en medios convencionales?', b: 'Menos del 1 % en muchos ambientes.' },
+      { f: 'ARNr 16S', b: 'Gen marcador de bacterias y arqueas: ≈ 1500 pb, 9 regiones variables (se usa V3–V4); resuelve género; base de datos SILVA.' },
+      { f: 'ITS', b: 'Espaciador entre 18S y 28S: código de barras de los hongos; resuelve especie; base UNITE.' },
+      { f: 'Metagenómica frente a metatranscriptómica', b: 'Metagenómica: genes y funciones potenciales. Metatranscriptómica: genes que se expresan realmente.' },
+      { f: 'FISH', b: 'Hibridación con sondas fluorescentes: dónde está cada grupo y con quién convive.' },
+      { f: 'Isótopos estables', b: 'Sustrato marcado con ¹³C o ¹⁵N para saber quién lo consume.' },
+      { f: 'Limitaciones del 16S', b: 'Sesgo de la PCR, distinto nº de copias por especie y no dice si la célula está viva o activa.' },
+      { f: 'Riqueza y uniformidad', b: 'Riqueza: nº de especies. Uniformidad: cómo se reparten los individuos. Shannon combina ambas.' },
+      { f: 'Efecto de la contaminación en la diversidad', b: 'La baja: dominan unas pocas especies tolerantes.' },
+      { f: '¿Cómo conviven aerobios y anaerobios en el suelo?', b: 'En microambientes: el O₂ no llega al centro de los agregados de unos milímetros.' },
+      { f: 'Simbiosis (sentido biológico)', b: 'Asociación íntima y prolongada entre especies (de Bary, 1879): incluye mutualismo, comensalismo y parasitismo.' },
+      { f: 'Mutualismo frente a cooperación', b: 'Los dos ganan en ambos. Mutualismo: obligado y específico. Cooperación: no obligada y poco específica.' },
+      { f: 'Ejemplos de mutualismo', b: 'Líquenes, Rhizobium–leguminosas y microbiota del rumen.' },
+      { f: 'Sintrofía', b: 'Poblaciones que se aportan sustratos mutuamente; obligada cuando ninguna crece sin la otra (degradador de ácidos grasos + consumidor de H₂).' },
+      { f: 'Comensalismo', b: '+/0: el comensal aprovecha productos o cambios del medio que genera el otro, que ni gana ni pierde.' },
+      { f: 'Cometabolismo', b: 'Transformar un compuesto sin obtener energía de él mientras se crece con otro (M. vaccae oxida ciclohexano creciendo con propano). Clave en biorremediación.' },
+      { f: 'Amensalismo', b: '−/0: uno produce sustancias que inhiben al otro (antibióticos, bacteriocinas).' },
+      { f: 'Depredación frente a parasitismo', b: 'Ambos +/−. Depredación: lo consume (protozoos, Bdellovibrio). Parasitismo: vive a su costa (bacteriófagos).' },
+    ],
+    quiz: [
+      { q: 'Todas las bacterias que oxidan amonio en un suelo forman un…', o: ['población', 'gremio', 'ecosistema', 'nicho'], a: 1 },
+      { q: '¿Qué técnica dice qué genes se expresan realmente?', o: ['16S', 'Metagenómica', 'Metatranscriptómica', 'Recuento en placa'], a: 2 },
+      { q: 'El código de barras de los hongos es…', o: ['16S', '18S', 'ITS', '23S'], a: 2 },
+      { q: 'Para saber dónde está cada grupo en una muestra usarías…', o: ['FISH', 'NMP', 'Shannon', 'PCR del 16S'], a: 0 },
+      { q: 'Nitrosomonas y Nitrobacter forman una relación de…', o: ['mutualismo', 'cooperación', 'parasitismo', 'amensalismo'], a: 1 },
+      { q: 'Un productor de antibióticos frente a sus vecinos es un caso de…', o: ['comensalismo', 'amensalismo', 'competencia', 'mutualismo'], a: 1 },
+      { q: 'Un bacteriófago y su bacteria: …', o: ['depredación', 'parasitismo', 'neutralismo', 'cooperación'], a: 1 },
+      { q: 'Oxidar un contaminante sin sacar energía de él mientras se crece con otro sustrato es…', o: ['sintrofía', 'cometabolismo', 'fermentación', 'amensalismo'], a: 1 },
+      { q: 'Los líquenes son un ejemplo de…', o: ['cooperación', 'mutualismo', 'comensalismo', 'competencia'], a: 1 },
+      { q: 'Dos comunidades con 5 especies cada una: una reparte por igual y otra la domina una especie. ¿Cuál es más diversa?', o: ['La uniforme', 'La dominada', 'Iguales (misma riqueza)', 'No se puede saber'], a: 0 },
+    ],
+    order: [{ t: 'De menor a mayor nivel de organización', i: ['Población', 'Gremio', 'Comunidad', 'Ecosistema'] }],
+    match: [{ t: 'Interacción y ejemplo', p: [['Mutualismo', 'Rhizobium–leguminosa'], ['Cooperación', 'Nitrosomonas + Nitrobacter'], ['Comensalismo', 'Aerobio que gasta el O₂ para un anaerobio'], ['Amensalismo', 'Bacteriocinas'], ['Depredación', 'Bdellovibrio'], ['Parasitismo', 'Bacteriófago']] },
+      { t: 'Técnica y qué dice', p: [['16S', 'Quién está'], ['Metagenómica', 'Genes potenciales'], ['Metatranscriptómica', 'Qué se expresa'], ['FISH', 'Dónde está'], ['Isótopos estables', 'Quién come qué']] }],
+    prac: ['interacGen', 'vf7'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 8 · MICROORGANISMOS EN EL ENTORNO                                */
+  /* ===================================================================== */
+  T.push({
+    id: 'entorno', group: 't8', title: 'Tema 8 · Microorganismos en el entorno', short: 'Tema 8 · Ambientes microbianos',
+    src: 'Diapositivas del Tema 8 «Microorganismos en el entorno»',
+    intro: R`Los grandes ambientes microbianos: el <strong>suelo</strong> (rizosfera, horizontes, subsuelo, disbiosis), el <strong>mar</strong> (zonas por profundidad, fuentes hidrotermales), los <strong>lagos</strong> (estratificación) y los <strong>ríos</strong> (autodepuración y DBO), el <strong>aire</strong> (bioaerosoles), la ciudad y los <strong>microplásticos</strong> (plastisfera).`,
+    sheet: R`
+# Suelo
+- Agua y O₂ muy variables (drenado → más O₂; encharcado → menos) · N y P limitantes · **10⁸–10⁹ cél/g** (solo un 10 % caracterizado)
+- Uno de los ecosistemas **más diversos**
+- **Rizosfera**: zona que rodea las raíces · **rizobioma**: microbioma de la raíz · **exudados** (azúcares, aminoácidos, ácidos) reclutan microbios = **efecto rizosfera**
+- Hongos (hifas: agua, nutrientes, «autopistas» bacterianas) · nematodos y protozoos (depredan) · fagos (regulan y transfieren genes)
+| Horizonte | Actividad |
+|---|---|
+| O | Materia vegetal |
+| **A** | Mucha MO, raíces: **alta** |
+| B | Subsuelo, poca MO: intermedia |
+| C | Desde la roca: baja |
+- **Filosfera**: hojas y tallos · **subsuelo**: fermentación, sulfatorreducción, acetogénesis, metanogénesis · **profundo** (> 300 m): sulfatorreductores, metanógenos, homoacetógenos
+- **Disbiosis**: uso del suelo, salinización, cambio climático · *Pseudomonas chlororaphis* mejora la tolerancia a la sal
+# Mar
+- Gradientes: luz, T, presión, sal, O₂, nutrientes
+| Zona | Qué hay |
+|---|---|
+| Costera | Más nutrientes; virus que lisan y reciclan |
+| **Fótica** (0–200 m) | Fitoplancton: cianobacterias, microalgas |
+| **Mesopelágica** (200–1000 m) | Heterótrofos y quimiolitótrofos; degradan lo que cae |
+| **Profunda** (> 1000 m) | Sin luz, frío, presión: psicrófilos, **piezófilos**, oligótrofos |
+- **Fuentes hidrotermales**: H₂S, H₂, Fe²⁺, CH₄ → producción primaria por **quimiosíntesis** (oxidadores de azufre); termófilos e hipertermófilos
+# Lagos templados
+- **Verano**: estratificación: **epilimnio** (cálido, luz, O₂) / **metalimnio** (termoclina) / **hipolimnio** (frío, puede quedarse sin O₂)
+- **Otoño y primavera**: mezcla · **invierno**: estratificación inversa (0 °C arriba, 4 °C abajo)
+# Ríos: autodepuración
+- Zona **limpia** → **degradación** (heterótrofos, consumen O₂) → **séptica** (sin O₂, anaerobios) → **recuperación** (reaireación, fotosíntesis) → limpia
+- **DBO₅**: O₂ que consumen los microbios para oxidar la materia orgánica · **5 días, 20 °C, oscuridad**
+# Aire
+- Medio de **dispersión**, no de crecimiento · bacterias, **endosporas**, esporas fúngicas, virus en gotas
+- **Bioaerosoles**: fuentes naturales y antrópicas · dependen del **tamaño aerodinámico**, humedad, UV
+- Riesgos: *M. tuberculosis*, *Legionella*, gripe, *Aspergillus* · alergias · contaminación · **biodeterioro** · control: ventilación, filtración, PCR
+# Ciudad y plásticos
+- Biopelículas en tuberías, oportunistas, genes de resistencia · **vigilancia de aguas residuales**
+- **Microplásticos** < 5 mm · **plastisfera**: comunidad que coloniza los plásticos (distinta de la del entorno) · transporta patógenos y genes de resistencia
+- *Ideonella sakaiensis* degrada **PET** · la mayoría de plásticos se degrada lenta y limitadamente
+`,
+    theory: [
+      { t: 'El suelo', h: R`
+<p>Los suelos son sistemas dinámicos que tardan mucho en formarse por procesos físicos, químicos y biológicos.</p>
+<ul>
+<li>Disponibilidad de <strong>agua muy variable</strong> (se absorbe o queda en superficie).</li>
+<li><strong>Oxígeno</strong> variable (difunde más que en el agua): suelos <strong>drenados</strong> → más O₂; <strong>encharcados</strong> → menos.</li>
+<li>Nutrientes muy variables; <strong>N y P</strong> son los inorgánicos limitantes.</li>
+<li><strong>10⁸–10⁹ células/g</strong>, de las que solo se ha caracterizado un 10 %.</li>
+</ul>
+<p>Es uno de los ecosistemas microbianos <strong>más diversos</strong> del mundo.</p>
+<h3>Rizosfera</h3>
+<p><strong>Rizosfera:</strong> la zona que rodea las raíces. <strong>Rizobioma:</strong> el microbioma de la raíz (bacterias, hongos, arqueas y virus). Funciones: aportan nutrientes y salud a la planta; oxidación, nitrificación, amonificación y fijación de N para descomponer la materia orgánica; fuente de carbono y nutrientes; resistencia al estrés (sequía, metales pesados, infecciones).</p>
+<ul>
+<li>Las raíces liberan <strong>exudados</strong> (azúcares, aminoácidos, ácidos orgánicos) que favorecen a ciertos microorganismos.</li>
+<li>Los beneficiosos facilitan nutrientes, agua y protección frente a patógenos.</li>
+<li><strong>Efecto rizosfera:</strong> las raíces cambian la abundancia, actividad y composición de las comunidades respecto al suelo de alrededor; los exudados varían con la especie vegetal, su etapa y el ambiente, y <strong>reclutan selectivamente</strong> microorganismos.</li>
+</ul>
+<p><strong>Otros organismos del suelo:</strong> los <strong>hongos</strong> transportan agua y nutrientes por sus hifas y sirven de vía de dispersión para bacterias; <strong>nematodos y protozoos</strong> regulan las poblaciones por depredación; los <strong>bacteriófagos</strong> regulan bacterias y favorecen la transferencia horizontal de genes.</p>
+<h3>Horizontes</h3>
+<div class="tw"><table class="t"><thead><tr><th>Horizonte</th><th>Qué es</th><th>Actividad microbiana</th></tr></thead><tbody>
+<tr><td>O</td><td>Capa de materia vegetal</td><td>—</td></tr>
+<tr><td>A</td><td>Suelo superficial: mucha materia orgánica, agricultura, plantas</td><td><strong>Alta</strong></td></tr>
+<tr><td>B</td><td>Subsuelo: minerales, humus; poca materia orgánica</td><td>Intermedia</td></tr>
+<tr><td>C</td><td>Suelo base, a partir de la roca</td><td>Baja</td></tr>
+</tbody></table></div>
+<h3>Dónde viven</h3>
+<ol>
+<li><strong>Asociados a partículas minerales y materia orgánica:</strong> en superficies, agregados y poros, a menudo en biopelículas; descomponen materia orgánica y mueven los ciclos.</li>
+<li><strong>Filosfera:</strong> superficies aéreas de las plantas (hojas, tallos): bacterias, hongos, levaduras; dependen de humedad, temperatura, radiación y nutrientes; pueden proteger frente a patógenos.</li>
+<li><strong>Subsuelo:</strong> aerobios, microaerófilos, facultativos y anaerobios estrictos según profundidad, O₂, agua y geología; menos biomasa con la profundidad; fermentación, reducción de sulfato, acetogénesis y metanogénesis (arqueas que hacen CH₄ desde H₂ y CO₂).</li>
+<li><strong>Subsuelo profundo (&gt; 300 m):</strong> comunidades adaptadas a la escasez de nutrientes y energía; en anoxia, sulfatorreductores, metanógenos y homoacetógenos. Dependen de la geoquímica, no solo de la profundidad.</li>
+</ol>
+<h3>Disbiosis del suelo</h3>
+<ul>
+<li>Cambios de uso y prácticas agrícolas alteran composición, diversidad y actividad.</li>
+<li>Se alteran los ciclos de nutrientes y la fertilidad.</li>
+<li><strong>Salinización:</strong> afecta a microorganismos beneficiosos para las plantas.</li>
+<li><strong>Cambio climático:</strong> puede favorecer enfermedades vegetales.</li>
+<li>Algunas cepas de <em>Pseudomonas chlororaphis</em> y <em>P. extremorientalis</em> mejoran la tolerancia de las plantas a la sal.</li>
+</ul>
+<div class="ej"><p><strong>Arrozales:</strong> la inundación reduce el O₂ y cambia las comunidades y los ciclos; si además hay salinización, se resienten la actividad microbiana, la fijación de nitrógeno y la fertilidad.</p></div>` },
+      { t: 'El medio marino', h: R`
+<p>El mayor ecosistema acuático, con gradientes de luz, temperatura, presión, salinidad, oxígeno y nutrientes, y ambientes muy distintos (costas, océano abierto, columna de agua, fondos). Los microorganismos marinos hacen la fotosíntesis del fitoplancton, degradan la materia orgánica, reciclan nutrientes, mueven los ciclos del C, N y S y almacenan carbono en el océano.</p>
+<div class="tw"><table class="t"><thead><tr><th>Zona</th><th>Profundidad</th><th>Características</th></tr></thead><tbody>
+<tr><td>Costera</td><td>—</td><td>Más nutrientes por aportes terrestres; mucho fitoplancton y bacterias; los <strong>virus</strong> regulan las poblaciones por lisis, reciclan nutrientes y aportan diversidad genética</td></tr>
+<tr><td><strong>Fótica</strong></td><td>≈ 0–200 m</td><td>Luz suficiente para la fotosíntesis: mucha producción primaria (cianobacterias, microalgas); heterótrofos; parte de la materia orgánica se hunde</td></tr>
+<tr><td><strong>Mesopelágica</strong></td><td>200–1000 m</td><td>La luz desaparece; predominan heterótrofos y quimiolitótrofos que degradan lo que cae; bacterias y arqueas en los ciclos del C y N</td></tr>
+<tr><td><strong>Profunda</strong></td><td>&gt; 1000 m</td><td>Sin luz, fría, alta presión y poca materia orgánica: bacterias y arqueas adaptadas (psicrófilos, barotolerantes, <strong>piezófilos o barófilos</strong>, oligótrofos)</td></tr>
+</tbody></table></div>
+<h3>Fuentes hidrotermales submarinas</h3>
+<ul>
+<li>Temperaturas altas y fluidos ricos en compuestos inorgánicos reducidos (<strong>H₂S, H₂, Fe²⁺, CH₄</strong>).</li>
+<li>La producción primaria se basa en la <strong>quimiosíntesis</strong>, independiente de la luz.</li>
+<li>Abundan los <strong>quimiolitótrofos</strong>, sobre todo oxidadores de azufre, y termófilos e hipertermófilos (mesófilos en las zonas de mezcla).</li>
+</ul>` },
+      { t: 'Lagos y ríos', h: R`
+<h3>Estratificación térmica en lagos templados</h3>
+<p>La estratificación y la mezcla deciden dónde viven aerobios y anaerobios y qué procesos ocurren.</p>
+<figure class="fig"><svg viewBox="0 0 520 220" role="img" aria-label="Lago estratificado en verano: arriba el epilimnio, cálido, iluminado y oxigenado; en medio el metalimnio, con fuerte gradiente de temperatura; abajo el hipolimnio, frío y con posible falta de oxígeno">
+<rect x="20" y="20" width="320" height="55" class="fl2" fill-opacity=".3"/><rect x="20" y="75" width="320" height="35" class="fl3" fill-opacity=".3"/><rect x="20" y="110" width="320" height="90" class="fl1" fill-opacity=".2"/>
+<g font-size="13" fill="currentColor">
+<text x="180" y="45" text-anchor="middle" font-weight="700">Epilimnio</text><text x="180" y="63" text-anchor="middle">cálido, luz, O₂</text>
+<text x="180" y="97" text-anchor="middle" font-weight="700">Metalimnio (termoclina)</text>
+<text x="180" y="150" text-anchor="middle" font-weight="700">Hipolimnio</text><text x="180" y="168" text-anchor="middle">frío, sin mezcla, puede agotar el O₂</text>
+<text x="355" y="50">verano:</text><text x="355" y="68">estratificado</text><text x="355" y="140">otoño y primavera:</text><text x="355" y="158">mezcla</text>
+</g>
+</svg><figcaption>Estratificación de verano de un lago templado.</figcaption></figure>
+<div class="tw"><table class="t"><thead><tr><th>Estación</th><th>Qué pasa</th></tr></thead><tbody>
+<tr><td>Verano</td><td><strong>Estratificación:</strong> epilimnio (cálido, iluminado, oxigenado), metalimnio (fuerte gradiente térmico) e hipolimnio (frío, poca mezcla, posible agotamiento de O₂)</td></tr>
+<tr><td>Otoño</td><td><strong>Mezcla:</strong> el enfriamiento y el viento hacen circular el agua y redistribuyen O₂, nutrientes y microorganismos</td></tr>
+<tr><td>Invierno</td><td><strong>Estratificación inversa:</strong> en lagos helados, superficie cerca de 0 °C y fondo cerca de 4 °C; poca circulación, puede bajar el O₂</td></tr>
+<tr><td>Primavera</td><td><strong>Mezcla:</strong> temperaturas homogéneas; se redistribuyen nutrientes y O₂</td></tr>
+</tbody></table></div>
+<h3>Autodepuración de los ríos</h3>
+<p>Capacidad natural de un río para reducir la carga contaminante por procesos físicos, químicos y biológicos, sobre todo <strong>microbianos</strong>. Depende del caudal, la temperatura, la oxigenación, la carga orgánica y el vertido. Tras un vertido de materia orgánica biodegradable:</p>
+<ol>
+<li><strong>Zona limpia:</strong> mucho O₂ y poca carga orgánica.</li>
+<li><strong>Zona de degradación:</strong> proliferan los heterótrofos, degradan la materia orgánica y consumen O₂.</li>
+<li><strong>Zona séptica:</strong> puede agotarse el O₂; predominan los procesos anaerobios.</li>
+<li><strong>Zona de recuperación:</strong> baja la materia orgánica y sube el O₂ (reaireación y fotosíntesis).</li>
+<li><strong>Zona limpia:</strong> se recuperan las condiciones y las comunidades.</li>
+</ol>
+<p>Procesos: degradación aerobia y anaerobia, amonificación, nitrificación y desnitrificación, reciclaje de nutrientes y transformación de contaminantes.</p>
+<div class="mnemo"><p>«<strong>L-D-S-R-L</strong>»: <strong>L</strong>impia, <strong>D</strong>egradación, <strong>S</strong>éptica, <strong>R</strong>ecuperación, <strong>L</strong>impia. El O₂ dibuja una «U»: baja tras el vertido y vuelve a subir.</p></div>
+<h3>Demanda bioquímica de oxígeno (DBO)</h3>
+<div class="key"><p><strong>DBO:</strong> cantidad de O₂ disuelto que consumen los microorganismos en la oxidación completa de la materia orgánica (en suspensión y disuelta) de una muestra. Mide de forma <strong>indirecta</strong> la materia orgánica y el grado de eutrofización. Método: diluir la muestra en una botella de DBO, incubar <strong>5 días a 20 °C en oscuridad</strong> y medir cuánto baja el O₂ (DBO₅).</p></div>` },
+      { t: 'El aire y los bioaerosoles', h: R`
+<p>El aire es sobre todo un <strong>medio de dispersión</strong> de microorganismos del suelo, el agua, la vegetación, los animales y las personas: bacterias y <strong>endosporas</strong>, esporas y fragmentos de hongos, y virus en partículas y gotas respiratorias. Varían con el clima, la vegetación, la contaminación, la actividad humana y las corrientes. La permanencia en suspensión depende del <strong>tamaño aerodinámico</strong>, la turbulencia y la deposición; la supervivencia, de la temperatura, la humedad relativa, la <strong>UV</strong> y el propio microorganismo (las endosporas de <em>Bacillus</em> y <em>Clostridium</em> resisten mucho).</p>
+<p><strong>Bioaerosoles:</strong> partículas en suspensión que contienen microorganismos o material biológico. Fuentes <strong>naturales</strong> (suelo, vegetación, océanos, animales) y <strong>antrópicas</strong> (agricultura, ganadería, industria, aguas residuales). Se forman por viento, salpicaduras y actividad humana, viajan con las corrientes y se depositan por sedimentación.</p>
+<div class="tw"><table class="t"><thead><tr><th>Riesgo</th><th>Ejemplos</th></tr></thead><tbody>
+<tr><td>Transmisión de enfermedades</td><td><em>Mycobacterium tuberculosis</em>, <em>Legionella pneumophila</em>, virus de la gripe, <em>Aspergillus</em></td></tr>
+<tr><td>Alergias</td><td>Esporas fúngicas y componentes microbianos</td></tr>
+<tr><td>Contaminación</td><td>Deposición sobre alimentos, agua y superficies (industria alimentaria, hospitales)</td></tr>
+<tr><td>Biodeterioro</td><td>Colonización de materiales y monumentos; corrosión con humedad</td></tr>
+</tbody></table></div>
+<p><strong>Control:</strong> muestreo por cultivo, microscopía y técnicas moleculares (PCR/qPCR); prevención con ventilación, filtración y control de las fuentes.</p>` },
+      { t: 'Microbiología urbana y microplásticos', h: R`
+<p>La ciudad es un ecosistema <strong>antropizado</strong>. Hábitats: superficies (edificios, transporte, mobiliario), interiores (viviendas, hospitales, ventilación), <strong>redes de agua</strong> (biopelículas en tuberías y depósitos) y aguas residuales. Influyen la actividad humana, la humedad, la temperatura, la ventilación, la contaminación, los materiales y la limpieza. Importancia: biopelículas y oportunistas, circulación de <strong>genes de resistencia</strong> y la <strong>vigilancia de aguas residuales</strong> como herramienta de salud pública.</p>
+<h3>Microplásticos</h3>
+<ul>
+<li><strong>Microplásticos:</strong> partículas de plástico de <strong>menos de 5 mm</strong> en aguas, suelos, sedimentos y ciudades.</li>
+<li><strong>Plastisfera:</strong> las comunidades microbianas que colonizan su superficie (adhesión y biopelículas). Su composición depende del polímero, la rugosidad, el envejecimiento y el ambiente, y puede ser <strong>distinta</strong> de la del medio que lo rodea.</li>
+<li>Implicaciones: posible transporte de <strong>patógenos y genes de resistencia</strong>, interacción con contaminantes adsorbidos y alteración de comunidades y ciclos.</li>
+<li><strong>Biodegradación:</strong> algunos microorganismos tienen enzimas que transforman ciertos polímeros, como <em>Ideonella sakaiensis</em>, que degrada el <strong>PET</strong>; pero la de la mayoría de plásticos convencionales es <strong>lenta y limitada</strong> (Temas 10-11).</li>
+</ul>` },
+    ],
+    map: { t: 'Ambientes microbianos', c: [
+      { t: 'Suelo', c: [{ t: '10⁸–10⁹ cél/g' }, { t: 'Rizosfera, efecto rizosfera' }, { t: 'Horizontes O-A-B-C' }, { t: 'Filosfera, subsuelo' }, { t: 'Disbiosis' }] },
+      { t: 'Mar', c: [{ t: 'Fótica 0–200 m' }, { t: 'Mesopelágica 200–1000 m' }, { t: 'Profunda > 1000 m' }, { t: 'Fuentes hidrotermales: quimiosíntesis' }] },
+      { t: 'Agua dulce', c: [{ t: 'Epi-, meta-, hipolimnio' }, { t: 'Autodepuración' }, { t: 'DBO₅' }] },
+      { t: 'Aire', c: [{ t: 'Dispersión' }, { t: 'Bioaerosoles' }] },
+      { t: 'Ciudad y plásticos', c: [{ t: 'Biopelículas en tuberías' }, { t: 'Plastisfera' }, { t: 'Ideonella: PET' }] },
+    ] },
+    cards: [
+      { f: 'Microorganismos por gramo de suelo', b: '10⁸–10⁹ células/g, de las que solo un 10 % está caracterizado.' },
+      { f: 'Nutrientes inorgánicos limitantes del suelo', b: 'Nitrógeno y fósforo.' },
+      { f: 'Rizosfera y rizobioma', b: 'Rizosfera: zona que rodea las raíces. Rizobioma: microbioma de la raíz (bacterias, hongos, arqueas y virus).' },
+      { f: 'Efecto rizosfera', b: 'Las raíces, con sus exudados, cambian la abundancia, actividad y composición de los microbios respecto al suelo de alrededor.' },
+      { f: 'Exudados radiculares', b: 'Azúcares, aminoácidos y ácidos orgánicos que liberan las raíces y reclutan selectivamente microorganismos.' },
+      { f: 'Horizonte con más actividad microbiana', b: 'El A (suelo superficial), con mucha materia orgánica y raíces.' },
+      { f: 'Filosfera', b: 'Comunidad microbiana de las superficies aéreas de las plantas (hojas y tallos).' },
+      { f: 'Microorganismos del subsuelo profundo (> 300 m)', b: 'Sulfatorreductores, metanógenos y homoacetógenos adaptados a la escasez de nutrientes y energía.' },
+      { f: 'Zona fótica', b: '≈ 0–200 m: luz suficiente para la fotosíntesis; mucha producción primaria de cianobacterias y microalgas.' },
+      { f: 'Zona mesopelágica', b: '200–1000 m: la luz desaparece; heterótrofos y quimiolitótrofos degradan lo que cae.' },
+      { f: 'Fuentes hidrotermales', b: 'Fluidos calientes con H₂S, H₂, Fe²⁺ y CH₄: producción primaria por quimiosíntesis (oxidadores de azufre).' },
+      { f: 'Capas de un lago estratificado', b: 'Epilimnio (cálido, luz, O₂), metalimnio (termoclina) e hipolimnio (frío, puede quedarse sin O₂).' },
+      { f: 'Estratificación inversa', b: 'En invierno, en lagos helados: superficie cerca de 0 °C y fondo cerca de 4 °C.' },
+      { f: 'Autodepuración de un río', b: 'Zona limpia → degradación → séptica → recuperación → limpia.', m: '«L-D-S-R-L»; el O₂ dibuja una U.' },
+      { f: 'DBO', b: 'O₂ que consumen los microbios al oxidar la materia orgánica de una muestra; DBO₅: 5 días a 20 °C en oscuridad.' },
+      { f: 'Bioaerosol', b: 'Partícula en suspensión en el aire con microorganismos o material biológico.' },
+      { f: 'Patógenos transmitidos por el aire', b: 'Mycobacterium tuberculosis, Legionella pneumophila, virus de la gripe, Aspergillus.' },
+      { f: 'Microplástico', b: 'Partícula de plástico de menos de 5 mm.' },
+      { f: 'Plastisfera', b: 'Comunidad microbiana que coloniza los plásticos; puede transportar patógenos y genes de resistencia.' },
+      { f: 'Bacteria que degrada PET', b: 'Ideonella sakaiensis.' },
+    ],
+    quiz: [
+      { q: '¿Cuántas células por gramo tiene un suelo?', o: ['10²–10³', '10⁵', '10⁸–10⁹', '10¹⁵'], a: 2 },
+      { q: 'El efecto rizosfera se debe sobre todo a…', o: ['la luz', 'los exudados de las raíces', 'la presión', 'la salinidad'], a: 1 },
+      { q: 'El horizonte con más actividad microbiana es el…', o: ['O', 'A', 'B', 'C'], a: 1 },
+      { q: 'En una fuente hidrotermal la producción primaria se basa en…', o: ['la fotosíntesis', 'la quimiosíntesis', 'la fermentación', 'la metanotrofía'], a: 1 },
+      { q: 'La zona mesopelágica va de…', o: ['0 a 200 m', '200 a 1000 m', '1000 a 4000 m', 'más de 6000 m'], a: 1 },
+      { q: 'En verano, la capa de un lago que puede quedarse sin O₂ es…', o: ['el epilimnio', 'el metalimnio', 'el hipolimnio', 'la superficie'], a: 2 },
+      { q: 'En la zona séptica de un río…', o: ['hay más O₂ que nunca', 'puede agotarse el O₂ y dominan los anaerobios', 'no hay microorganismos', 'hay fotosíntesis intensa'], a: 1 },
+      { q: 'La DBO₅ se incuba…', o: ['5 h a 37 °C con luz', '5 días a 20 °C en oscuridad', '24 h a 121 °C', '5 días a 4 °C'], a: 1 },
+      { q: 'Para un microorganismo, el aire es sobre todo un medio de…', o: ['crecimiento', 'dispersión', 'fijación de N₂', 'fotosíntesis'], a: 1 },
+      { q: 'Los microplásticos miden…', o: ['menos de 5 mm', 'menos de 5 µm', 'más de 5 cm', 'exactamente 1 mm'], a: 0 },
+    ],
+    order: [{ t: 'Autodepuración tras un vertido', i: ['Zona limpia', 'Zona de degradación', 'Zona séptica', 'Zona de recuperación', 'Zona limpia'] },
+      { t: 'Zonas marinas por profundidad', i: ['Fótica (0–200 m)', 'Mesopelágica (200–1000 m)', 'Profunda (> 1000 m)'] }],
+    match: [{ t: 'Ambiente y rasgo', p: [['Rizosfera', 'Exudados de las raíces'], ['Filosfera', 'Hojas y tallos'], ['Fuente hidrotermal', 'Quimiosíntesis'], ['Hipolimnio', 'Frío y sin O₂'], ['Plastisfera', 'Biopelícula sobre plásticos']] }],
+    prac: ['ambienteGen', 'vf8'],
+    links: [{ t: 'Vídeo: autodepuración de los ríos', u: 'https://www.youtube.com/watch?v=wtzTitVEDa8', d: 'El vídeo enlazado en la diapositiva de autodepuración.' }],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 9 · ZOONOSIS                                                     */
+  /* ===================================================================== */
+  T.push({
+    id: 'zoonosis', group: 't9', title: 'Tema 9 · Zoonosis', short: 'Tema 9 · Zoonosis',
+    src: 'Diapositivas del Tema 9 «Zoonosis»',
+    intro: R`Qué es una zoonosis y una enfermedad <strong>emergente</strong> o reemergente, el enfoque <strong>One Health</strong>, los conceptos de reservorio, vector y salto de especie, las zoonosis por vía de transmisión y por agente (bacterianas, víricas, fúngicas, priónicas y parasitarias), la <strong>rabia</strong> y la <strong>fiebre del Nilo Occidental</strong>, las enfermedades transmitidas por mosquitos, por qué aumentan las zoonosis y su vigilancia (RD 1940/2004).`,
+    sheet: R`
+# Zoonosis
+- Enfermedades e infecciones que se transmiten **de forma natural entre humanos y vertebrados**
+- ≈ **1000 millones** de casos y **2,7 millones** de muertes al año · **> 200** descritas
+- ≈ **60 %** de las enfermedades infecciosas emergentes son zoonosis · > 30 patógenos nuevos en 30 años, el **75 %** de origen animal
+- **Emergente**: aparece por primera vez o aumenta rápido (COVID-19) · **reemergente**: controlada que vuelve (sarampión)
+- **One Health**: salud humana, animal y ambiental son interdependientes
+# Conceptos
+- **Reservorio**: donde el patógeno se mantiene de forma natural · **fuente**: desde donde llega al hospedador
+- **Hospedador accidental** (no esencial para el ciclo) · **amplificador** (el patógeno se multiplica mucho)
+- **Vector**: organismo vivo (artrópodo) que transmite · **spillover**: salto de especie
+# Por vía
+- **No alimentarias**: heces/suelo (hidatidosis, toxocariasis) · orina/agua (**leptospirosis**) · aerosoles (**fiebre Q**, psitacosis, hantavirus) · mordeduras (**rabia**, arañazo del gato) · vectores (**leishmaniosis**, peste, Nilo Occidental, **Lyme**) · piel (tiña) · tejidos (**brucelosis**, carbunco)
+- **Alimentarias**: fecal (**Salmonella**, **Campylobacter**, **STEC**) · carne cruda (triquinosis, toxoplasmosis, hepatitis E) · leche cruda (brucelosis, TB, **listeriosis**) · pescado crudo (**anisakiasis**) · huevos (salmonelosis) · priones (vCJD)
+| Bacteria | Reservorio | Alimento |
+|---|---|---|
+| *Campylobacter* | Aves (pollos) | Pollo, leche cruda, agua |
+| *Salmonella* no tifoidea | Aves, cerdos, reptiles | Huevos, pollo |
+| *E. coli* STEC | Rumiantes | Carne picada, leche cruda, vegetales |
+# Rabia
+- Mamíferos; saliva · España **libre desde 1978** · vacunar mascotas · **profilaxis postexposición** (vacuna ± inmunoglobulina)
+# Fiebre del Nilo Occidental
+- **Flavivirus** de ARN; Uganda 1937; América desde 1999 · reservorio y amplificador: **aves** · vector: ***Culex*** · ciclo ave → mosquito → ave
+- Humanos y caballos = **hospedadores accidentales y terminales** · mayoría asintomáticos, ≈ 20 % fiebre, **< 1 %** neuroinvasiva
+- Andalucía, **Guadalquivir** · vacunar caballos, eliminar criaderos, repelentes
+# Mosquitos
+- ***Anopheles***: malaria · ***Aedes***: dengue, zika, chikungunya, fiebre amarilla · ***Culex***: Nilo Occidental, encefalitis japonesa, Usutu
+# Por qué aumentan
+- Globalización · ganadería intensiva · nuevos hábitos y conservación (*Listeria* al vacío) · fauna salvaje ↔ doméstica · resistencias · grupos de riesgo
+- **Pérdida de hábitat** → spillover · **pérdida de biodiversidad** → se pierde el **efecto dilución** · comercio de fauna · **cambio climático** (mosquito tigre *Aedes albopictus*)
+# Vigilancia (RD 1940/2004)
+- **Lista A** (siempre): brucelosis · salmonelosis, campilobacteriosis, listeriosis · equinococosis, triquinosis · TB por *M. bovis* · *E. coli* verotoxigénico
+- **Lista B** (según la situación): víricas, bacterianas, parasitarias (Anisakis, Cryptosporidium, Toxoplasma)
+- El ambientólogo: EIA, SIG y mapas de riesgo, sanidad ambiental, restauración de humedales
+`,
+    theory: [
+      { t: 'Qué son las zoonosis', h: R`
+<p><strong>Zoonosis:</strong> enfermedades e infecciones que se transmiten <strong>de forma natural</strong> entre los seres humanos y los animales <strong>vertebrados</strong>. Hay <strong>más de 200</strong> descritas, causadas por virus, bacterias, parásitos o agentes no convencionales (priones).</p>
+<ul>
+<li>Cada año causan cerca de <strong>1000 millones de casos</strong> y <strong>2,7 millones de muertes</strong>.</li>
+<li>Alrededor del <strong>60 %</strong> de las enfermedades infecciosas emergentes notificadas son zoonosis; en las últimas tres décadas han aparecido más de 30 patógenos humanos nuevos, el <strong>75 %</strong> de origen animal.</li>
+</ul>
+<div class="two">
+<div class="note"><p><strong>Enfermedad emergente:</strong> aparece por primera vez en una población o, habiendo existido, aumenta rápidamente su incidencia o su distribución (COVID-19). Causas: nuevos agentes, mutaciones, salto de especie, cambio climático y vectores, globalización, deforestación, resistencia a los antimicrobianos.</p></div>
+<div class="note"><p><strong>Enfermedad reemergente:</strong> conocida y controlada o en retroceso, pero que vuelve a aumentar (el sarampión por el descenso de la vacunación).</p></div>
+</div>
+<div class="key"><p>El estado de los ecosistemas determina directamente el riesgo. Por eso las zoonosis se abordan con el enfoque <strong>One Health (Una sola salud)</strong>: la salud humana, la animal y la ambiental son interdependientes.</p></div>
+<p>Repasa también la diferencia entre <strong>endemia</strong> (presencia constante en una zona), <strong>epidemia</strong> (aumento por encima de lo esperado en una zona y tiempo) y <strong>pandemia</strong> (epidemia que se extiende por varios continentes).</p>` },
+      { t: 'Patógenos ambientales: conceptos', h: R`
+<p>Los ambientes naturales y antropizados pueden ser reservorios, fuentes o vías de dispersión de patógenos.</p>
+<div class="tw"><table class="t"><thead><tr><th>Concepto</th><th>Definición</th></tr></thead><tbody>
+<tr><td><strong>Patógeno</strong></td><td>Agente biológico capaz de producir una enfermedad</td></tr>
+<tr><td><strong>Reservorio</strong></td><td>Hábitat o población donde el patógeno se mantiene de forma natural y desde el que puede transmitirse</td></tr>
+<tr><td><strong>Fuente de infección</strong></td><td>Persona, animal, objeto o elemento ambiental desde el que el patógeno llega al hospedador</td></tr>
+<tr><td><strong>Hospedador</strong></td><td>Organismo que alberga un agente infeccioso</td></tr>
+<tr><td><strong>Hospedador accidental</strong></td><td>Puede infectarse pero no es esencial para mantener el ciclo</td></tr>
+<tr><td><strong>Hospedador amplificador</strong></td><td>En él el patógeno se multiplica mucho y se favorece la transmisión</td></tr>
+<tr><td><strong>Vector</strong></td><td>Organismo vivo, normalmente un artrópodo, que transmite el agente</td></tr>
+<tr><td><strong>Salto interespecífico (spillover)</strong></td><td>Transmisión de un patógeno de una especie hospedadora a otra</td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>En el Nilo Occidental: las <strong>aves</strong> son reservorio y amplificador, el <strong>mosquito</strong> es el vector y la <strong>persona</strong> y el <strong>caballo</strong> son hospedadores accidentales (y terminales: no lo vuelven a transmitir).</p></div>` },
+      { t: 'Zoonosis según la transmisión', h: R`
+<h3>No alimentarias</h3>
+<div class="tw"><table class="t"><thead><tr><th>Vía</th><th>Ejemplos</th></tr></thead><tbody>
+<tr><td>Contacto con heces, suelo o manos contaminadas</td><td>Hidatidosis, toxocariasis</td></tr>
+<tr><td>Contacto con orina o agua contaminada</td><td>Leptospirosis</td></tr>
+<tr><td>Inhalación de aerosoles y partículas</td><td>Fiebre Q, psitacosis, hantavirosis, tuberculosis zoonótica</td></tr>
+<tr><td>Mordeduras y arañazos</td><td>Rabia, enfermedad del arañazo del gato, esporotricosis</td></tr>
+<tr><td>Vectores biológicos</td><td>Leishmaniosis, peste, fiebre del Nilo Occidental, enfermedad de Lyme</td></tr>
+<tr><td>Contacto cutáneo</td><td>Tiña</td></tr>
+<tr><td>Contacto con tejidos y fluidos animales</td><td>Brucelosis, carbunco</td></tr>
+</tbody></table></div>
+<h3>Alimentarias</h3>
+<div class="tw"><table class="t"><thead><tr><th>Alimento o mecanismo</th><th>Ejemplos</th></tr></thead><tbody>
+<tr><td>Alimentos contaminados por heces</td><td>Salmonelosis, campilobacteriosis, <em>E. coli</em> STEC</td></tr>
+<tr><td>Carne cruda o poco hecha</td><td>Triquinosis, toxoplasmosis, hepatitis E, teniasis</td></tr>
+<tr><td>Leche y lácteos sin pasteurizar</td><td>Brucelosis, tuberculosis zoonótica, listeriosis</td></tr>
+<tr><td>Pescado crudo o poco hecho</td><td>Anisakiasis</td></tr>
+<tr><td>Huevos contaminados</td><td>Salmonelosis</td></tr>
+<tr><td>Tejidos con priones</td><td>Variante de Creutzfeldt-Jakob</td></tr>
+</tbody></table></div>
+<p>Una misma zoonosis puede tener varias vías según el agente, el reservorio, el ambiente y la exposición.</p>
+<h3>Bacterianas de transmisión fecal-oral por alimentos</h3>
+<div class="tw"><table class="t"><thead><tr><th>Bacteria</th><th>Reservorio principal</th><th>Alimentos</th></tr></thead><tbody>
+<tr><td><em>Campylobacter</em></td><td>Aves de corral, sobre todo pollos</td><td>Pollo, leche cruda, agua</td></tr>
+<tr><td><em>Salmonella</em> no tifoidea</td><td>Aves, cerdos, bovinos, reptiles</td><td>Huevos, pollo y otros</td></tr>
+<tr><td><em>E. coli</em> zoonótica (STEC)</td><td>Bovinos y otros rumiantes</td><td>Carne picada, leche cruda, vegetales</td></tr>
+</tbody></table></div>` },
+      { t: 'Zoonosis por tipo de agente', h: R`
+<h3>Bacterianas</h3>
+<div class="tw"><table class="t"><thead><tr><th>Enfermedad</th><th>Animal</th><th>Vía</th></tr></thead><tbody>
+<tr><td>Campilobacteriosis</td><td>Aves de corral</td><td>Fecal-oral, alimentos</td></tr>
+<tr><td>Salmonelosis</td><td>Aves, reptiles, cerdos</td><td>Fecal-oral, alimentos</td></tr>
+<tr><td>Infección por <em>E. coli</em> STEC</td><td>Bovinos y rumiantes</td><td>Fecal-oral</td></tr>
+<tr><td>Brucelosis</td><td>Vacas, ovejas, cabras</td><td>Leche no pasteurizada, contacto</td></tr>
+<tr><td>Leptospirosis</td><td>Roedores, perros, ganado</td><td>Orina y agua contaminada</td></tr>
+<tr><td>Tuberculosis zoonótica</td><td>Bovinos</td><td>Respiratoria, leche cruda</td></tr>
+<tr><td>Fiebre Q</td><td>Ovejas, cabras, vacas</td><td>Aerosoles</td></tr>
+<tr><td>Psitacosis</td><td>Loros, periquitos, palomas</td><td>Inhalación de secreciones y heces secas</td></tr>
+<tr><td>Arañazo del gato</td><td>Gatos</td><td>Arañazos y mordeduras</td></tr>
+<tr><td>Tularemia</td><td>Liebres, conejos, roedores</td><td>Contacto, vectores</td></tr>
+<tr><td>Peste</td><td>Roedores</td><td>Picadura de pulgas</td></tr>
+<tr><td>Carbunco (ántrax)</td><td>Herbívoros</td><td>Contacto, inhalación o ingestión</td></tr>
+</tbody></table></div>
+<h3>Víricas</h3>
+<div class="tw"><table class="t"><thead><tr><th>Enfermedad</th><th>Animal</th><th>Vía</th></tr></thead><tbody>
+<tr><td>Rabia</td><td>Perros, murciélagos, zorros</td><td>Mordeduras y saliva</td></tr>
+<tr><td>Gripe aviar</td><td>Aves domésticas y salvajes</td><td>Secreciones y excrementos</td></tr>
+<tr><td>Hantavirosis</td><td>Roedores</td><td>Inhalación de partículas de orina y heces</td></tr>
+<tr><td>Ébola</td><td>Fauna salvaje, posiblemente murciélagos</td><td>Fluidos de animales infectados</td></tr>
+<tr><td>Mpox</td><td>Ciertos mamíferos africanos</td><td>Contacto directo</td></tr>
+<tr><td>Fiebre del Nilo Occidental</td><td>Aves</td><td>Picadura de mosquitos</td></tr>
+<tr><td>Hepatitis E zoonótica</td><td>Cerdos y jabalíes</td><td>Carne poco cocinada</td></tr>
+</tbody></table></div>
+<h3>Fúngicas y priónicas</h3>
+<div class="tw"><table class="t"><thead><tr><th>Enfermedad</th><th>Animal</th><th>Vía</th></tr></thead><tbody>
+<tr><td>Dermatofitosis (tiña)</td><td>Perros, gatos, bovinos</td><td>Contacto directo o superficies</td></tr>
+<tr><td>Esporotricosis zoonótica</td><td>Sobre todo gatos</td><td>Arañazos, mordeduras, lesiones</td></tr>
+<tr><td>Variante de Creutzfeldt-Jakob</td><td>Bovinos con EEB clásica («vacas locas»)</td><td>Consumo de tejidos con priones</td></tr>
+</tbody></table></div>
+<h3>Parasitarias</h3>
+<div class="tw"><table class="t"><thead><tr><th>Enfermedad</th><th>Animal</th><th>Vía</th></tr></thead><tbody>
+<tr><td>Toxoplasmosis</td><td>Gatos, cerdos, ovejas</td><td>Heces de felinos o carne poco hecha</td></tr>
+<tr><td>Hidatidosis</td><td>Perros y otros cánidos</td><td>Ingestión de huevos en heces</td></tr>
+<tr><td>Triquinosis</td><td>Cerdos y jabalíes</td><td>Carne infectada</td></tr>
+<tr><td>Leishmaniosis</td><td>Perros y otros mamíferos</td><td>Picadura de flebotomos</td></tr>
+<tr><td>Toxocariasis</td><td>Perros y gatos</td><td>Huevos en suelo contaminado</td></tr>
+<tr><td>Criptosporidiosis</td><td>Terneros y otros</td><td>Fecal-oral</td></tr>
+<tr><td>Anisakiasis</td><td>Peces y cefalópodos</td><td>Pescado crudo o poco cocinado</td></tr>
+</tbody></table></div>` },
+      { t: 'Dos casos: rabia y fiebre del Nilo Occidental', h: R`
+<h3>La rabia</h3>
+<ul>
+<li>Ataca a mamíferos domésticos y salvajes, incluido el ser humano; está en la <strong>saliva</strong> y secreciones; los animales infectados se vuelven violentos y atacan sin provocación.</li>
+<li><strong>España está libre de rabia desde 1978</strong>; hay planes de contingencia, se recomienda vacunar anualmente a las mascotas y vigilar los casos importados.</li>
+<li>Medidas: vigilancia epidemiológica, vacunación animal (obligatoria en zonas de riesgo), control de movimientos de animales, <strong>profilaxis postexposición</strong> (vacuna y, si hace falta, inmunoglobulina) y coordinación entre autoridades.</li>
+<li>Ante un caso importado (un perro infectado) se activó el Nivel 1 de alerta: áreas de restricción, vacunación obligatoria y seguimiento de contactos; se contuvo sin casos secundarios.</li>
+</ul>
+<h3>Fiebre del Nilo Occidental</h3>
+<ul>
+<li><strong>Agente:</strong> virus del Nilo Occidental (WNV), virus de ARN del género <strong>Flavivirus</strong>. Identificado en <strong>1937</strong> en el distrito West Nile de <strong>Uganda</strong>. Se extendió a Oriente Medio, Europa, Asia, Australia y, desde 1999, América, con las <strong>aves migratorias</strong>.</li>
+<li>Ligada a la temperatura, las lluvias, los humedales, el agua estancada y la abundancia de mosquitos y aves. En España, sobre todo en <strong>Andalucía</strong>, en el entorno del <strong>Guadalquivir</strong> (decenas de casos y varios fallecidos en un mismo año).</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 560 220" role="img" aria-label="Ciclo de la fiebre del Nilo Occidental: el virus circula entre aves y mosquitos Culex; ocasionalmente el mosquito pica a personas o caballos, que son hospedadores accidentales y terminales y no lo transmiten de vuelta">
+${ARW}
+<g font-size="14" fill="currentColor" text-anchor="middle">
+<rect x="30" y="80" width="140" height="56" rx="12" class="fl2" fill-opacity=".25"/><text x="100" y="104" font-weight="700">Aves</text><text x="100" y="121" font-size="11">reservorio y</text><text x="100" y="133" font-size="11">amplificador</text>
+<rect x="230" y="80" width="140" height="56" rx="12" class="fl3" fill-opacity=".3"/><text x="300" y="104" font-weight="700">Mosquito Culex</text><text x="300" y="124" font-size="12">vector</text>
+<rect x="420" y="20" width="120" height="50" rx="12" class="flsurf2"/><text x="480" y="50">Personas</text>
+<rect x="420" y="150" width="120" height="50" rx="12" class="flsurf2"/><text x="480" y="180">Caballos</text>
+<text x="480" y="105" font-size="12">accidentales</text><text x="480" y="120" font-size="12">y terminales</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M170 95 Q200 70 230 95" marker-end="url(#mah)"/><path d="M230 122 Q200 147 170 122" marker-end="url(#mah)"/>
+<path d="M370 95 L420 55" marker-end="url(#mah)" stroke-dasharray="5 4"/><path d="M370 122 L420 165" marker-end="url(#mah)" stroke-dasharray="5 4"/>
+</g>
+</svg><figcaption>Ciclo natural ave → mosquito → ave; las personas y los caballos son hospedadores accidentales.</figcaption></figure>
+<ul>
+<li><strong>Clínica:</strong> la mayoría de las infecciones son <strong>asintomáticas</strong>; ≈ <strong>20 %</strong> tienen fiebre con dolor de cabeza y muscular; <strong>menos del 1 %</strong>, enfermedad neuroinvasiva (meningitis, encefalitis).</li>
+<li><strong>Vigilancia:</strong> poblaciones de <em>Culex</em>, virus en mosquitos, aves y équidos, casos humanos y animales, zonas y épocas de riesgo.</li>
+<li><strong>Prevención:</strong> eliminar o gestionar criaderos, control vectorial, repelentes, mosquiteras, ropa protectora y vacunación de caballos.</li>
+</ul>
+<div class="key"><p>Es una zoonosis emergente o reemergente según la región y un ejemplo claro de <strong>One Health</strong>: requiere vigilancia humana, animal, entomológica y ambiental.</p></div>
+<h3>Enfermedades transmitidas por mosquitos</h3>
+<div class="tw"><table class="t"><thead><tr><th>Mosquito</th><th>Enfermedades</th></tr></thead><tbody>
+<tr><td><em>Anopheles</em></td><td>Malaria o paludismo (fiebre, escalofríos, anemia)</td></tr>
+<tr><td><em>Aedes</em></td><td>Dengue (fiebre, dolor muscular; hemorragias), zika (malformaciones fetales), chikungunya (dolor articular intenso), fiebre amarilla (con <em>Haemagogus</em>; daño hepático), encefalitis de La Crosse</td></tr>
+<tr><td><em>Culex</em></td><td>Fiebre del Nilo Occidental, encefalitis japonesa, encefalitis de San Luis, virus Usutu, encefalitis equina occidental</td></tr>
+<tr><td><em>Aedes</em> y <em>Culex</em></td><td>Fiebre del Valle del Rift, virus Ross River</td></tr>
+<tr><td>Varios géneros</td><td>Filariasis linfática (elefantiasis), dirofilariasis, encefalitis equinas oriental y venezolana</td></tr>
+</tbody></table></div>
+<div class="mnemo"><p><strong>A</strong>nopheles = mal<strong>a</strong>ria; <strong>Ae</strong>des = las de viaje (dengue, zika, chikungunya, fiebre amarilla); <strong>Cu</strong>lex = el «común» de aquí (Nilo Occidental, Usutu).</p></div>` },
+      { t: 'Por qué aumentan las zoonosis y cómo se vigilan', h: R`
+<h3>Factores</h3>
+<ul>
+<li><strong>Globalización:</strong> tráfico de mercancías y personas → difusión y emergencia de enfermedades.</li>
+<li><strong>Intensificación de la producción animal:</strong> los animales son portadores intestinales de agentes zoonóticos.</li>
+<li><strong>Nuevos hábitos alimentarios</strong> (comidas colectivas y rápidas) y <strong>nuevas tecnologías de conservación</strong> que a veces favorecen a algunos microbios (<em>Listeria</em> en envasados al vacío).</li>
+<li><strong>Contacto entre fauna salvaje y doméstica</strong>, y de esta con las personas.</li>
+<li><strong>Resistencia a los antibióticos.</strong></li>
+<li><strong>Grupos de riesgo</strong>: ancianos, niños, inmunodeprimidos.</li>
+</ul>
+<h3>Causas ecológicas</h3>
+<ul>
+<li><strong>Pérdida y fragmentación de hábitats:</strong> deforestación y urbanización acercan la fauna a personas y ganado → más <strong>spillover</strong>.</li>
+<li><strong>Pérdida de biodiversidad:</strong> un ecosistema diverso ejerce un <strong>efecto dilución</strong> que frena la propagación; si desaparecen depredadores o competidores, proliferan especies oportunistas (roedores, murciélagos) que son reservorios muy eficientes.</li>
+<li><strong>Tráfico y comercio de fauna:</strong> el estrés y el hacinamiento debilitan a los animales y facilitan la recombinación de agentes.</li>
+<li><strong>Cambio climático y vectores:</strong> el mosquito tigre (<em>Aedes albopictus</em>), <em>Culex</em> y las garrapatas colonizan nuevas latitudes y altitudes y alargan su actividad. En España, el <strong>PESMA</strong> (Plan Estratégico de Salud y Medio Ambiente) y proyectos como SPVECTORSURV vigilan para anticipar brotes de Nilo Occidental o de fiebre hemorrágica de Crimea-Congo.</li>
+</ul>
+<h3>Vigilancia: RD 1940/2004</h3>
+<div class="tw"><table class="t"><thead><tr><th>Lista</th><th>Zoonosis y agentes</th></tr></thead><tbody>
+<tr><td><strong>A</strong> · siempre</td><td>Brucelosis; salmonelosis, campilobacteriosis, listeriosis; equinococosis y triquinosis; tuberculosis por <em>Mycobacterium bovis</em>; <em>E. coli</em> productor de verotoxina</td></tr>
+<tr><td><strong>B</strong> · según la situación</td><td>Víricas (calicivirus, hepatitis A, gripe, rabia, virus transmitidos por garrapatas); bacterianas (borreliosis, botulismo, leptospirosis, psitacosis, tuberculosis, vibriosis, yersiniosis); parasitarias (<em>Anisakis</em>, criptosporidios, toxoplasmas, cisticercos)</td></tr>
+</tbody></table></div>
+<h3>Residuos, aguas y sanidad ambiental</h3>
+<ul>
+<li>La mala gestión de purines, aguas residuales o vertidos ganaderos dispersa <em>Cryptosporidium</em>, <em>Giardia</em>, <em>Salmonella</em> o <em>Leptospira</em> a acuíferos, cultivos o zonas de baño.</li>
+<li>La gestión de residuos urbanos y las infraestructuras verdes deciden cuánto proliferan especies sinantrópicas (ratas, palomas, gaviotas), reservorios urbanos.</li>
+<li>Los antibióticos vertidos desde la ganadería y los hospitales generan bacterias multirresistentes en suelos y ríos que vuelven a animales y personas (<a href="#micro.antibioticos">Tema 6</a>).</li>
+</ul>
+<div class="eco"><p><strong>Papel del ambientólogo</strong> (en equipos con veterinarios, médicos, biólogos y epidemiólogos): evaluación de impacto ambiental y ordenación del territorio con criterios sanitarios; modelización y SIG para mapas de riesgo (clima, usos del suelo, agua, vectores); consultoría en sanidad ambiental y bioseguridad; restauración de corredores y humedales equilibrados para reducir vectores.</p></div>` },
+    ],
+    map: { t: 'Zoonosis', c: [
+      { t: 'Concepto', c: [{ t: 'Humanos ↔ vertebrados' }, { t: 'Emergente / reemergente' }, { t: 'One Health' }] },
+      { t: 'Ciclo', c: [{ t: 'Reservorio, fuente' }, { t: 'Hospedador accidental / amplificador' }, { t: 'Vector, spillover' }] },
+      { t: 'Transmisión', c: [{ t: 'No alimentarias' }, { t: 'Alimentarias' }] },
+      { t: 'Agentes', c: [{ t: 'Bacterias' }, { t: 'Virus' }, { t: 'Hongos y priones' }, { t: 'Parásitos' }] },
+      { t: 'Casos', c: [{ t: 'Rabia: España libre desde 1978' }, { t: 'Nilo Occidental: aves, Culex' }] },
+      { t: 'Aumento y vigilancia', c: [{ t: 'Pérdida de hábitat y biodiversidad' }, { t: 'Cambio climático' }, { t: 'RD 1940/2004: listas A y B' }] },
+    ] },
+    cards: [
+      { f: 'Zoonosis', b: 'Enfermedad o infección que se transmite de forma natural entre humanos y animales vertebrados.' },
+      { f: 'Cifras de las zoonosis', b: '≈ 1000 millones de casos y 2,7 millones de muertes al año; > 200 descritas; ≈ 60 % de las emergentes.' },
+      { f: 'Enfermedad emergente frente a reemergente', b: 'Emergente: aparece por primera vez o aumenta rápido (COVID-19). Reemergente: controlada que vuelve a aumentar (sarampión).' },
+      { f: 'One Health', b: 'Enfoque que reconoce la interdependencia entre la salud humana, animal y ambiental.' },
+      { f: 'Reservorio frente a fuente de infección', b: 'Reservorio: donde el patógeno se mantiene de forma natural. Fuente: desde donde llega al hospedador.' },
+      { f: 'Hospedador accidental', b: 'Puede infectarse pero no es esencial para el ciclo del patógeno (personas y caballos en el Nilo Occidental).' },
+      { f: 'Hospedador amplificador', b: 'Aquel en el que el patógeno se multiplica mucho y favorece su transmisión (aves en el Nilo Occidental).' },
+      { f: 'Vector', b: 'Organismo vivo, generalmente un artrópodo, que transmite un agente infeccioso.' },
+      { f: 'Spillover', b: 'Salto interespecífico: transmisión de un patógeno de una especie hospedadora a otra.' },
+      { f: 'Leptospirosis', b: 'Bacteriana; roedores, perros y ganado; por orina y agua contaminada.' },
+      { f: 'Fiebre Q', b: 'Bacteriana; ovejas, cabras y vacas; por inhalación de aerosoles.' },
+      { f: 'Brucelosis', b: 'Bacteriana; vacas, ovejas y cabras; leche no pasteurizada o contacto directo.' },
+      { f: 'Reservorio de Campylobacter', b: 'Aves de corral, sobre todo pollos.' },
+      { f: 'Reservorio de E. coli STEC', b: 'Bovinos y otros rumiantes (carne picada, leche cruda, vegetales).' },
+      { f: 'Anisakiasis', b: 'Parasitaria: pescado crudo o poco cocinado (peces y cefalópodos).' },
+      { f: 'Variante de Creutzfeldt-Jakob', b: 'Zoonosis priónica por consumo de tejidos de bovinos con EEB.' },
+      { f: 'Rabia en España', b: 'Libre desde 1978. Vacunación de mascotas, vigilancia de casos importados y profilaxis postexposición.' },
+      { f: 'Virus del Nilo Occidental', b: 'Flavivirus de ARN (Uganda, 1937). Aves (reservorio y amplificador), Culex (vector), humanos y caballos (accidentales).' },
+      { f: 'Clínica del Nilo Occidental', b: 'Mayoría asintomática; ≈ 20 % fiebre; < 1 % enfermedad neuroinvasiva.' },
+      { f: 'Mosquito de la malaria', b: 'Anopheles.' },
+      { f: 'Enfermedades de Aedes', b: 'Dengue, zika, chikungunya y fiebre amarilla.' },
+      { f: 'Efecto dilución', b: 'Un ecosistema diverso frena la propagación de patógenos; al perder biodiversidad proliferan reservorios eficientes (roedores, murciélagos).' },
+      { f: 'RD 1940/2004', b: 'Vigilancia de zoonosis: lista A (siempre: brucelosis, salmonelosis, campilobacteriosis, listeriosis, equinococosis, triquinosis, TB bovina, E. coli verotoxigénico) y lista B (según la situación).' },
+    ],
+    quiz: [
+      { q: 'Aproximadamente, ¿qué porcentaje de las enfermedades infecciosas emergentes son zoonosis?', o: ['10 %', '30 %', '60 %', '95 %'], a: 2 },
+      { q: 'El sarampión que vuelve por el descenso de la vacunación es una enfermedad…', o: ['emergente', 'reemergente', 'zoonótica', 'endémica nueva'], a: 1 },
+      { q: 'En la fiebre del Nilo Occidental el vector es…', o: ['Anopheles', 'Aedes', 'Culex', 'una garrapata'], a: 2 },
+      { q: 'Las personas en la fiebre del Nilo Occidental son…', o: ['reservorio', 'amplificador', 'hospedadores accidentales', 'vectores'], a: 2 },
+      { q: 'La leptospirosis se transmite sobre todo por…', o: ['picaduras', 'orina y agua contaminada', 'carne cruda', 'aerosoles de aves'], a: 1 },
+      { q: 'La psitacosis se asocia a…', o: ['loros y palomas', 'cerdos', 'perros', 'peces'], a: 0 },
+      { q: 'España está libre de rabia desde…', o: ['1958', '1978', '1998', '2018'], a: 1 },
+      { q: 'La anisakiasis se adquiere por…', o: ['leche cruda', 'pescado crudo', 'huevos', 'mordeduras'], a: 1 },
+      { q: '¿Cuál está en la lista A del RD 1940/2004?', o: ['Rabia', 'Brucelosis', 'Gripe', 'Botulismo'], a: 1 },
+      { q: 'El «efecto dilución» se pierde con…', o: ['más biodiversidad', 'la pérdida de biodiversidad', 'la vacunación', 'el frío'], a: 1 },
+    ],
+    match: [{ t: 'Zoonosis y vía', p: [['Rabia', 'Mordedura'], ['Leptospirosis', 'Orina y agua'], ['Fiebre Q', 'Aerosoles'], ['Leishmaniosis', 'Flebotomos'], ['Triquinosis', 'Carne de cerdo o jabalí'], ['Listeriosis', 'Lácteos sin pasteurizar']] },
+      { t: 'Mosquito y enfermedad', p: [['Anopheles', 'Malaria'], ['Aedes', 'Dengue'], ['Culex', 'Nilo Occidental']] }],
+    order: [{ t: 'Ciclo del Nilo Occidental', i: ['Ave infectada (reservorio)', 'Mosquito Culex pica y se infecta', 'El mosquito pica a otra ave', 'Ocasionalmente pica a una persona o caballo (accidentales)'] }],
+    prac: ['zoonosisGen', 'vf9'],
+    links: [
+      { t: 'OMS · Zoonosis (nota descriptiva)', u: 'https://www.who.int/es/news-room/fact-sheets/detail/zoonoses', d: 'La fuente de la definición y las cifras.' },
+      { t: 'AESAN · Zoonosis', u: 'https://www.aesan.gob.es/seguridad-alimentaria/control-oficial/plan-nacional-control-oficial/control-seguridad-alimentaria/zoonosis', d: 'Control oficial de las zoonosis alimentarias en España.' },
+      { t: 'ISGlobal · El mosquito, el animal más letal del mundo', u: 'https://www.isglobal.org/-/mosquito-el-animal-mas-letal-del-mundo', d: 'Enlace de la diapositiva de enfermedades transmitidas por mosquitos.' },
+    ],
+  });
+
+  /* ===================================================================== */
+  /*  TEMAS 10-11 · MICROBIOLOGÍA APLICADA Y BIOTECNOLOGÍA AMBIENTAL        */
+  /* ===================================================================== */
+  T.push({
+    id: 'biotecnologia', group: 't10', title: 'Temas 10-11 · Microbiología aplicada y biotecnología microbiana ambiental', short: 'Temas 10-11 · Biotecnología ambiental',
+    src: 'Diapositivas de los Temas 10 y 11 «Microbiología aplicada y biotecnología microbiana ambiental»',
+    intro: R`Cómo se usan los microorganismos para resolver problemas ambientales: <strong>biominería</strong>, <strong>biorremediación</strong> (uranio, hidrocarburos, plásticos), <strong>tratamiento de aguas residuales</strong> (de pretratamiento a cuaternario), <strong>compostaje</strong>, <strong>biofertilizantes</strong> y control biológico, <strong>biogás</strong>, <strong>biodeterioro</strong> y biocorrosión, contaminantes emergentes y <strong>biosensores</strong>.`,
+    sheet: R`
+# Biotecnología microbiana ambiental
+- Microorganismos o sus enzimas para **prevenir, reducir o tratar** problemas ambientales
+- Pros: procesos naturales, recuperar recursos, menos reactivos · contras: depende del ambiente, lenta, posibles metabolitos tóxicos
+# Biominería (biolixiviación)
+- Acidófilos quimiolitótrofos: ***Acidithiobacillus ferrooxidans*** (Fe²⁺ y S), *A. thiooxidans* (S, ácido), *Leptospirillum* (Fe²⁺)
+1. Bacterias oxidan Fe²⁺ → Fe³⁺ · 2. El Fe³⁺ oxida químicamente los sulfuros · 3. Se libera el metal (Cu²⁺) · 4. Las bacterias regeneran el Fe³⁺
+# Biorremediación
+- Organismos (sobre todo microbios) para **eliminar, transformar o inmovilizar** contaminantes
+- **Atenuación natural** (sin intervenir) · **bioestimulación** (nutrientes, O₂ a los autóctonos) · **bioaumentación** (añadir degradadores) · fitorremediación asistida
+- **In situ** / **ex situ** · factores: pH, T, O₂, nutrientes, **biodisponibilidad**, toxicidad
+! **Biodegradación** = proceso metabólico · **biorremediación** = estrategia (puede ser inmovilizar metales)
+- **Uranio**: *Shewanella oneidensis*, *Geobacter* reducen **U(VI) → U(IV)** (menos soluble) · biosorción, bioacumulación, biomineralización · no quita la radiactividad; puede reoxidarse
+- **Hidrocarburos**: aportar N y P · biosurfactantes · *Alcanivorax borkumensis*, *Pseudomonas*, *Rhodococcus* · Deepwater Horizon (2010)
+- **Plásticos**: *Ideonella sakaiensis* (**PETasa + MHETasa**) · *Thermobifida* (cutinasas) · PE y PP muy resistentes · fragmentar ≠ mineralizar
+- **PHA**: bioplásticos de reserva bacteriana (*Cupriavidus necator*) · no todo bioplástico es biodegradable
+- Etapas: **biodeterioro → despolimerización → asimilación → mineralización** (aerobia: CO₂ + H₂O; metanogénica: CO₂ + CH₄)
+# EDAR
+| Etapa | Qué hace |
+|---|---|
+| Pretratamiento | Desbaste, desarenado, desengrasado |
+| **Primario** (físico) | Decantación: −50–70 % sólidos, −25–40 % DBO₅ |
+| **Secundario** (biológico) | **Fangos activos** (flóculos, aireación) o biopelículas (filtros percoladores); anaerobio → biogás |
+| **Terciario** | N y P (**PAO**), filtración, carbón activo, membranas, desinfección (cloro, UV, ozono) |
+| **Cuaternario** | Microcontaminantes: fármacos, **PFAS**, microplásticos · carbón activado, ozono, membranas · Directiva 2024/3019 |
+- Aguas negras (inodoro), grises (duchas, lavadoras), industriales (pretratamiento)
+- Reutilización: riego (Clase A, Reglamento 2020/741), usos urbanos, industria, recarga de acuíferos, potable indirecta
+# Compostaje
+- **Aerobio** y controlado → compost · fases: **mesófila** (20–40 °C) → **termófila** (45–70 °C, higieniza) → enfriamiento → **maduración**
+# Biofertilizantes y biocontrol
+| Mecanismo | Quién |
+|---|---|
+| Fijación de N₂ | *Rhizobium*, *Bradyrhizobium*, *Azotobacter* |
+| Solubilizar P | *Bacillus*, *Pseudomonas* |
+| Movilizar K | *Bacillus*, *Paenibacillus* |
+| Micorrizas | *Rhizophagus*, *Funneliformis* |
+- **PGPR**: fitohormonas, sideróforos, nutrientes
+- Plagas: ***Bacillus thuringiensis*** (proteínas **Cry**), *Beauveria bassiana*, *Metarhizium*, **baculovirus**
+- Enfermedades: ***Trichoderma*** (micoparasitismo), *B. subtilis*, *P. fluorescens* (sideróforos), *Streptomyces* · competencia, antibiosis, enzimas líticas, **resistencia sistémica inducida**
+# Biogás (digestión anaerobia)
+1. **Hidrólisis** → 2. **Acidogénesis** → 3. **Acetogénesis** (sintróficas) → 4. **Metanogénesis** (arqueas)
+- Biogás = **CH₄ + CO₂** (+ H₂S, vapor) · subproducto: **digestato** (fertilizante)
+# Biodeterioro
+- Alteración no deseada de materiales: químico (ácidos), físico (hifas, humedad), **biocorrosión**
+- **MIC**: biopelículas que cambian el pH y producen sulfuros · **sulfatorreductoras** (*Desulfovibrio*; FeS negro, picaduras), productoras de ácido, oxidantes de Fe y S
+- Piedra: comunidades **endolíticas** · **bioconsolidación**: bacterias que precipitan **CaCO₃** (Granada)
+# Biosensores
+- Elemento biológico + **transductor** + procesador · bioluminiscencia, fluorescencia, electroquímica, respiración
+- ***Aliivibrio fischeri***: toxicidad por **inhibición de su luz** · *E. coli* modificada: metales (arsénico)
+`,
+    theory: [
+      { t: 'Biotecnología microbiana ambiental y biominería', h: R`
+<p><strong>Biotecnología microbiana ambiental:</strong> el uso de microorganismos (bacterias, hongos) o de sus enzimas para <strong>prevenir, reducir o tratar</strong> problemas ambientales.</p>
+<ul>
+<li><strong>Biorremediación:</strong> transformar contaminantes en suelos, aguas y sedimentos.</li>
+<li><strong>Tratamiento de aguas residuales:</strong> eliminar materia orgánica y nutrientes.</li>
+<li><strong>Valorización de residuos:</strong> compostaje y digestión anaerobia.</li>
+<li><strong>Biofertilizantes:</strong> fijadores de N y solubilizadores de P.</li>
+<li><strong>Bioenergía:</strong> biogás.</li>
+</ul>
+<p><strong>Ventajas:</strong> aprovecha procesos naturales, recupera recursos y gasta menos reactivos. <strong>Limitaciones:</strong> depende de las condiciones ambientales, es lenta y puede formar metabolitos tóxicos.</p>
+<h3>Biominería: biolixiviación</h3>
+<p>Uso de microorganismos para solubilizar y recuperar metales de los minerales. Lo hacen bacterias y arqueas <strong>acidófilas y quimiolitótrofas</strong>:</p>
+<ul>
+<li><em>Acidithiobacillus ferrooxidans</em>: oxida Fe²⁺ y compuestos reducidos de azufre.</li>
+<li><em>A. thiooxidans</em>: oxida azufre reducido y genera acidez.</li>
+<li><em>Leptospirillum</em>: oxida Fe²⁺.</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 560 230" role="img" aria-label="Ciclo de la biolixiviación: las bacterias oxidan Fe2+ a Fe3+; el Fe3+ oxida químicamente el mineral sulfurado y libera el metal soluble, como Cu2+, volviendo a Fe2+; las bacterias lo regeneran">
+${ARW}
+<g font-size="14" fill="currentColor" text-anchor="middle">
+<rect x="30" y="85" width="120" height="50" rx="10" class="fl2" fill-opacity=".25"/><text x="90" y="115" font-weight="700">Fe²⁺</text>
+<rect x="250" y="85" width="120" height="50" rx="10" class="fl3" fill-opacity=".3"/><text x="310" y="115" font-weight="700">Fe³⁺</text>
+<rect x="420" y="20" width="125" height="50" rx="10" class="flsurf2"/><text x="482" y="50">sulfuro (CuS…)</text>
+<rect x="420" y="155" width="125" height="50" rx="10" class="fl1" fill-opacity=".25"/><text x="482" y="185" font-weight="700">Cu²⁺ soluble</text>
+<text x="200" y="70" font-size="12">bacterias (A. ferrooxidans)</text>
+<text x="200" y="175" font-size="12">reacción química</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M150 100 Q200 80 250 100" marker-end="url(#mah)" class="stac"/>
+<path d="M370 100 L420 55" marker-end="url(#mah)"/><path d="M482 70 L482 155" marker-end="url(#mah)"/>
+<path d="M250 125 Q200 150 150 125" marker-end="url(#mah)"/>
+</g>
+</svg><figcaption>Las bacterias regeneran continuamente el Fe³⁺ que ataca el mineral (repasa el ciclo del hierro, Tema 5).</figcaption></figure>
+<ol>
+<li>Oxidación microbiana de Fe²⁺ a Fe³⁺.</li>
+<li>El Fe³⁺ oxida químicamente ciertos minerales sulfurados.</li>
+<li>Se liberan metales solubles, como Cu²⁺.</li>
+<li>Los microbios regeneran el Fe³⁺ y el proceso continúa.</li>
+</ol>` },
+      { t: 'Biorremediación', h: R`
+<p><strong>Biorremediación:</strong> uso de organismos vivos, sobre todo microorganismos, para <strong>eliminar, transformar o inmovilizar</strong> contaminantes.</p>
+<div class="tw"><table class="t"><thead><tr><th>Estrategia</th><th>Qué se hace</th></tr></thead><tbody>
+<tr><td><strong>Atenuación natural</strong></td><td>Dejar actuar los procesos naturales, sin intervención activa</td></tr>
+<tr><td><strong>Bioestimulación</strong></td><td>Añadir nutrientes, oxígeno u otros para favorecer a la microbiota degradadora <strong>autóctona</strong></td></tr>
+<tr><td><strong>Bioaumentación</strong></td><td><strong>Añadir microorganismos</strong> degradadores</td></tr>
+<tr><td><strong>Fitorremediación asistida</strong></td><td>Plantas y sus microorganismos asociados para tratar suelos</td></tr>
+</tbody></table></div>
+<p><strong>In situ</strong> (en el propio lugar) o <strong>ex situ</strong> (se extrae el material y se trata en condiciones controladas). Factores: pH, temperatura, oxígeno, nutrientes, <strong>biodisponibilidad</strong> y toxicidad del contaminante.</p>
+<div class="mnemo"><p>Bio<strong>estimulación</strong> = dar de comer a los que ya están. Bio<strong>aumentación</strong> = aumentar la plantilla con microbios de fuera.</p></div>
+<div class="key"><p><strong>Biodegradación</strong> y <strong>biorremediación</strong> no son lo mismo: la biodegradación es un <strong>proceso metabólico</strong>; la biorremediación es una <strong>estrategia de tratamiento</strong> que puede aprovecharlo y también otros procesos, como inmovilizar metales.</p></div>
+<h3>Uranio</h3>
+<ul>
+<li><strong>Objetivo:</strong> reducir la movilidad y biodisponibilidad del uranio.</li>
+<li><em>Shewanella oneidensis</em> y <em>Geobacter sulfurreducens</em>: reducen <strong>U(VI) a U(IV)</strong>, menos soluble. Algunas <em>Desulfovibrio</em> también lo inmovilizan. <em>Deinococcus radiodurans</em> (resistente a la radiación) se estudia para estas aplicaciones.</li>
+<li><strong>Mecanismos:</strong> biorreducción, <strong>biosorción</strong> (unión a la superficie celular), <strong>bioacumulación</strong> (dentro de la célula) y <strong>biomineralización</strong> (minerales poco solubles).</li>
+<li><strong>Limitaciones:</strong> la inmovilización <strong>no elimina la radiactividad</strong>; el U(IV) puede reoxidarse y volver a moverse; hay que controlar la geoquímica a largo plazo.</li>
+</ul>
+<h3>Hidrocarburos</h3>
+<ul>
+<li>Bioestimulación con <strong>N y P</strong> cuando son limitantes; bioaumentación con degradadores; <strong>biosurfactantes</strong> que emulsionan y hacen disponibles los hidrocarburos.</li>
+<li>Ejemplos: <em>Alcanivorax borkumensis</em>, <em>Pseudomonas</em>, <em>Rhodococcus</em>.</li>
+<li>Aplicación: derrames de petróleo, como el de <strong>Deepwater Horizon</strong> (golfo de México, 2010).</li>
+</ul>
+<h3>Plásticos</h3>
+<ul>
+<li><em>Ideonella sakaiensis</em> degrada el <strong>PET</strong> con las enzimas <strong>PETasa y MHETasa</strong>; <em>Thermobifida</em> produce <strong>cutinasas</strong> que hidrolizan ciertos poliésteres; otros hongos y bacterias tienen enzimas extracelulares.</li>
+<li><strong>Bioplásticos microbianos:</strong> los <strong>polihidroxialcanoatos (PHA)</strong> son poliésteres que algunas bacterias acumulan como reserva de carbono y energía; <em>Cupriavidus necator</em> es el modelo para producirlos; se degradan con PHA-despolimerasas. <strong>No todos los bioplásticos son biodegradables ni todos los biodegradables son de origen biológico.</strong></li>
+<li><strong>Limitaciones:</strong> depende del polímero, su cristalinidad, la temperatura y el ambiente; el <strong>polietileno y el polipropileno</strong> resisten mucho; <strong>fragmentar no es mineralizar</strong>.</li>
+</ul>
+<h3>Etapas de la biodegradación de un plástico</h3>
+<ol>
+<li><strong>Biodeterioro:</strong> adhesión y biopelícula; cambios superficiales del polímero.</li>
+<li><strong>Despolimerización</strong> (biofragmentación): enzimas extracelulares liberan oligómeros y monómeros.</li>
+<li><strong>Asimilación:</strong> los productos entran en el metabolismo (fuente de carbono y a veces energía).</li>
+<li><strong>Mineralización:</strong> el carbono orgánico pasa a inorgánico: con O₂, <strong>CO₂, H₂O y biomasa</strong>; en condiciones metanogénicas, <strong>CO₂, CH₄ y biomasa</strong>.</li>
+</ol>
+<h3>Contaminantes emergentes</h3>
+<p>Sustancias cuya presencia preocupa y cuyo control y regulación pueden ser insuficientes: fármacos y antibióticos, productos de higiene, hormonas y disruptores endocrinos, pesticidas y productos industriales. Se transforman por biodegradación aerobia y anaerobia, <strong>cometabolismo</strong> (Tema 7) y enzimas oxidativas e hidrolíticas. Problemas: bajas concentraciones, mezclas complejas, resistencia a la biodegradación y posibles productos tóxicos.</p>` },
+      { t: 'Tratamiento de aguas residuales', h: R`
+<p><strong>Objetivo:</strong> reducir materia orgánica, nutrientes, sólidos y otros contaminantes. Las <strong>EDAR</strong> combinan procesos físicos, químicos y biológicos según el agua y los requisitos de vertido o reutilización.</p>
+<ul>
+<li><strong>Aguas negras:</strong> con excretas (inodoros). <strong>Grises:</strong> duchas, lavabos, lavadoras. <strong>Industriales:</strong> pueden llevar contaminantes orgánicos, metales y tóxicos; a veces necesitan <strong>pretratamientos</strong> (neutralización, precipitación, separación, oxidación) para no inhibir a los microbios.</li>
+</ul>
+<figure class="fig"><svg class="wide" viewBox="0 0 680 150" role="img" aria-label="Línea de agua de una depuradora: pretratamiento, tratamiento primario físico, tratamiento secundario biológico, terciario y cuaternario, hasta el agua tratada">
+${ARW}
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<rect x="10" y="40" width="110" height="60" rx="9" class="flsurf2"/><text x="65" y="66" font-weight="700">Pretratamiento</text><text x="65" y="84" font-size="10">desbaste, arena, grasa</text>
+<rect x="145" y="40" width="110" height="60" rx="9" class="fl1" fill-opacity=".2"/><text x="200" y="66" font-weight="700">Primario</text><text x="200" y="84" font-size="11">decantación (físico)</text>
+<rect x="280" y="40" width="110" height="60" rx="9" class="fl2" fill-opacity=".3"/><text x="335" y="66" font-weight="700">Secundario</text><text x="335" y="84" font-size="11">biológico: fangos</text>
+<rect x="415" y="40" width="110" height="60" rx="9" class="fl3" fill-opacity=".3"/><text x="470" y="66" font-weight="700">Terciario</text><text x="470" y="84" font-size="11">N, P, desinfección</text>
+<rect x="550" y="40" width="120" height="60" rx="9" class="fl3" fill-opacity=".5"/><text x="610" y="66" font-weight="700">Cuaternario</text><text x="610" y="84" font-size="11">microcontaminantes</text>
+</g>
+<g stroke="currentColor" stroke-width="2"><line x1="120" y1="70" x2="143" y2="70" marker-end="url(#mah)"/><line x1="255" y1="70" x2="278" y2="70" marker-end="url(#mah)"/><line x1="390" y1="70" x2="413" y2="70" marker-end="url(#mah)"/><line x1="525" y1="70" x2="548" y2="70" marker-end="url(#mah)"/></g>
+</svg><figcaption>La línea de agua de una EDAR.</figcaption></figure>
+<ol>
+<li><strong>Pretratamiento:</strong> desbaste y tamizado (residuos gruesos), desarenado (arenas) y desengrasado (grasas y aceites).</li>
+<li><strong>Primario (físico):</strong> decantación de sólidos sedimentables y flotantes; elimina el <strong>50–70 % de los sólidos</strong> en suspensión y el <strong>25–40 % de la DBO₅</strong>.</li>
+<li><strong>Secundario (biológico):</strong> elimina la materia orgánica biodegradable con comunidades microbianas.
+<ul><li><strong>Aerobio:</strong> los heterótrofos usan la materia orgánica como fuente de C y energía, consumen O₂ y la pasan a CO₂, H₂O y biomasa. <strong>Fangos activos:</strong> microbios en <strong>flóculos</strong> mantenidos en suspensión por aireación. <strong>Biopelículas:</strong> sobre soportes en <strong>filtros percoladores</strong> y biorreactores.</li>
+<li><strong>Anaerobio y anóxico:</strong> bacterias fermentadoras y arqueas metanógenas; biogás.</li>
+<li>Eficacia: reducción de DBO₅ y DQO, sólidos y, según el sistema, nutrientes.</li></ul></li>
+<li><strong>Terciario o avanzado</strong> (opcional): eliminación de <strong>N y P</strong> (biológica y/o química), filtración, carbón activo, intercambio iónico, membranas (ultrafiltración, nanofiltración, ósmosis inversa) y <strong>desinfección</strong> (cloro, UV, ozono). Eliminación biológica de P con bacterias <strong>PAO</strong>: acumulan polifosfato y el P sale del sistema al retirar el exceso de fangos (Tema 5).</li>
+<li><strong>Cuaternario:</strong> elimina <strong>microcontaminantes</strong> en trazas que escapan a lo anterior: fármacos, <strong>PFAS</strong>, microplásticos y otros persistentes. Tecnologías: carbón activado, oxidación avanzada (ozonización, fotocatálisis) y membranas. Lo exige la <strong>Directiva (UE) 2024/3019</strong>.</li>
+</ol>
+<div class="mnemo"><p>Primario = <strong>física</strong> (que caiga lo que pesa); secundario = <strong>bichos</strong> (biológico); terciario = <strong>afinar</strong> (N, P, desinfectar); cuaternario = <strong>trazas</strong> (fármacos, PFAS).</p></div>
+<h3>Destino del agua tratada</h3>
+<ul>
+<li>Vertido a medios receptores sensibles (ríos, costas, humedales protegidos).</li>
+<li><strong>Riego agrícola</strong> (incluso cultivos que se comen crudos: Clase A del Reglamento (UE) 2020/741), pastos e industriales.</li>
+<li>Usos urbanos y recreativos (parques, baldeo, incendios, golf).</li>
+<li>Usos industriales (refrigeración, calderas, limpieza).</li>
+<li><strong>Recarga de acuíferos</strong> (frenar la intrusión salina, caudales ecológicos).</li>
+<li>Reutilización potable indirecta: el efluente se vierte a un embalse o acuífero y, tras un tiempo, lo capta una ETAP.</li>
+</ul>` },
+      { t: 'Compostaje, biofertilizantes y control biológico', h: R`
+<h3>Compostaje</h3>
+<p>Proceso biológico <strong>predominantemente aerobio</strong> y controlado que transforma residuos orgánicos en un material estabilizado: el <strong>compost</strong>.</p>
+<div data-w="plot" data-id="compost"></div>
+<ol>
+<li><strong>Mesófila</strong> (≈ 20–40 °C): bacterias y hongos mesófilos degradan lo fácil.</li>
+<li><strong>Termófila</strong> (≈ 45–70 °C): actividad intensa; <strong>reduce los patógenos</strong>.</li>
+<li><strong>Enfriamiento:</strong> baja la temperatura y vuelven los mesófilos.</li>
+<li><strong>Maduración:</strong> se estabiliza la materia orgánica y se transforman los compuestos más resistentes.</li>
+</ol>
+<p>Valoriza residuos agrícolas, ganaderos y urbanos, recicla nutrientes y mejora el suelo. Mal controlado da malos olores, emisiones y un producto mal higienizado.</p>
+<h3>Biofertilizantes</h3>
+<p>Preparados con <strong>microorganismos vivos</strong> que mejoran la disponibilidad y absorción de nutrientes por las plantas. Reducen los fertilizantes químicos y la contaminación de suelo y agua (menos eutrofización). Su eficacia depende del suelo, el ambiente, la planta y de que el microbio se establezca.</p>
+<div class="tw"><table class="t"><thead><tr><th>Mecanismo</th><th>Microorganismos</th><th>Función</th></tr></thead><tbody>
+<tr><td>Fijación biológica de N₂</td><td><em>Rhizobium</em>, <em>Bradyrhizobium</em>, <em>Azotobacter</em></td><td>N₂ → formas aprovechables</td></tr>
+<tr><td>Solubilización de fosfatos</td><td><em>Bacillus</em>, <em>Pseudomonas</em></td><td>Fosfatos insolubles → disponibles</td></tr>
+<tr><td>Movilización de potasio</td><td><em>Bacillus</em>, <em>Paenibacillus</em></td><td>Liberan K de los minerales</td></tr>
+<tr><td>Asociación micorrícica</td><td><em>Rhizophagus</em>, <em>Funneliformis</em></td><td>Más agua y nutrientes, sobre todo P</td></tr>
+</tbody></table></div>
+<p><strong>Promotores del crecimiento vegetal:</strong> <em>Rhizobium</em> (nódulos en leguminosas), <strong>PGPR</strong> (rizobacterias promotoras: fitohormonas, <strong>sideróforos</strong> y movilización de nutrientes) y hongos micorrícicos (amplían el suelo explorado con sus hifas).</p>
+<h3>Control biológico de plagas</h3>
+<p>Organismos vivos o sus productos para reducir plagas: menos insecticidas, menos impacto y mucha especificidad.</p>
+<ul>
+<li><strong><em>Bacillus thuringiensis</em> (Bt):</strong> produce proteínas insecticidas <strong>Cry</strong>.</li>
+<li><strong><em>Beauveria bassiana</em></strong> y <strong><em>Metarhizium anisopliae</em></strong>: hongos entomopatógenos que atraviesan la cutícula del insecto.</li>
+<li><strong>Baculovirus:</strong> virus de insectos muy específicos.</li>
+</ul>
+<h3>Control biológico de enfermedades vegetales</h3>
+<p><em>Trichoderma</em> (micoparasitismo, competencia, enzimas líticas), <em>Bacillus subtilis</em> (antimicrobianos), <em>Pseudomonas fluorescens</em> (sideróforos y antimicrobianos) y <em>Streptomyces</em> (antifúngicos y antibacterianos).</p>
+<div class="tw"><table class="t"><thead><tr><th>Mecanismo</th><th>Fundamento</th></tr></thead><tbody>
+<tr><td>Competencia</td><td>Por nutrientes y espacio con el patógeno</td></tr>
+<tr><td>Antibiosis</td><td>Sustancias que inhiben a otros microorganismos</td></tr>
+<tr><td>Micoparasitismo</td><td>Ataque directo a hongos fitopatógenos</td></tr>
+<tr><td>Enzimas líticas</td><td>Quitinasas y glucanasas que degradan al patógeno</td></tr>
+<tr><td>Resistencia sistémica inducida</td><td>Activan las defensas de la propia planta</td></tr>
+</tbody></table></div>` },
+      { t: 'Biogás: digestión anaerobia', h: R`
+<p><strong>Biogás:</strong> mezcla de gases combustibles de la descomposición de materia orgánica <strong>sin oxígeno</strong>: sobre todo <strong>CH₄ y CO₂</strong>, con trazas de H₂S, vapor de agua y N₂. Se obtiene de lodos de EDAR, estiércol y purines, residuos agroalimentarios… y deja un subproducto, el <strong>digestato</strong>, rico en nutrientes, que se usa como fertilizante o enmienda.</p>
+<figure class="fig"><svg class="wide" viewBox="0 0 680 140" role="img" aria-label="Cuatro etapas de la digestión anaerobia: hidrólisis por bacterias hidrolíticas, acidogénesis por fermentativas, acetogénesis por acetogénicas y sintróficas, y metanogénesis por arqueas metanógenas que producen CH4">
+${ARW}
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<rect x="10" y="30" width="145" height="74" rx="9" class="flsurf2"/><text x="82" y="54" font-weight="700">1 · Hidrólisis</text><text x="82" y="72" font-size="11">hidrolíticas</text><text x="82" y="88" font-size="11">azúcares, aa, ác. grasos</text>
+<rect x="180" y="30" width="145" height="74" rx="9" class="fl1" fill-opacity=".2"/><text x="252" y="54" font-weight="700">2 · Acidogénesis</text><text x="252" y="72" font-size="11">fermentativas</text><text x="252" y="88" font-size="11">ácidos, alcoholes, H₂, CO₂</text>
+<rect x="350" y="30" width="145" height="74" rx="9" class="fl2" fill-opacity=".3"/><text x="422" y="54" font-weight="700">3 · Acetogénesis</text><text x="422" y="72" font-size="11">acetogénicas, sintróficas</text><text x="422" y="88" font-size="11">acetato, H₂, CO₂</text>
+<rect x="520" y="30" width="150" height="74" rx="9" class="fl3" fill-opacity=".4"/><text x="595" y="54" font-weight="700">4 · Metanogénesis</text><text x="595" y="72" font-size="11">arqueas metanógenas</text><text x="595" y="88" font-size="11">CH₄ + CO₂</text>
+</g>
+<g stroke="currentColor" stroke-width="2"><line x1="155" y1="67" x2="178" y2="67" marker-end="url(#mah)"/><line x1="325" y1="67" x2="348" y2="67" marker-end="url(#mah)"/><line x1="495" y1="67" x2="518" y2="67" marker-end="url(#mah)"/></g>
+</svg><figcaption>Las cuatro etapas de la digestión anaerobia.</figcaption></figure>
+<div class="mnemo"><p>«<strong>H-A-A-M</strong>» (como «ham» de jamón): <strong>H</strong>idrólisis, <strong>A</strong>cidogénesis, <strong>A</strong>cetogénesis, <strong>M</strong>etanogénesis. Las tres primeras son de bacterias; la última, de arqueas. La acetogénesis es sintrófica (Tema 7): solo funciona si las metanógenas consumen el H₂.</p></div>
+<p><strong>Aplicaciones:</strong> tratar residuos ganaderos y agroindustriales, estabilizar lodos de depuradora, producir electricidad, calor y <strong>biometano</strong>, y aprovechar el digestato en agricultura si cumple los requisitos.</p>` },
+      { t: 'Biodeterioro y biocorrosión', h: R`
+<p><strong>Biodeterioro:</strong> alteración <strong>no deseada</strong> de las propiedades de un material por la actividad de organismos vivos, sobre todo microorganismos (bacterias heterótrofas y quimiolitótrofas, hongos y levaduras, cianobacterias y microalgas en superficies con luz).</p>
+<ul>
+<li>Colonización y <strong>biopelículas</strong>.</li>
+<li><strong>Químico:</strong> ácidos orgánicos e inorgánicos, enzimas, metabolitos.</li>
+<li><strong>Físico:</strong> penetración de hifas, acumulación de biomasa y retención de humedad.</li>
+<li><strong>Biocorrosión</strong> de metales.</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th>Material</th><th>Qué pasa</th></tr></thead><tbody>
+<tr><td>Piedra y monumentos</td><td>Hongos, bacterias, algas y cianobacterias: alteraciones de color y químicas</td></tr>
+<tr><td>Metales</td><td>Corrosión influida por microbios (sulfatorreductoras)</td></tr>
+<tr><td>Madera, papel y textiles</td><td>Degradación de la celulosa (<em>Aspergillus</em>, <em>Penicillium</em>)</td></tr>
+<tr><td>Pinturas y revestimientos</td><td>Biopelículas, manchas y degradación</td></tr>
+</tbody></table></div>
+<p>Prevención: controlar la humedad, limpiar y mantener, y biocidas o tratamientos físicos solo cuando estén justificados.</p>
+<h3>Corrosión influida microbiológicamente (MIC)</h3>
+<p>Inicio o aceleración de la corrosión de infraestructuras metálicas y de hormigón por el metabolismo microbiano. Causa pérdidas multimillonarias en tuberías de agua, gas y petróleo, depósitos y estructuras, sobre todo enterradas o con poco oxígeno (aunque también con él).</p>
+<ul>
+<li><strong>Mecanismo:</strong> las bacterias forman <strong>biopelículas</strong> y dentro cambian el pH, consumen O₂ o generan metabolitos corrosivos (sulfuros, ácido sulfhídrico, ácido sulfúrico) en contacto con el material.</li>
+<li><strong>Sulfatorreductoras</strong> (BSR/SRB, <em>Desulfovibrio</em>): anaerobias; producen sulfuros; dejan depósitos negros de <strong>FeS</strong> y picaduras en el acero.</li>
+<li><strong>Productoras de ácido</strong> (APB): degradan metales y recubrimientos.</li>
+<li><strong>Oxidantes del hierro y del azufre:</strong> tubérculos de corrosión y ácido sulfúrico (alcantarillado y hormigón).</li>
+<li>Afecta a redes de agua y saneamiento, oleoductos, gaseoductos, tanques, torres de refrigeración, pilotes y estructuras marinas o enterradas.</li>
+</ul>
+<h3>Piedra y hormigón</h3>
+<p>Caliza, arenisca, granito, basalto y hormigón pierden integridad por la actividad microbiana; la favorecen la porosidad, la rugosidad y la luz. Las <strong>comunidades endolíticas</strong> viven dentro de las rocas (quimioorganótrofos, quimiolitótrofos, arqueas, hongos, algas, cianobacterias) y aguantan radiación, desecación y escasez de nutrientes.</p>
+<div class="eco"><p><strong>Bioconsolidación:</strong> aplicar bacterias beneficiosas que <strong>precipitan carbonato cálcico</strong> (CaCO₃) en los poros y fisuras de la piedra, aumentando su cohesión (investigación de la Universidad de Granada en ornamentos de edificios históricos).</p></div>` },
+      { t: 'Biosensores microbianos', h: R`
+<p><strong>Biosensor microbiano:</strong> dispositivo que usa microorganismos vivos como elemento de reconocimiento para detectar y medir sustancias del ambiente.</p>
+<ul>
+<li><strong>Elemento biológico:</strong> microorganismos naturales o modificados que responden a una sustancia.</li>
+<li><strong>Transductor:</strong> convierte la respuesta biológica en una señal medible.</li>
+<li><strong>Sistema de procesamiento:</strong> interpreta la señal (presencia o concentración).</li>
+</ul>
+<div class="tw"><table class="t"><thead><tr><th>Respuesta</th><th>Fundamento</th></tr></thead><tbody>
+<tr><td>Bioluminiscencia</td><td>Emisión o disminución de luz ante el contaminante</td></tr>
+<tr><td>Fluorescencia</td><td>Proteínas fluorescentes ante ciertas sustancias</td></tr>
+<tr><td>Electroquímica</td><td>Cambios de corriente por la actividad metabólica</td></tr>
+<tr><td>Respiratoria</td><td>Cambios en el consumo de O₂</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong><em>Aliivibrio fischeri</em>:</strong> evalúa la toxicidad por la <strong>inhibición de su bioluminiscencia</strong>.</li>
+<li><strong><em>E. coli</em> modificada genéticamente:</strong> detecta metales pesados (arsénico) y contaminantes orgánicos.</li>
+<li><strong><em>Pseudomonas</em>:</strong> compuestos orgánicos.</li>
+</ul>
+<p>Aplicaciones ambientales: metales, pesticidas e hidrocarburos, toxicidad de aguas y suelos, calidad de aguas residuales y seguimiento de la biorremediación. También sanitarias, alimentarias, industriales (fermentaciones) y agrícolas.</p>` },
+    ],
+    plots: {
+      compost: { fns: [{ f: t => t < 3 ? 20 + t * 10 : t < 12 ? 50 + 15 * Math.sin((t - 3) / 9 * Math.PI) : t < 20 ? 50 - (t - 12) * 3 : 26 - (t - 20) * 0.1, lbl: 'temperatura de la pila' }],
+        x: [0, 40], y: [10, 75], xstep: 5, h: 260, xl: 'tiempo (días, orientativo)', yl: 'T (°C)', ha: [45],
+        alt: 'Temperatura de una pila de compost: sube rápido en la fase mesófila, supera los 45 °C y llega a unos 65 °C en la termófila, baja en el enfriamiento y se estabiliza en la maduración' },
+    },
+    map: { t: 'Biotecnología ambiental', c: [
+      { t: 'Biominería', c: [{ t: 'Acidithiobacillus' }, { t: 'Fe²⁺ → Fe³⁺ ataca sulfuros' }] },
+      { t: 'Biorremediación', c: [{ t: 'Atenuación, bioestimulación, bioaumentación' }, { t: 'Uranio: U(VI) → U(IV)' }, { t: 'Hidrocarburos: Alcanivorax' }, { t: 'Plásticos: Ideonella, PHA' }] },
+      { t: 'EDAR', c: [{ t: 'Primario: físico' }, { t: 'Secundario: fangos activos' }, { t: 'Terciario: N, P, PAO' }, { t: 'Cuaternario: fármacos, PFAS' }] },
+      { t: 'Suelo y agricultura', c: [{ t: 'Compostaje' }, { t: 'Biofertilizantes' }, { t: 'Bt, Trichoderma' }] },
+      { t: 'Biogás', c: [{ t: 'Hidrólisis → metanogénesis' }, { t: 'Digestato' }] },
+      { t: 'Biodeterioro', c: [{ t: 'MIC: sulfatorreductoras' }, { t: 'Bioconsolidación: CaCO₃' }] },
+      { t: 'Biosensores', c: [{ t: 'Aliivibrio fischeri' }, { t: 'E. coli: arsénico' }] },
+    ] },
+    cards: [
+      { f: 'Biotecnología microbiana ambiental', b: 'Uso de microorganismos o sus enzimas para prevenir, reducir o tratar problemas ambientales.' },
+      { f: 'Biolixiviación', b: 'Solubilizar metales de minerales con microbios: las bacterias oxidan Fe²⁺ a Fe³⁺, que oxida los sulfuros y libera el metal (Cu²⁺).' },
+      { f: 'Bacterias de la biominería', b: 'Acidófilas quimiolitótrofas: Acidithiobacillus ferrooxidans, A. thiooxidans, Leptospirillum.' },
+      { f: 'Biorremediación', b: 'Uso de organismos vivos para eliminar, transformar o inmovilizar contaminantes.' },
+      { f: 'Bioestimulación frente a bioaumentación', b: 'Bioestimulación: nutrientes u O₂ para los degradadores autóctonos. Bioaumentación: añadir microorganismos degradadores.' },
+      { f: 'Biodegradación frente a biorremediación', b: 'Biodegradación: proceso metabólico. Biorremediación: estrategia de tratamiento que puede incluir inmovilizar metales.' },
+      { f: 'Biorremediación del uranio', b: 'Shewanella y Geobacter reducen U(VI) a U(IV), menos soluble. No elimina la radiactividad y puede reoxidarse.' },
+      { f: 'Bacteria clave en derrames de petróleo', b: 'Alcanivorax borkumensis (también Pseudomonas y Rhodococcus); se aportan N y P y biosurfactantes.' },
+      { f: 'Enzimas de Ideonella sakaiensis', b: 'PETasa y MHETasa: degradan el PET.' },
+      { f: 'PHA', b: 'Polihidroxialcanoatos: poliésteres de reserva bacteriana (Cupriavidus necator), bioplásticos biodegradables.' },
+      { f: 'Etapas de la biodegradación de un plástico', b: 'Biodeterioro → despolimerización → asimilación → mineralización.' },
+      { f: 'Tratamiento primario de una EDAR', b: 'Físico: decantación; elimina 50–70 % de sólidos y 25–40 % de la DBO₅.' },
+      { f: 'Fangos activos', b: 'Tratamiento secundario aerobio: microbios en flóculos mantenidos en suspensión por aireación.' },
+      { f: 'Tratamiento terciario', b: 'Eliminación de N y P (PAO), filtración, carbón activo, membranas y desinfección (cloro, UV, ozono).' },
+      { f: 'Tratamiento cuaternario', b: 'Elimina microcontaminantes (fármacos, PFAS, microplásticos) con carbón activado, ozono o membranas; Directiva 2024/3019.' },
+      { f: 'Aguas negras, grises e industriales', b: 'Negras: inodoro. Grises: duchas, lavabos, lavadoras. Industriales: procesos productivos.' },
+      { f: 'Fases del compostaje', b: 'Mesófila (20–40 °C) → termófila (45–70 °C, higieniza) → enfriamiento → maduración.' },
+      { f: 'Biofertilizante', b: 'Preparado con microorganismos vivos que mejoran la disponibilidad y absorción de nutrientes.' },
+      { f: 'PGPR', b: 'Rizobacterias promotoras del crecimiento vegetal: fitohormonas, sideróforos y movilización de nutrientes.' },
+      { f: 'Bacillus thuringiensis', b: 'Bacteria entomopatógena que produce proteínas insecticidas Cry.' },
+      { f: 'Trichoderma', b: 'Hongo de biocontrol: micoparasitismo, competencia y enzimas líticas contra hongos fitopatógenos.' },
+      { f: 'Resistencia sistémica inducida', b: 'Mecanismo de biocontrol: el microorganismo activa las defensas de la planta.' },
+      { f: 'Etapas de la digestión anaerobia', b: 'Hidrólisis → acidogénesis → acetogénesis → metanogénesis (arqueas).', m: '«H-A-A-M»' },
+      { f: 'Composición del biogás', b: 'CH₄ y CO₂, con trazas de H₂S, vapor de agua y N₂. Subproducto: digestato.' },
+      { f: 'Biodeterioro', b: 'Alteración no deseada de un material por la actividad de organismos vivos.' },
+      { f: 'Bacterias sulfatorreductoras en la corrosión', b: 'Anaerobias (Desulfovibrio) que producen sulfuros: depósitos negros de FeS y picaduras en el acero.' },
+      { f: 'Comunidades endolíticas', b: 'Microorganismos que viven dentro de las rocas.' },
+      { f: 'Bioconsolidación', b: 'Bacterias que precipitan CaCO₃ en los poros de la piedra y la refuerzan.' },
+      { f: 'Partes de un biosensor', b: 'Elemento biológico, transductor y sistema de procesamiento.' },
+      { f: 'Aliivibrio fischeri como biosensor', b: 'Mide la toxicidad por la inhibición de su bioluminiscencia.' },
+    ],
+    quiz: [
+      { q: 'En la biolixiviación, las bacterias…', o: ['reducen Cu²⁺', 'oxidan Fe²⁺ a Fe³⁺, que ataca los sulfuros', 'producen CH₄', 'fijan N₂'], a: 1 },
+      { q: 'Añadir nitrógeno y fósforo a un suelo con gasóleo para estimular a sus bacterias es…', o: ['bioaumentación', 'bioestimulación', 'atenuación natural', 'biosorción'], a: 1 },
+      { q: 'Geobacter inmoviliza el uranio…', o: ['oxidando U(IV) a U(VI)', 'reduciendo U(VI) a U(IV)', 'eliminando su radiactividad', 'volatilizándolo'], a: 1 },
+      { q: 'La bacteria que degrada el PET es…', o: ['Alcanivorax', 'Ideonella sakaiensis', 'Cupriavidus necator', 'Bacillus thuringiensis'], a: 1 },
+      { q: 'Los fangos activos pertenecen al tratamiento…', o: ['primario', 'secundario', 'terciario', 'cuaternario'], a: 1 },
+      { q: 'Los fármacos y PFAS se eliminan en el tratamiento…', o: ['primario', 'secundario', 'terciario', 'cuaternario'], a: 3 },
+      { q: 'La fase del compostaje que reduce los patógenos es la…', o: ['mesófila', 'termófila', 'de enfriamiento', 'de maduración'], a: 1 },
+      { q: 'Las proteínas Cry las produce…', o: ['Trichoderma', 'Bacillus thuringiensis', 'Beauveria bassiana', 'Pseudomonas fluorescens'], a: 1 },
+      { q: 'La última etapa de la digestión anaerobia la hacen…', o: ['bacterias hidrolíticas', 'bacterias acetogénicas', 'arqueas metanógenas', 'hongos'], a: 2 },
+      { q: 'Depósitos negros de FeS y picaduras en tuberías de acero apuntan a…', o: ['bacterias sulfatorreductoras', 'cianobacterias', 'hongos', 'Bacillus thuringiensis'], a: 0 },
+      { q: 'Aliivibrio fischeri mide la toxicidad por…', o: ['su fluorescencia', 'la inhibición de su bioluminiscencia', 'su consumo de CH₄', 'su crecimiento en placa'], a: 1 },
+      { q: '¿Qué afirmación es correcta?', o: ['Todo bioplástico es biodegradable', 'Fragmentar un plástico es mineralizarlo', 'El polietileno resiste mucho a la biodegradación', 'Los PHA no son biodegradables'], a: 2 },
+    ],
+    order: [{ t: 'Línea de agua de una EDAR', i: ['Pretratamiento', 'Tratamiento primario', 'Tratamiento secundario', 'Tratamiento terciario', 'Tratamiento cuaternario'] },
+      { t: 'Digestión anaerobia', i: ['Hidrólisis', 'Acidogénesis', 'Acetogénesis', 'Metanogénesis'] },
+      { t: 'Compostaje', i: ['Mesófila', 'Termófila', 'Enfriamiento', 'Maduración'] },
+      { t: 'Biodegradación de un plástico', i: ['Biodeterioro', 'Despolimerización', 'Asimilación', 'Mineralización'] }],
+    match: [{ t: 'Microorganismo y aplicación', p: [['Acidithiobacillus ferrooxidans', 'Biominería'], ['Geobacter', 'Uranio'], ['Alcanivorax borkumensis', 'Petróleo'], ['Ideonella sakaiensis', 'PET'], ['Bacillus thuringiensis', 'Plagas'], ['Aliivibrio fischeri', 'Biosensor de toxicidad'], ['Desulfovibrio', 'Biocorrosión']] }],
+    prac: ['biotecGen', 'vf10'],
+    links: [{ t: 'MITECO · Línea de agua de una depuradora', u: 'https://www.miteco.gob.es/es/agua/temas/saneamiento-depuracion/sistemas-tratamiento/linea_de_agua.html', d: 'El enlace de la diapositiva del tratamiento terciario.' },
+      { t: 'Vídeo: tratamiento secundario', u: 'https://www.youtube.com/watch?v=13-hJQmbOK0', d: 'El vídeo enlazado en la diapositiva del tratamiento biológico.' }],
+  });
+
+  /* ===================================================================== */
   /*  GENERADORES DE PREGUNTAS (pestaña Práctica)                           */
   /* ===================================================================== */
   const distinct = arr => arr.filter((x, i) => arr.indexOf(x) === i);
@@ -2293,9 +4730,263 @@ Microambiente :: el hábitat de un microorganismo, donde ocupa su nicho
   ], 'Datos numéricos');
 
   /* ===================================================================== */
+  /*  GENERADORES · TEMAS 5 A 11                                            */
+  /* ===================================================================== */
+  const sup = v => String(v).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+  const sci = (x, d) => { if (x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); const m = x / Math.pow(10, e); const sup = String(e).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || (c === '-' ? '⁻' : c)).join(''); return (e >= -2 && e <= 3) ? String(+x.toPrecision(3)).replace('.', ',') : m.toFixed(d == null ? 1 : d).replace('.', ',') + ' × 10' + sup; };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const dec = (x, n) => x.toFixed(n == null ? 2 : n).replace('.', ',');
+
+  /* ---------- Tema 5: tipo metabólico ---------- */
+  const METAB = ['Fotolitoautótrofo', 'Fotoorganoheterótrofo', 'Quimiolitoautótrofo', 'Quimiolitoheterótrofo', 'Quimioorganoheterótrofo', 'Fotolitoheterótrofo', 'Quimioorganoautótrofo'];
+  G.tipoMetab = mkPick('¿Qué tipo metabólico es?', 'Energía + electrones + carbono.', METAB, [
+    ['Cianobacteria: luz, H₂O como donador de electrones y CO₂.', 'Fotolitoautótrofo', 'Luz (foto), inorgánico (lito), CO₂ (auto).'],
+    ['Bacteria verde del azufre: luz, H₂S y CO₂.', 'Fotolitoautótrofo', 'Luz, H₂S inorgánico y CO₂.'],
+    ['Rhodopseudomonas palustris: luz y compuestos orgánicos como donador y fuente de carbono.', 'Fotoorganoheterótrofo', 'Luz, orgánico como donador y carbono orgánico.'],
+    ['Nitrosomonas: oxida NH₃ para obtener energía y fija CO₂.', 'Quimiolitoautótrofo', 'Reacción química, NH₃ inorgánico, CO₂.'],
+    ['Acidithiobacillus ferrooxidans: oxida Fe²⁺ y fija CO₂.', 'Quimiolitoautótrofo', 'Fe²⁺ es inorgánico y el carbono viene del CO₂.'],
+    ['Paracoccus pantotrophus: obtiene energía oxidando H₂ y toma el carbono de compuestos orgánicos.', 'Quimiolitoheterótrofo', 'Donador inorgánico (H₂) y carbono orgánico.'],
+    ['Escherichia coli creciendo con glucosa.', 'Quimioorganoheterótrofo', 'La glucosa le da energía, electrones y carbono.'],
+    ['Lactobacillus fermentando lactosa.', 'Quimioorganoheterótrofo', 'Todo sale de un compuesto orgánico.'],
+    ['Bacteria púrpura del azufre (Chromatiaceae) que usa luz y H₂S, con carbono orgánico.', 'Fotolitoheterótrofo', 'Luz, H₂S inorgánico y carbono orgánico.'],
+    ['Arqueas ANME: oxidan metano y fijan CO₂.', 'Quimioorganoautótrofo', 'Donador orgánico (CH₄) y carbono del CO₂: muy poco frecuente.'],
+  ]);
+
+  /* ---------- Tema 5: ciclos ---------- */
+  const PROC = ['Fijación de N₂', 'Nitrificación', 'Desnitrificación', 'Anammox', 'DNRA', 'Amonificación', 'Metanogénesis', 'Metanotrofía', 'Reducción de sulfato', 'Oxidación de azufre', 'Oxidación de hierro', 'Reducción de hierro', 'Homoacetogénesis'];
+  G.cicloGen = mkPick('Ciclos biogeoquímicos', 'Transformación o microorganismo → proceso.', PROC, [
+    ['N₂ → NH₄⁺ (Rhizobium, Azotobacter)', 'Fijación de N₂', 'Solo la hacen procariotas.'],
+    ['NH₄⁺ → NO₂⁻ → NO₃⁻ con O₂', 'Nitrificación', 'Nitrosomonas y luego Nitrobacter; solo en aerobiosis.'],
+    ['NO₃⁻ → NO₂⁻ → NO → N₂O → N₂ sin O₂', 'Desnitrificación', 'Pseudomonas, Paracoccus; devuelve N a la atmósfera.'],
+    ['NH₄⁺ + NO₂⁻ → N₂ sin O₂ (Brocadiae)', 'Anammox', 'Solo bacterias; útil en depuradoras.'],
+    ['NO₃⁻ → NO₂⁻ → NH₄⁺ sin O₂', 'DNRA', 'Conserva el nitrógeno en el ecosistema.'],
+    ['N orgánico de estiércol y orina → NH₄⁺', 'Amonificación', 'La hacen diversos descomponedores.'],
+    ['CO₂ + H₂ o acetato → CH₄ (arqueas)', 'Metanogénesis', 'En anaerobiosis: arrozales, humedales, rumen.'],
+    ['CH₄ → CO₂ en la interfaz agua-sedimento', 'Metanotrofía', 'Las metanótrofas aerobias filtran el metano.'],
+    ['SO₄²⁻ → H₂S (Desulfovibrio)', 'Reducción de sulfato', 'Anaerobias estrictas; corrosión y sulfuros metálicos.'],
+    ['H₂S → S⁰ → SO₄²⁻ (Thiobacillus)', 'Oxidación de azufre', 'Acidifica el medio.'],
+    ['Fe²⁺ → Fe³⁺ (Gallionella, Leptospirillum)', 'Oxidación de hierro', 'El Fe³⁺ precipita: lodos y corrosión.'],
+    ['Fe³⁺ → Fe²⁺ como aceptor (Geobacter, Shewanella)', 'Reducción de hierro', 'El Fe²⁺ es más soluble.'],
+    ['CO₂ + H₂ → acetato', 'Homoacetogénesis', 'Bacterias homoacetógenas en anaerobiosis.'],
+  ]);
+
+  /* ---------- Tema 6: crecimiento con números al azar ---------- */
+  G.creci = { t: 'Cálculos de crecimiento', d: 'N = N₀·2ⁿ, n = t/g y log N = log N₀ + 0,301·n, con números al azar.', make() {
+    const g = pick([15, 20, 25, 30, 40, 45, 60]), N0 = pick([1, 2, 5, 10, 20, 50, 100, 1000]);
+    if (Math.random() < 0.5) {
+      const n = U.int(3, 12), t = n * g, N = N0 * Math.pow(2, n);
+      const wrong = [N0 * 2 * n, N0 * Math.pow(2, n - 1), N0 * Math.pow(2, n + 1), N0 * n * n].map(x => sci(x, 2));
+      const k = mc(sci(N, 2), wrong);
+      return { q: 'Partes de ' + N0 + ' bacteria' + (N0 > 1 ? 's' : '') + ' con un tiempo de generación de ' + g + ' min. ¿Cuántas habrá a los ' + t + ' min (fase exponencial)?', kind: 'mc', o: k.o, a: k.a,
+        s: ['n = t / g = ' + t + ' / ' + g + ' = ' + n + ' generaciones.', 'N = N₀ · 2ⁿ = ' + N0 + ' · 2' + sup(n) + ' = ' + sci(N, 2) + '.'] };
+    }
+    const n = U.int(2, 10), t = n * g, m0 = pick([1, 2, 5]), e0 = U.int(3, 7), N0b = m0 * Math.pow(10, e0), Nb = N0b * Math.pow(2, n), logN0 = Math.log10(N0b), logN = Math.log10(Nb);
+    const k = mc(g + ' min', [g / 2 + ' min', g * 2 + ' min', t / (n + 1) === Math.round(t / (n + 1)) ? t / (n + 1) + ' min' : (g + 5) + ' min', (g + 10) + ' min']);
+    return { q: 'Un cultivo pasa de ' + sci(N0b, 1) + ' a ' + sci(Nb, 2) + ' células/ml en ' + t + ' min de fase exponencial. ¿Cuál es el tiempo de generación?', kind: 'mc', o: k.o, a: k.a,
+      s: ['log N₀ = ' + dec(logN0, 3) + ' · log N = ' + dec(logN, 3) + '.', 'n = (log N − log N₀) / 0,301 = (' + dec(logN, 3) + ' − ' + dec(logN0, 3) + ') / 0,301 = ' + n + '.', 'g = t / n = ' + t + ' / ' + n + ' = ' + g + ' min.'] };
+  } };
+  G.ufcGen = { t: 'Recuento en placa', d: 'ufc/ml = n / (D × V), con colonias al azar.', make() {
+    const n = U.int(30, 300), e = U.int(3, 8), V = pick([0.1, 1]);
+    const val = n / (Math.pow(10, -e) * V);
+    const k = mc(sci(val, 2) + ' ufc/ml', [sci(val * 10, 2) + ' ufc/ml', sci(val / 10, 2) + ' ufc/ml', sci(n * Math.pow(10, -e), 2) + ' ufc/ml', sci(val * 100, 2) + ' ufc/ml']);
+    return { q: 'Cuentas ' + n + ' colonias en la placa de la dilución 10' + sup(-e) + ' sembrando ' + dec(V, V < 1 ? 1 : 0) + ' ml. ¿Cuántas ufc/ml tenía la muestra?', kind: 'mc', o: k.o, a: k.a,
+      s: ['ufc/ml = n / (D × V) = ' + n + ' / (10' + sup(-e) + ' × ' + dec(V, V < 1 ? 1 : 0) + ') = ' + sci(val, 2) + ' ufc/ml.', 'Vale porque la placa tiene entre 30 y 300 colonias.'] };
+  } };
+  G.valorD = { t: 'Valor D', d: 'Reducciones decimales y tiempo de tratamiento, con números al azar.', make() {
+    const D = pick([0.2, 0.5, 1, 1.5, 2, 3]), a = U.int(3, 8), b = pick([-6, -3, 0, 1]);
+    const red = a - b, t = red * D;
+    const f = x => dec(x, x % 1 ? 1 : 0) + ' min';
+    const k = mc(f(t), [f(D * a), f(t + D), f(t * 10), f(red / D)]);
+    return { q: 'Hay 10' + sup(a) + ' esporas con D = ' + dec(D, D % 1 ? 1 : 0) + ' min a esa temperatura. ¿Cuánto tiempo hace falta para llegar a 10' + sup(b) + '?', kind: 'mc', o: k.o, a: k.a,
+      s: ['Reducciones decimales = ' + a + ' − (' + String(b).replace('-', '−') + ') = ' + red + '.', 'Tiempo = ' + red + ' × D = ' + red + ' × ' + dec(D, D % 1 ? 1 : 0) + ' = ' + f(t) + '.'] };
+  } };
+  G.metodoGen = mkPick('¿Qué método de control?', 'Elige según el material y el objetivo.', ['Autoclave 121 °C', 'Autoclave 115 °C', 'Filtración 0,22 µm', 'Radiación gamma', 'Calor seco (horno)', 'Flameado', 'UV + etanol 70 %', 'UHT', 'Óxido de etileno'], [
+    ['Medio de cultivo sin azúcares', 'Autoclave 121 °C', '121 °C 15–20 min: esteriliza, incluidas esporas.'],
+    ['Medio de cultivo con glucosa', 'Autoclave 115 °C', '30 min a 115 °C para no caramelizar la glucosa.'],
+    ['Solución de antibiótico que se degrada con el calor', 'Filtración 0,22 µm', 'Retiene las bacterias sin calentar.'],
+    ['Placas de Petri de plástico ya envasadas', 'Radiación gamma', 'Muy penetrante; el plástico se fundiría en el autoclave.'],
+    ['Pipetas de vidrio que deben quedar secas', 'Calor seco (horno)', '160–170 °C 2–3 h; no deja humedad.'],
+    ['Asa de siembra', 'Flameado', 'Al rojo vivo, segundos.'],
+    ['Interior de una cabina de seguridad biológica', 'UV + etanol 70 %', 'Es una superficie: basta desinfectar.'],
+    ['Leche que debe durar meses sin nevera', 'UHT', '135–150 °C 2–5 s: esterilización comercial.'],
+    ['Catéteres termolábiles ya envasados', 'Óxido de etileno', 'Gas alquilante muy penetrante a 37–63 °C.'],
+    ['Especias para exportar', 'Radiación gamma', 'Producto seco que no se puede calentar ni mojar.'],
+  ]);
+
+  /* ---------- Tema 6: antibióticos ---------- */
+  const DIANAS = ['Pared (PBP)', 'Pared (D-Ala-D-Ala)', 'Membrana y LPS', 'Ribosoma 30S', 'Ribosoma 50S', 'ADN girasa', 'ARN polimerasa', 'Síntesis de ácido fólico'];
+  G.dianaGen = mkPick('¿Dónde actúa?', 'Antibiótico → diana.', DIANAS, [
+    ['Penicilina', 'Pared (PBP)', 'β-lactámico: bloquea las transpeptidasas (PBP).'],
+    ['Amoxicilina', 'Pared (PBP)', 'β-lactámico semisintético.'],
+    ['Ceftriaxona', 'Pared (PBP)', 'Cefalosporina (β-lactámico).'],
+    ['Meropenem', 'Pared (PBP)', 'Carbapenémico (β-lactámico de último recurso).'],
+    ['Vancomicina', 'Pared (D-Ala-D-Ala)', 'Glucopéptido que se une a los precursores del peptidoglicano.'],
+    ['Colistina (polimixina)', 'Membrana y LPS', 'Desorganiza las membranas como un detergente.'],
+    ['Estreptomicina', 'Ribosoma 30S', 'Aminoglucósido: errores de lectura (bactericida).'],
+    ['Tetraciclina', 'Ribosoma 30S', 'Impide la entrada del aminoacil-ARNt (bacteriostático).'],
+    ['Eritromicina', 'Ribosoma 50S', 'Macrólido: bloquea la translocación.'],
+    ['Cloranfenicol', 'Ribosoma 50S', 'Inhibe la peptidil transferasa.'],
+    ['Linezolid', 'Ribosoma 50S', 'Oxazolidinona: impide el inicio de la traducción.'],
+    ['Ciprofloxacino', 'ADN girasa', 'Quinolona: roturas del ADN.'],
+    ['Ácido nalidíxico', 'ADN girasa', 'Quinolona.'],
+    ['Rifampicina', 'ARN polimerasa', 'Bloquea el inicio de la transcripción.'],
+    ['Sulfametoxazol', 'Síntesis de ácido fólico', 'Sulfamida: análogo del PABA.'],
+    ['Trimetoprim', 'Síntesis de ácido fólico', 'Inhibe la dihidrofolato reductasa.'],
+  ]);
+  G.resistGen = mkPick('Resistencia', 'Situación → concepto.', ['Reducción de la permeabilidad', 'Modificación de la diana', 'Inactivación enzimática', 'Bomba de eflujo', 'Resistencia intrínseca', 'Tolerancia / persistencia', 'Conjugación', 'Transformación', 'Transducción', 'Corresistencia', 'Resistencia cruzada'], [
+    ['Una β-lactamasa hidroliza el anillo de la amoxicilina.', 'Inactivación enzimática', 'Degrada el antibiótico.'],
+    ['MRSA tiene PBP alteradas que no se unen a los β-lactámicos.', 'Modificación de la diana', 'Diana distinta.'],
+    ['P. aeruginosa tiene menos porinas y la penicilina no entra.', 'Reducción de la permeabilidad', 'No llega a la diana.'],
+    ['Una bomba saca la tetraciclina antes de que actúe.', 'Bomba de eflujo', 'Algunas expulsan muchos compuestos (multirresistencia).'],
+    ['La vancomicina no cruza la membrana externa de ninguna Gram negativa.', 'Resistencia intrínseca', 'Propia de la especie por su estructura.'],
+    ['Células latentes de una biopelícula sobreviven, pero su descendencia es sensible y su CMI no cambia.', 'Tolerancia / persistencia', 'No es resistencia genética.'],
+    ['Un plásmido R pasa de Klebsiella a E. coli por un pilus.', 'Conjugación', 'La vía principal de diseminación.'],
+    ['Una bacteria competente capta ADN libre de otra muerta.', 'Transformación', 'Solo en bacterias competentes.'],
+    ['Un fago empaqueta por error ADN de su hospedador y lo lleva a otra bacteria.', 'Transducción', 'Limitada por la especificidad del fago.'],
+    ['El cobre del pienso selecciona plásmidos que también llevan resistencia a tetraciclinas.', 'Corresistencia', 'Genes distintos que viajan juntos.'],
+    ['La misma bomba expulsa un amonio cuaternario y un antibiótico.', 'Resistencia cruzada', 'Un mecanismo para varios compuestos.'],
+  ]);
+
+  /* ---------- Tema 7: interacciones ---------- */
+  G.interacGen = mkPick('¿Qué interacción es?', 'Mira los signos y si es obligada.', ['Mutualismo', 'Cooperación', 'Sintrofía', 'Comensalismo', 'Competencia', 'Amensalismo', 'Depredación', 'Parasitismo', 'Neutralismo'], [
+    ['Liquen: el hongo da agua y soporte y el alga azúcares; ninguno vive solo en la roca.', 'Mutualismo', '++ obligada y específica.'],
+    ['Rhizobium fija N₂ en los nódulos y la leguminosa le da carbono.', 'Mutualismo', '++ obligada.'],
+    ['Nitrosomonas pasa NH₄⁺ a NO₂⁻ y Nitrobacter lo usa; cada una puede crecer sola.', 'Cooperación', '++ no obligada.'],
+    ['En el digestor, una bacteria solo degrada un ácido graso si otra le consume el H₂.', 'Sintrofía', 'Cooperación que se vuelve obligada.'],
+    ['Un aerobio consume el O₂ y permite crecer a un anaerobio, sin ganar nada.', 'Comensalismo', '+0.'],
+    ['Mycobacterium vaccae oxida ciclohexano y Pseudomonas usa el producto.', 'Comensalismo', '+0 (cometabolismo).'],
+    ['Dos bacterias consumen el mismo sustrato limitante.', 'Competencia', '−−.'],
+    ['Streptomyces produce un antibiótico que inhibe a sus vecinos.', 'Amensalismo', '−0.'],
+    ['Bdellovibrio invade y consume otras bacterias.', 'Depredación', '+−.'],
+    ['Un bacteriófago se multiplica dentro de una bacteria.', 'Parasitismo', '+− obligado.'],
+    ['Dos poblaciones separadas que no se afectan.', 'Neutralismo', '00, poco frecuente.'],
+  ]);
+
+  /* ---------- Tema 8: ambientes ---------- */
+  G.ambienteGen = mkPick('¿Qué ambiente o concepto?', 'Rasgo → ambiente.', ['Rizosfera', 'Filosfera', 'Subsuelo profundo', 'Zona fótica', 'Zona mesopelágica', 'Fuente hidrotermal', 'Epilimnio', 'Hipolimnio', 'Zona séptica', 'Plastisfera', 'Bioaerosol'], [
+    ['Zona del suelo que rodea las raíces y recibe sus exudados.', 'Rizosfera', 'Efecto rizosfera.'],
+    ['Microbios en hojas y tallos.', 'Filosfera', 'Depende de la humedad, la radiación y los nutrientes.'],
+    ['Más de 300 m bajo tierra: sulfatorreductores, metanógenos y homoacetógenos.', 'Subsuelo profundo', 'Escasez de nutrientes y energía.'],
+    ['0–200 m de mar con mucha producción de cianobacterias y microalgas.', 'Zona fótica', 'Hay luz para la fotosíntesis.'],
+    ['200–1000 m de mar: heterótrofos degradan la materia orgánica que cae.', 'Zona mesopelágica', 'La luz va desapareciendo.'],
+    ['Fluidos calientes con H₂S y producción primaria por quimiosíntesis.', 'Fuente hidrotermal', 'Oxidadores de azufre.'],
+    ['Capa superior de un lago en verano: cálida, iluminada y oxigenada.', 'Epilimnio', 'Encima de la termoclina.'],
+    ['Capa profunda de un lago en verano: fría y puede quedarse sin O₂.', 'Hipolimnio', 'Debajo de la termoclina.'],
+    ['Tramo de río tras un vertido donde se agota el O₂ y dominan los anaerobios.', 'Zona séptica', 'Entre la degradación y la recuperación.'],
+    ['Biopelícula sobre un microplástico.', 'Plastisfera', 'Puede transportar patógenos y genes de resistencia.'],
+    ['Partícula en el aire con esporas fúngicas.', 'Bioaerosol', 'Su permanencia depende del tamaño aerodinámico.'],
+  ]);
+
+  /* ---------- Tema 9: zoonosis ---------- */
+  G.zoonosisGen = mkPick('Zoonosis', 'Animal y vía → enfermedad.', ['Rabia', 'Leptospirosis', 'Fiebre Q', 'Psitacosis', 'Brucelosis', 'Campilobacteriosis', 'Salmonelosis', 'Fiebre del Nilo Occidental', 'Leishmaniosis', 'Triquinosis', 'Anisakiasis', 'Hantavirosis', 'Toxoplasmosis', 'Hidatidosis'], [
+    ['Mordedura de un zorro o un murciélago; saliva.', 'Rabia', 'España libre desde 1978.'],
+    ['Baño en agua contaminada con orina de roedores.', 'Leptospirosis', 'Bacteriana.'],
+    ['Aerosoles de una granja de cabras.', 'Fiebre Q', 'Bacteriana, por inhalación.'],
+    ['Heces secas de loros y palomas.', 'Psitacosis', 'Inhalación.'],
+    ['Queso de leche de cabra sin pasteurizar.', 'Brucelosis', 'También por contacto directo.'],
+    ['Pollo poco hecho.', 'Campilobacteriosis', 'Reservorio: aves de corral.'],
+    ['Huevos contaminados.', 'Salmonelosis', 'Salmonella no tifoidea.'],
+    ['Picadura de Culex en Doñana; reservorio en aves.', 'Fiebre del Nilo Occidental', 'Flavivirus.'],
+    ['Picadura de flebotomo; reservorio en perros.', 'Leishmaniosis', 'Parasitaria.'],
+    ['Carne de jabalí sin control veterinario.', 'Triquinosis', 'Parasitaria.'],
+    ['Boquerones en vinagre sin congelar.', 'Anisakiasis', 'Pescado crudo.'],
+    ['Polvo con orina y heces de roedores en un cobertizo.', 'Hantavirosis', 'Vírica, por inhalación.'],
+    ['Heces de gato o carne poco hecha.', 'Toxoplasmosis', 'Parasitaria.'],
+    ['Huevos del parásito en heces de perro.', 'Hidatidosis', 'Parasitaria (equinococosis).'],
+  ]);
+
+  /* ---------- Temas 10-11: biotecnología ---------- */
+  G.biotecGen = mkPick('Biotecnología ambiental', 'Caso → técnica o etapa.', ['Biolixiviación', 'Bioestimulación', 'Bioaumentación', 'Atenuación natural', 'Biorreducción', 'Tratamiento primario', 'Tratamiento secundario', 'Tratamiento terciario', 'Tratamiento cuaternario', 'Compostaje', 'Biofertilizante', 'Control biológico', 'Digestión anaerobia', 'Biocorrosión', 'Bioconsolidación', 'Biosensor'], [
+    ['Acidithiobacillus regenera Fe³⁺ para sacar cobre de un mineral.', 'Biolixiviación', 'Biominería.'],
+    ['Añadir N y P a una playa con petróleo para activar a sus bacterias.', 'Bioestimulación', 'Se favorece a los autóctonos.'],
+    ['Inocular Alcanivorax en un derrame.', 'Bioaumentación', 'Se añaden degradadores.'],
+    ['Dejar que el suelo se recupere solo, vigilándolo.', 'Atenuación natural', 'Sin intervención activa.'],
+    ['Geobacter pasa U(VI) a U(IV) en un acuífero.', 'Biorreducción', 'Inmoviliza el uranio.'],
+    ['Decantación que quita el 50–70 % de los sólidos.', 'Tratamiento primario', 'Físico.'],
+    ['Fangos activos con flóculos aireados.', 'Tratamiento secundario', 'Biológico.'],
+    ['Eliminar fósforo con bacterias PAO y desinfectar con UV.', 'Tratamiento terciario', 'Nutrientes y desinfección.'],
+    ['Ozono y carbón activo contra fármacos y PFAS.', 'Tratamiento cuaternario', 'Directiva (UE) 2024/3019.'],
+    ['Pila aerobia de residuos que llega a 65 °C.', 'Compostaje', 'Fase termófila: higieniza.'],
+    ['Inóculo de Rhizobium para sembrar garbanzos.', 'Biofertilizante', 'Fijación de N₂.'],
+    ['Bacillus thuringiensis contra orugas.', 'Control biológico', 'Proteínas Cry.'],
+    ['Digestor de purines que produce CH₄ y digestato.', 'Digestión anaerobia', 'Biogás.'],
+    ['Picaduras y FeS negro en una tubería enterrada.', 'Biocorrosión', 'Bacterias sulfatorreductoras.'],
+    ['Bacterias que precipitan CaCO₃ en una fachada histórica.', 'Bioconsolidación', 'Refuerzan la piedra.'],
+    ['Aliivibrio fischeri que pierde luz ante un tóxico.', 'Biosensor', 'Bioluminiscencia.'],
+  ]);
+
+  /* ---------- Verdadero o falso, Temas 5 a 11 ---------- */
+  G.vf5 = mkVF([
+    ['Un quimiolitoautótrofo obtiene energía de compuestos inorgánicos y carbono del CO₂.', true, 'Como Nitrosomonas.'],
+    ['La fermentación obtiene ATP por fosforilación oxidativa.', false, 'Solo por fosforilación a nivel de sustrato; no hay cadena.'],
+    ['En la respiración anaerobia el aceptor final no es el O₂.', true, 'NO₃⁻, SO₄²⁻, Fe³⁺, fumarato…'],
+    ['La fotosíntesis anoxigénica usa H₂O como donador.', false, 'Usa H₂S, H₂ u otros; la oxigénica usa H₂O.'],
+    ['Cuanto mayor es la diferencia de potencial entre donador y aceptor, más energía se libera.', true, 'Por eso la respiración aerobia da tanto ATP.'],
+    ['La nitrificación ocurre sin oxígeno.', false, 'Solo en aerobiosis.'],
+    ['El anammox lo realizan solo bacterias.', true, 'Grupo Brocadiae.'],
+    ['El ciclo del fósforo tiene una fase gaseosa importante.', false, 'No tiene fase gaseosa: es sedimentario.'],
+    ['Las arqueas metanógenas producen CH₄ en anaerobiosis.', true, 'En arrozales, humedales, rumen y vertederos.'],
+    ['Los eucariotas pueden fijar nitrógeno atmosférico.', false, 'Solo los procariotas.'],
+  ], 'Verdadero o falso (Tema 5)');
+  G.vf6 = mkVF([
+    ['En escala logarítmica la fase exponencial es una recta.', true, 'Cada generación suma 0,301 al log.'],
+    ['El frío mata a las bacterias de la leche.', false, 'Alarga la latencia y el tiempo de generación.'],
+    ['La turbidimetría distingue células vivas de muertas.', false, 'No; tampoco el recuento directo al microscopio.'],
+    ['Solo valen las placas con 30–300 colonias.', true, 'Con menos el error es grande; con más se fusionan.'],
+    ['En un quimiostato en estado estacionario, µ = D.', true, 'La velocidad de crecimiento iguala a la de dilución.'],
+    ['El valor D es el tiempo que mata el 99 % de la población.', false, 'El 90 % (un orden de magnitud).'],
+    ['Hervir a 100 °C esteriliza porque mata las endosporas.', false, 'Las endosporas sobreviven: por eso se usa el autoclave.'],
+    ['El etanol al 70 % es más eficaz que al 96 %.', true, 'El agua es necesaria para desnaturalizar las proteínas.'],
+    ['La UV atraviesa el vidrio de los frascos.', false, 'Es poco penetrante: solo superficies, aire y agua clara.'],
+    ['Los antibióticos no actúan sobre los virus.', true, 'No tienen pared, ribosomas ni metabolismo propio.'],
+    ['Las tetraciclinas actúan sobre la subunidad 50S.', false, 'Sobre la 30S; los macrólidos y el cloranfenicol, sobre la 50S.'],
+    ['El antibiótico crea las mutaciones de resistencia.', false, 'Las selecciona: aparecen al azar antes (Luria y Delbrück).'],
+    ['Concentraciones muy bajas de antibiótico pueden seleccionar resistentes.', true, 'Por encima de la CMS, que puede ser 230 veces menor que la CMI.'],
+    ['Hay genes de resistencia en permafrost de 30 000 años.', true, 'La resistencia es antigua y ambiental.'],
+  ], 'Verdadero o falso (Tema 6)');
+  G.vf7 = mkVF([
+    ['Un gremio es el conjunto de poblaciones metabólicamente parecidas que usan los mismos recursos.', true, 'Como los oxidadores de amonio.'],
+    ['En muchos ambientes más del 50 % de los microorganismos crecen en placa.', false, 'Menos del 1 %.'],
+    ['El ITS es el código de barras de los hongos.', true, 'Resuelve a nivel de especie; base UNITE.'],
+    ['La secuenciación del 16S dice si una bacteria está activa.', false, 'El ADN no dice si la célula está viva ni activa.'],
+    ['El mutualismo es una interacción obligada.', true, 'Y muy específica.'],
+    ['En la cooperación los dos socios no pueden vivir por separado.', false, 'Sí pueden: es no obligada.'],
+    ['El cometabolismo es útil en biorremediación.', true, 'Se transforman contaminantes sin obtener energía de ellos.'],
+    ['El amensalismo beneficia a ambos.', false, 'Es −/0: uno inhibe al otro.'],
+  ], 'Verdadero o falso (Tema 7)');
+  G.vf8 = mkVF([
+    ['Un gramo de suelo tiene 10⁸–10⁹ células.', true, 'Y solo un 10 % caracterizado.'],
+    ['El horizonte C es el de mayor actividad microbiana.', false, 'Es el A (superficial).'],
+    ['En las fuentes hidrotermales la producción primaria es por quimiosíntesis.', true, 'Independiente de la luz.'],
+    ['El epilimnio es la capa fría del fondo del lago.', false, 'Es la superficial, cálida y oxigenada; la del fondo es el hipolimnio.'],
+    ['La DBO₅ se incuba 5 días a 20 °C en oscuridad.', true, 'Mide indirectamente la materia orgánica.'],
+    ['El aire es un medio de crecimiento microbiano importante.', false, 'Es sobre todo un medio de dispersión.'],
+    ['Ideonella sakaiensis degrada el PET.', true, 'Con PETasa y MHETasa.'],
+  ], 'Verdadero o falso (Tema 8)');
+  G.vf9 = mkVF([
+    ['Las zoonosis se transmiten entre humanos y animales vertebrados.', true, 'De forma natural.'],
+    ['El sarampión que vuelve es una enfermedad emergente.', false, 'Es reemergente.'],
+    ['En el Nilo Occidental las personas son hospedadores accidentales.', true, 'Y terminales.'],
+    ['El vector del Nilo Occidental es Anopheles.', false, 'Es Culex; Anopheles transmite la malaria.'],
+    ['España está libre de rabia desde 1978.', true, 'Aunque hay que vigilar los casos importados.'],
+    ['La pérdida de biodiversidad reduce el riesgo de zoonosis.', false, 'Lo aumenta: se pierde el efecto dilución.'],
+    ['La brucelosis está en la lista A de vigilancia del RD 1940/2004.', true, 'Se vigila siempre.'],
+  ], 'Verdadero o falso (Tema 9)');
+  G.vf10 = mkVF([
+    ['La biorremediación y la biodegradación son exactamente lo mismo.', false, 'Biodegradación es un proceso; biorremediación, una estrategia.'],
+    ['La bioaumentación consiste en añadir microorganismos degradadores.', true, 'La bioestimulación, en ayudar a los autóctonos.'],
+    ['Inmovilizar uranio con Geobacter elimina su radiactividad.', false, 'Solo reduce su movilidad; puede reoxidarse.'],
+    ['El tratamiento secundario de una EDAR es biológico.', true, 'Fangos activos o biopelículas.'],
+    ['El compostaje es un proceso anaerobio.', false, 'Es predominantemente aerobio.'],
+    ['La metanogénesis es la última etapa de la digestión anaerobia.', true, 'La hacen arqueas.'],
+    ['Las bacterias sulfatorreductoras participan en la biocorrosión.', true, 'Producen sulfuros: FeS y picaduras.'],
+    ['Todos los bioplásticos son biodegradables.', false, 'No todos.'],
+  ], 'Verdadero o falso (Temas 10-11)');
+
+  /* ===================================================================== */
   Cuaderno.register({
     id: 'micro', title: 'Microbiología',
-    groups: { general: 'Visión de conjunto', t1: 'Tema 1 · Introducción y diversidad', t2: 'Tema 2 · Microorganismos y ambiente', t3: 'Tema 3 · La célula procariota' },
+    groups: { general: 'Visión de conjunto', t1: 'Tema 1 · Introducción y diversidad', t2: 'Tema 2 · Microorganismos y ambiente', t3: 'Tema 3 · La célula procariota', t5: 'Tema 5 · Metabolismo y ciclos biogeoquímicos', t6: 'Tema 6 · Crecimiento y control', t7: 'Tema 7 · Ecología microbiana', t8: 'Tema 8 · Microorganismos en el entorno', t9: 'Tema 9 · Zoonosis', t10: 'Temas 10-11 · Biotecnología ambiental' },
     pracHint: 'Preguntas generadas al azar: salen en distinto orden cada vez. Al responder verás la explicación.',
     topics: T, gens: G,
   });
