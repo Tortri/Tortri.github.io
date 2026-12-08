@@ -1,7 +1,7 @@
 /* =========================================================================
    GEOLOGÍA · contenido (1.º Grado en Ciencias Ambientales, UMA)
    El esquema de cada tema está explicado al principio de subjects/mates.js.
-   Fuentes: diapositivas de los Temas 1, 2, 3, 4b, 5, 7 y 8 (curso 2026-27),
+   Fuentes: diapositivas de los Temas 1, 2, 3, 4b, 5, 7, 8, 9, 10, 11, 12 y 13 (curso 2026-27),
    apuntes de los Temas 4, 5-6, 7 y 8 (2011), guiones de prácticas (minerales,
    rocas ígneas y sedimentarias, ciclo de las rocas y texturas), hábitos de
    Dana y la «Tabla de minerales» de prácticas.
@@ -2611,6 +2611,1032 @@ ${W('qap', 'qap')}
   });
 
   /* ===================================================================== */
+  /*  TEMA 9 · DEFORMACIÓN DE LAS ROCAS                                     */
+  /* ===================================================================== */
+  T.push({
+    id: 'deformacion', group: 'temas', title: 'Tema 9 · Deformación de las rocas', short: 'Tema 9 · Deformación',
+    src: 'Diapositivas del Tema 9 (2026-27) · Tarbuck y Lutgens; Orozco et al., Geología Física (2001)',
+    intro: R`Empieza la tercera parte (deformaciones de la corteza). Qué es un <strong>esfuerzo</strong> y sus tipos, qué es una <strong>deformación</strong> (elástica, plástica y rotura), la <strong>curva esfuerzo-deformación</strong>, los cinco <strong>factores</strong> que deciden si una roca se pliega o se rompe y cómo se miden la <strong>dirección y el buzamiento</strong> de una capa.`,
+    sheet: R`
+# Esfuerzo
+- Fuerzas que actúan sobre las rocas
+- **No dirigido** (presión litostática o de confinamiento): igual en todas direcciones, por el peso de lo de encima → **baja el volumen**; si se erosiona lo de encima → **descompresión**
+- **Dirigido**, con una dirección y sentido dominantes:
+| Esfuerzo | Fuerzas | Efecto |
+|---|---|---|
+| **Tensión** | Alineadas y **divergentes** | **Alargamiento** |
+| **Compresión** | Alineadas y **convergentes** | **Acortamiento** (y engrosamiento) |
+| **Cizalla** | **No alineadas**, en sentidos opuestos | **Deslizamiento lateral** |
+# Deformación
+- Cambio de **forma o volumen** de una roca sometida a esfuerzos
+- **Elástica**: recupera la forma al cesar el esfuerzo (terremotos)
+- **Plástica** (continua): queda deformada → **pliegues**
+- **Rotura** (discontinua): se rompe → **diaclasas y fallas**
+- Rocas **frágiles** (se rompen; casi todas en superficie) · **dúctiles** (fluyen, se pliegan)
+# Curva esfuerzo-deformación
+1. Tramo recto = **elástico**, hasta el **límite elástico**
+2. Tramo curvo = **plástico** (permanente)
+3. **Límite de rotura**: se fractura
+> Frágil: rompe cerca del límite elástico, casi sin tramo plástico · Dúctil: largo tramo plástico
+# Factores: ¿se pliega o se rompe?
+| Factor | Frágil (fallas) | Dúctil (pliegues) |
+|---|---|---|
+| Temperatura | Baja (superficie) | Alta (profundidad) |
+| Presión de confinamiento | Baja | Alta |
+| Tipo de roca | Cristalina de enlaces fuertes (granito, basalto) | Mal cementada, foliada o evaporita (margas, lutitas, pizarras, sal) |
+| Fluidos | Roca seca | Agua en poros (lubrica) |
+| Tiempo | Esfuerzo rápido, súbito | Lento, millones de años |
+- Evaporitas (yeso, halita): tan débiles que suben en columnas → **diapiros**
+# Dirección y buzamiento
+- Sirven para situar cualquier plano (estrato, falla)
+- **Dirección**: ángulo entre el **norte** y una **horizontal** de la capa (intersección con un plano horizontal) · ej. **N75°E**
+- **Buzamiento**: ángulo de inclinación de la capa **y hacia dónde** buza · ej. **30° E**
+- Dirección ⟂ sentido del buzamiento · en el mapa: símbolo en **T** (raya larga = dirección, corta = hacia dónde buza)
+`,
+    theory: [
+      { t: 'Introducción', h: R`
+<p>Fósiles marinos en lo alto de las montañas y capas sedimentarias que se depositaron <strong>horizontales</strong> y hoy están <strong>plegadas</strong> o rotas: las rocas de la corteza están deformadas. El experimento clásico es un cilindro de roca comprimido: puede <strong>romperse</strong> (deformación frágil) o <strong>abombarse</strong> sin romperse (deformación dúctil, flujo plástico, en el ejemplo un 20 % de acortamiento).</p>
+<div class="note"><p>Esta parte del temario son los Temas 9 (deformación), 10 (pliegues) y 11 (fracturas). Bibliografía: Tarbuck y Lutgens, <em>Ciencias de la Tierra</em>; Orozco et al., <em>Geología Física</em>.</p></div>` },
+      { t: 'Esfuerzos y tipos', h: R`
+<p><strong>Esfuerzo:</strong> las fuerzas que actúan sobre las rocas de la corteza. Hay dos tipos.</p>
+<h3>Esfuerzos no dirigidos</h3>
+<p>Actúan igual en <strong>todas las direcciones</strong>; los produce el peso de las capas de encima. Se llaman <strong>presión litostática</strong>, carga litostática o <strong>presión de confinamiento</strong>. Reducen el <strong>volumen</strong> de la roca, no su forma. Cuando la erosión quita las capas de encima, la roca se <strong>descomprime</strong> (de ahí el lajamiento de los granitos, Tema 7).</p>
+<h3>Esfuerzos dirigidos</h3>
+<p>Predominan en una dirección y sentido:</p>
+<figure class="fig"><svg class="wide" viewBox="0 0 660 170" role="img" aria-label="Tres cubos de roca: tensión con flechas hacia fuera que lo alargan, compresión con flechas hacia dentro que lo acortan, y cizalla con flechas opuestas desplazadas que lo inclinan">
+<defs><marker id="g9a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<rect x="60" y="45" width="100" height="70" class="flsoft"/>
+<line x1="55" y1="80" x2="15" y2="80" marker-end="url(#g9a)" class="stac"/><line x1="165" y1="80" x2="205" y2="80" marker-end="url(#g9a)" class="stac"/>
+<rect x="275" y="35" width="90" height="90" class="flsoft"/>
+<line x1="230" y1="80" x2="268" y2="80" marker-end="url(#g9a)" class="stac"/><line x1="410" y1="80" x2="372" y2="80" marker-end="url(#g9a)" class="stac"/>
+<path d="M480 115 L560 115 L600 45 L520 45 Z" class="flsoft"/>
+<line x1="470" y1="132" x2="550" y2="132" marker-end="url(#g9a)" class="stac"/><line x1="620" y1="28" x2="540" y2="28" marker-end="url(#g9a)" class="stac"/>
+</g>
+<g font-size="15" fill="currentColor" text-anchor="middle"><text x="110" y="160">Tensión → alarga</text><text x="320" y="160">Compresión → acorta</text><text x="540" y="160">Cizalla → desliza</text></g>
+</svg><figcaption>Los tres esfuerzos dirigidos y su efecto sobre un bloque de roca.</figcaption></figure>
+<ul>
+<li><strong>Tensión:</strong> fuerzas alineadas y <strong>divergentes</strong> → <strong>alargamiento</strong>.</li>
+<li><strong>Compresión:</strong> fuerzas alineadas y <strong>convergentes</strong> → <strong>acortamiento</strong> (la roca se acorta en horizontal y se engruesa en vertical).</li>
+<li><strong>Cizalla:</strong> fuerzas <strong>no alineadas</strong> y de sentido contrario → <strong>deslizamiento lateral</strong> (como al frotar las manos).</li>
+</ul>
+<div class="mnemo"><p>Tensión <strong>T</strong>ira (separa), Compresión <strong>C</strong>hoca (aprieta), Ci<strong>z</strong>alla <strong>z</strong>igzaguea de lado.</p></div>` },
+      { t: 'Deformaciones y tipos', h: R`
+<p><strong>Deformación:</strong> el cambio de <strong>forma o de volumen</strong> de una roca sometida a esfuerzos.</p>
+<div class="tw"><table class="t"><thead><tr><th>Tipo</th><th>Qué pasa</th><th>Estructura</th></tr></thead><tbody>
+<tr><td><strong>Elástica</strong></td><td>Recupera la forma al cesar el esfuerzo</td><td>Asociada a los <strong>terremotos</strong> (la energía acumulada se libera de golpe)</td></tr>
+<tr><td><strong>Plástica</strong> (continua)</td><td>Queda una deformación <strong>permanente</strong> sin perder la continuidad</td><td><strong>Pliegues</strong></td></tr>
+<tr><td><strong>Rotura</strong> (discontinua)</td><td>Se supera un límite y la roca se rompe</td><td><strong>Diaclasas y fallas</strong></td></tr>
+</tbody></table></div>
+<p>Según cómo se deforman, las rocas son <strong>frágiles</strong> (se deforman por rotura) o <strong>dúctiles</strong> (sobre todo por deformación plástica). <strong>En la superficie casi todas son frágiles.</strong></p>` },
+      { t: 'Relación entre esfuerzo y deformación', h: R`
+<figure class="fig"><svg viewBox="0 0 520 300" role="img" aria-label="Curva esfuerzo-deformación: un tramo recto elástico hasta el límite elástico, después un tramo curvo plástico y al final el punto de rotura; una roca frágil rompe justo al final del tramo recto">
+<defs><marker id="g9b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<line x1="60" y1="260" x2="490" y2="260" marker-end="url(#g9b)"/><line x1="60" y1="260" x2="60" y2="20" marker-end="url(#g9b)"/>
+<line x1="60" y1="260" x2="190" y2="110" class="stac" stroke-width="3"/>
+<path d="M190 110 Q 290 40 420 70" class="st2" stroke-width="3"/>
+<line x1="190" y1="110" x2="210" y2="96" class="st3" stroke-width="3"/>
+<line x1="190" y1="110" x2="190" y2="260" stroke-dasharray="5 5" class="stl"/>
+</g>
+<g fill="currentColor"><circle cx="420" cy="70" r="6"/><circle cx="210" cy="96" r="6" class="fl3"/></g>
+<g font-size="14" fill="currentColor">
+<text x="270" y="290" text-anchor="middle">Deformación →</text>
+<text x="25" y="150" transform="rotate(-90 25 150)" text-anchor="middle">Esfuerzo →</text>
+<text x="80" y="175" transform="rotate(-49 80 175)">Elástica</text>
+<text x="270" y="60">Plástica (dúctil)</text>
+<text x="196" y="255">límite elástico</text>
+<text x="400" y="100">rotura (dúctil)</text>
+<text x="112" y="78" class="fl3">rotura (frágil)</text>
+</g>
+</svg><figcaption>Tramo elástico (reversible) hasta el límite elástico; tramo plástico (permanente) y límite de rotura. La roca frágil se rompe casi sin tramo plástico.</figcaption></figure>
+<ul>
+<li><strong>Límite elástico:</strong> hasta aquí la roca recupera su forma si cesa el esfuerzo (como una goma).</li>
+<li><strong>Deformación plástica (dúctil):</strong> flujo en estado sólido; deformación permanente → <strong>pliegues</strong>.</li>
+<li><strong>Límite de rotura:</strong> la roca no aguanta más y se fractura → <strong>fallas</strong>.</li>
+</ul>
+<h3>Cada esfuerzo, a poca y a mucha profundidad</h3>
+<div class="tw"><table class="t"><thead><tr><th>Esfuerzo</th><th>Poca profundidad (frágil)</th><th>Mucha profundidad, T alta (dúctil)</th></tr></thead><tbody>
+<tr><td>Compresión (acorta)</td><td>Fallas en las que una masa de roca monta sobre otra (inversas, cabalgamientos)</td><td>Las rocas se aprietan y se <strong>pliegan</strong></td></tr>
+<tr><td>Tensión (alarga)</td><td>La roca se fractura y se separa (fallas normales)</td><td>Los materiales se estiran por flujo dúctil</td></tr>
+<tr><td>Cizalla</td><td>Bloques desplazados a lo largo de fallas</td><td>Flujo dúctil a lo largo de <strong>zonas de cizalla</strong></td></tr>
+</tbody></table></div>` },
+      { t: 'Factores condicionantes de la deformación', h: R`
+<p>¿Cómo se pliegan capas enteras sin romperse si en la superficie casi todas las rocas son frágiles? En el laboratorio se comprimieron rocas con distintas <strong>presiones de confinamiento</strong>: con poca, la muestra se rompe; con mucha, se acorta y se abomba sin romperse. Cinco factores deciden la resistencia de una roca y cómo se deforma:</p>
+<ol>
+<li><strong>Temperatura y presión de confinamiento</strong> (van juntas, porque las dos aumentan con la profundidad): cerca de la superficie (T y P bajas) las rocas son frágiles y se fracturan; en profundidad (T y P altas) son dúctiles y se pliegan. <strong>Un pliegue indica que la roca se deformó a gran profundidad.</strong> (Curvas de un mármol a 5 kbar: cuanto más caliente, más tramo plástico).</li>
+<li><strong>Tipo de roca</strong> (composición y textura):
+<ul><li>Rocas <strong>cristalinas</strong> con enlaces fuertes (granito, basalto) → tienden a <strong>fracturarse</strong> (aunque a alta P y T también fluyen: los basamentos de la península tienen ortogneises miloníticos muy deformados).</li>
+<li>Rocas sedimentarias <strong>mal cementadas</strong> (margas, margocalizas, lutitas) y metamórficas con <strong>foliación</strong> (pizarras) → <strong>dúctiles</strong>.</li>
+<li><strong>Evaporitas</strong> (yeso, halita): tan débiles que fluyen con esfuerzos pequeños y suben en columnas: <strong>diapiros</strong>.</li></ul></li>
+<li><strong>Fluidos:</strong> un poco de agua en los poros actúa como <strong>lubricante</strong>; a más presión de fluidos, menos resistencia y más deformación dúctil (curvas de una caliza seca y húmeda).</li>
+<li><strong>Tiempo:</strong> esfuerzos pequeños mantenidos millones de años deforman plásticamente rocas que se romperían ante un golpe súbito (como un banco de mármol o una estantería de madera que se comban con los años).</li>
+</ol>
+<div class="key"><p><strong>Frágil (fallas):</strong> T y P bajas, roca cristalina, seca y esfuerzo rápido. <strong>Dúctil (pliegues):</strong> T y P altas, roca blanda, foliada o evaporítica, con agua y esfuerzo lento.</p></div>
+<div class="mnemo"><p>Los 5 factores: <strong>«T-P-R-F-T»</strong> → <strong>T</strong>emperatura, <strong>P</strong>resión, <strong>R</strong>oca, <strong>F</strong>luidos, <strong>T</strong>iempo. «Todo Pliegue Requiere Fuerza y Tiempo».</p></div>` },
+      { t: 'Estructuras geológicas. Dirección y buzamiento', h: R`
+<p><strong>Estructura geológica:</strong> la disposición en que aparecen las rocas por las deformaciones que han sufrido (capas horizontales sin deformar, como en Monument Valley; capas plegadas y falladas, como el Torcal de Antequera).</p>
+<p>Por la deformación los estratos aparecen <strong>inclinados</strong>. Para situar un estrato o cualquier plano (una falla) hacen falta dos medidas:</p>
+<figure class="fig"><svg viewBox="0 0 560 270" role="img" aria-label="Capa inclinada que corta un plano horizontal (la superficie del agua): la línea de intersección es la dirección, medida desde el norte; perpendicular a ella, el buzamiento es el ángulo de la capa con la horizontal">
+<defs><marker id="g9c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path d="M40 200 L300 200 L420 120 L160 120 Z" class="flsurf2" stroke="currentColor" stroke-width="1.5"/>
+<path d="M160 120 L420 120 L470 40 L210 40 Z" class="flsoft" stroke="currentColor" stroke-width="1.5" opacity=".9"/>
+<g fill="none" stroke-width="3"><line x1="160" y1="120" x2="420" y2="120" class="stac"/></g>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<line x1="330" y1="120" x2="330" y2="60" stroke-dasharray="4 4" class="stl"/>
+<line x1="330" y1="120" x2="365" y2="65" marker-end="url(#g9c)" class="st2"/>
+<line x1="90" y1="245" x2="90" y2="205" marker-end="url(#g9c)"/>
+</g>
+<g font-size="14" fill="currentColor">
+<text x="84" y="262">N</text>
+<text x="175" y="140" class="flac">dirección (línea horizontal de la capa)</text>
+<text x="372" y="80">buzamiento</text>
+<text x="60" y="192">plano horizontal</text>
+<text x="300" y="32">capa inclinada</text>
+</g>
+</svg><figcaption>La dirección es la horizontal de la capa (su corte con un plano horizontal) referida al norte; el buzamiento es la inclinación medida perpendicular a ella, con su sentido.</figcaption></figure>
+<ul>
+<li><strong>Dirección:</strong> ángulo entre el <strong>norte</strong> (magnético) y una <strong>horizontal</strong> de la capa, que se obtiene cortando la capa con un plano horizontal. Ej.: <strong>N75°E</strong>.</li>
+<li><strong>Buzamiento:</strong> ángulo de inclinación de la capa respecto a la horizontal, <strong>incluido hacia dónde se inclina</strong>. Ej.: <strong>30° hacia el E</strong>. Se mide perpendicular a la dirección.</li>
+</ul>
+<p>En el mapa se dibuja con el símbolo en <strong>T</strong>: la raya larga va en la dirección y la corta apunta hacia donde buza, con el ángulo al lado. Con la dirección y el buzamiento de muchos afloramientos se deduce la estructura (por ejemplo, si las capas buzan hacia fuera o hacia dentro, Tema 10) y se interpreta la historia geológica de la región.</p>
+<div class="ojo"><p>Una capa <strong>horizontal</strong> tiene buzamiento 0° (no tiene dirección definida); una <strong>vertical</strong>, 90°. La dirección siempre es perpendicular al sentido del buzamiento.</p></div>` },
+    ],
+    map: { t: 'Deformación de las rocas', c: [
+      { t: 'Esfuerzos', c: [{ t: 'No dirigidos: presión litostática' }, { t: 'Dirigidos: tensión, compresión, cizalla' }] },
+      { t: 'Deformaciones', c: [{ t: 'Elástica: terremotos' }, { t: 'Plástica: pliegues' }, { t: 'Rotura: diaclasas y fallas' }] },
+      { t: 'Curva', c: [{ t: 'Límite elástico' }, { t: 'Límite de rotura' }] },
+      { t: 'Factores', c: [{ t: 'Temperatura y presión' }, { t: 'Tipo de roca' }, { t: 'Fluidos' }, { t: 'Tiempo' }] },
+      { t: 'Posición de un plano', c: [{ t: 'Dirección (N75°E)' }, { t: 'Buzamiento (30° E)' }] },
+    ] },
+    cards: [
+      { f: 'Esfuerzo', b: 'Las fuerzas que actúan sobre las rocas de la corteza; pueden ser no dirigidos o dirigidos.' },
+      { f: 'Esfuerzos no dirigidos', b: 'Presión litostática o de confinamiento: igual en todas direcciones, por el peso de las capas de encima. Reducen el volumen; al erosionarse lo de encima, descompresión.' },
+      { f: 'Tensión, compresión y cizalla', b: 'Tensión: fuerzas alineadas divergentes → alargamiento. Compresión: alineadas convergentes → acortamiento. Cizalla: no alineadas → deslizamiento lateral.' },
+      { f: 'Deformación', b: 'Cambio de forma o volumen de una roca sometida a esfuerzos.' },
+      { f: 'Deformación elástica', b: 'La roca recupera su forma al cesar el esfuerzo. Asociada a los terremotos.' },
+      { f: 'Deformación plástica', b: 'Deformación permanente sin perder la continuidad (continua): pliegues.' },
+      { f: 'Deformación por rotura', b: 'Discontinua: la roca se rompe al superar un límite. Diaclasas y fallas.' },
+      { f: 'Roca frágil frente a dúctil', b: 'Frágil: se deforma por rotura (casi todas en superficie). Dúctil: por deformación plástica.' },
+      { f: 'Límite elástico y límite de rotura', b: 'Elástico: hasta él la deformación es reversible. Rotura: la roca se fractura.' },
+      { f: 'Factores de la deformación', b: 'Temperatura, presión de confinamiento, tipo de roca, fluidos y tiempo.', m: '«Todo Pliegue Requiere Fuerza y Tiempo»' },
+      { f: '¿Qué indica un pliegue sobre la profundidad?', b: 'Que la roca se deformó a gran profundidad, con temperatura y presión de confinamiento altas.' },
+      { f: 'Rocas que tienden a romperse y rocas que tienden a plegarse', b: 'Romperse: cristalinas de enlaces fuertes (granito, basalto). Plegarse: mal cementadas (margas, lutitas), foliadas (pizarras), evaporitas.' },
+      { f: 'Efecto del agua en la deformación', b: 'Lubrica: más presión de fluidos en los poros → menos resistencia y más deformación dúctil.' },
+      { f: 'Efecto del tiempo en la deformación', b: 'Esfuerzos pequeños mantenidos mucho tiempo deforman plásticamente rocas que se romperían con un esfuerzo súbito.' },
+      { f: 'Diapiro', b: 'Columna de evaporitas (sal, yeso), muy débiles y poco densas, que sube atravesando las rocas de encima.' },
+      { f: 'Dirección de una capa', b: 'Ángulo entre el norte y una horizontal de la capa (su intersección con un plano horizontal). Ej. N75°E.' },
+      { f: 'Buzamiento de una capa', b: 'Ángulo de inclinación de la capa con la horizontal y hacia dónde se inclina. Ej. 30° E.' },
+      { f: 'Estructura geológica', b: 'Disposición en que aparecen las rocas como consecuencia de las deformaciones que han sufrido.' },
+    ],
+    quiz: [
+      { q: 'La presión litostática…', o: ['actúa en una sola dirección', 'actúa igual en todas las direcciones y reduce el volumen', 'produce pliegues', 'es un tipo de cizalla'], a: 1, w: 'Es un esfuerzo no dirigido, por el peso de las capas de encima.' },
+      { q: 'Fuerzas alineadas y convergentes son…', o: ['tensión', 'compresión', 'cizalla', 'presión litostática'], a: 1, w: 'Producen acortamiento.' },
+      { q: 'Fuerzas no alineadas que producen un deslizamiento lateral:', o: ['tensión', 'compresión', 'cizalla', 'descompresión'], a: 2 },
+      { q: 'Las fallas son el resultado de una deformación…', o: ['elástica', 'plástica', 'por rotura (discontinua)', 'continua'], a: 2 },
+      { q: 'La deformación asociada a los terremotos es la…', o: ['elástica', 'plástica', 'fluidal', 'por compresión litostática'], a: 0, w: 'La energía elástica acumulada se libera de golpe al romperse la roca.' },
+      { q: '¿Qué favorece el comportamiento DÚCTIL?', o: ['Baja temperatura', 'Esfuerzo súbito', 'Agua en los poros', 'Roca cristalina seca'], a: 2 },
+      { q: '¿Qué roca tenderá más a fracturarse?', o: ['Marga', 'Halita', 'Granito', 'Pizarra'], a: 2 },
+      { q: 'En una curva esfuerzo-deformación, el tramo entre el límite elástico y el de rotura es…', o: ['elástico', 'plástico', 'frágil', 'reversible'], a: 1 },
+      { q: '«30° hacia el E» es…', o: ['una dirección', 'un buzamiento', 'una vergencia', 'un salto de falla'], a: 1 },
+      { q: 'La dirección de una capa se mide…', o: ['desde la vertical', 'desde el norte, sobre una horizontal de la capa', 'desde el plano axial', 'en el sentido en que buza'], a: 1 },
+    ],
+    match: [
+      { t: 'Esfuerzo y efecto', p: [['Tensión', 'Alargamiento'], ['Compresión', 'Acortamiento'], ['Cizalla', 'Deslizamiento lateral'], ['Presión litostática', 'Menos volumen']] },
+      { t: 'Deformación y estructura', p: [['Elástica', 'Terremotos'], ['Plástica', 'Pliegues'], ['Rotura', 'Fallas y diaclasas']] },
+    ],
+    order: [{ t: 'Una roca sometida a un esfuerzo creciente', i: ['Deformación elástica (reversible)', 'Límite elástico', 'Deformación plástica (permanente)', 'Límite de rotura: se fractura'] }],
+    ex: [
+      { id: 'd1', set: 'Problemas', n: '1', t: '¿Pliegue o falla?', lvl: 1,
+        q: R`Explica qué estructura esperarías en cada caso y por qué: <strong>a)</strong> un granito seco en un afloramiento superficial sometido a compresión rápida; <strong>b)</strong> una serie de margas y yesos con agua, a varios kilómetros de profundidad, comprimida durante millones de años.`,
+        hint: 'Repasa los cinco factores: temperatura, presión de confinamiento, tipo de roca, fluidos y tiempo.',
+        s: ['a) Todo apunta a comportamiento <strong>frágil</strong>: T y presión de confinamiento bajas (superficie), roca cristalina de enlaces fuertes, seca y esfuerzo rápido → se rompe: <strong>fallas</strong> (inversas, por ser compresión) y diaclasas.', 'b) Todo apunta a comportamiento <strong>dúctil</strong>: T y P altas (profundidad), rocas blandas y evaporíticas, agua en los poros que lubrica y esfuerzo lento → deformación plástica: <strong>pliegues</strong>; los yesos pueden fluir y formar <strong>diapiros</strong>.'],
+        a: 'a) Fallas (frágil) · b) Pliegues y posibles diapiros (dúctil).' },
+      { id: 'd2', set: 'Problemas', n: '2', t: 'Leer dirección y buzamiento', lvl: 1,
+        q: R`Una capa tiene dirección <strong>N-S</strong> y buzamiento <strong>40° W</strong>. Otra, en el mismo mapa, al este de la primera, tiene dirección N-S y buzamiento 40° E, y entre las dos afloran rocas más antiguas. ¿Qué estructura hay?`,
+        hint: 'Las capas buzan hacia fuera desde el centro. Mira el Tema 10.',
+        s: ['Las dos capas tienen la misma dirección, así que forman parte de la misma estructura alargada N-S.', 'La del oeste buza al W y la del este al E: <strong>buzan hacia fuera</strong>, alejándose del centro.', 'En el centro están las rocas <strong>más antiguas</strong>.', 'Flancos que se abren hacia fuera con lo antiguo en el núcleo = <strong>anticlinal</strong> de eje N-S.'],
+        a: 'Un anticlinal de eje N-S.' },
+    ],
+    prac: ['vfT9', 'esfuerzoGen'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 10 · LOS PLIEGUES                                                */
+  /* ===================================================================== */
+  T.push({
+    id: 'pliegues', group: 'temas', title: 'Tema 10 · Los pliegues', short: 'Tema 10 · Pliegues',
+    src: 'Diapositivas del Tema 10 (2026-27) · Tarbuck y Lutgens; Orozco et al., Geología Física (2001)',
+    intro: R`Los <strong>elementos</strong> de un pliegue, cómo se <strong>clasifican</strong> (anticlinal y sinclinal, simetría, vergencia, ángulo entre flancos, espesor de las capas, armónicos y disarmónicos, domos y cubetas), los <strong>mecanismos</strong> de plegamiento, su <strong>génesis</strong>, el <strong>relieve</strong> que forman y los <strong>diapiros</strong>.`,
+    sheet: R`
+# Pliegue
+- Deformación **continua** (plástica) de forma ondulada; no se pierde la continuidad
+- Casi siempre por **compresión** → acortamiento y engrosamiento de la corteza
+# Elementos
+- **Flancos**: los laterales · **Charnela**: zona de máxima curvatura (cambia el buzamiento)
+- **Plano axial**: divide el pliegue lo más simétricamente posible · su ángulo con la vertical = **vergencia**
+- **Traza axial**: plano axial ∩ superficie topográfica
+- **Eje**: plano axial ∩ una capa · su ángulo con la horizontal = **inmersión**
+- **Núcleo**: la parte interna
+# Anticlinal y sinclinal
+| | Anticlinal | Sinclinal |
+|---|---|---|
+| Forma | Convexa (∩) | Cóncava (∪) |
+| Flancos | Buzan **hacia fuera** | Buzan **hacia dentro** |
+| Núcleo | Rocas **más antiguas** | Rocas **más modernas** |
+! Lo que decide es la **edad del núcleo**, no la forma (un pliegue volcado engaña)
+# Clasificaciones
+- Flancos: **simétrico** (igual inclinación) · **asimétrico** · **volcado**
+- Plano axial (vergencia): **recto** (0°) → **inclinado** → **tumbado** → **recumbente** (90°)
+- Ángulo entre flancos: **apretado** (30°) · **cerrado** (70°) · **abierto** (120°)
+- Espesor: **concéntricos** (paralelos, isopacos: espesor constante, se amortiguan en profundidad) · **similares** (engrosan en la charnela, adelgazan en flancos) · **fluidales** (ni forma ni espesor)
+- Serie: **armónico** (todas las capas igual) · **disarmónico** (capas competentes con pliegues regulares, incompetentes con despegues)
+- En planta: **domo** (antiguo en el centro, buza hacia fuera) · **cubeta** (moderno en el centro)
+# Mecanismos
+- **Flexión**: arco externo a tensión, interno a compresión, **superficie neutra** entre ambos · capas que deslizan entre sí · dúctil: adelgaza fuera, engrosa dentro · frágil: **normales fuera, inversas dentro**
+- **Cizalla**: deslizamiento en planos que cortan los estratos → **similares**
+- **Fluidal**: flujo plástico de materiales móviles
+- Si sigue la compresión: pliegue → volcado → **pliegue-falla**
+# Génesis
+- Compresión (orogenias) · deslizamientos gravitacionales y pliegues **sinsedimentarios** (slumps) · **intrusión** (diapiros, plutones) · **hidratación** con aumento de volumen
+# Relieve
+- **Directo**: anticlinal = sierra, sinclinal = valle (erosión temprana)
+- **Invertido**: la erosión vacía el núcleo blando del anticlinal (valle) y el sinclinal de roca dura queda alto
+# Diapiros
+- **Halocinesis**: material poco denso y fluido (sal) sube en columnas y abomba las rocas de encima
+- Sin ambiente tectónico propio (sobre todo **anorogénicos**) · se localizan con **gravimetría** · pliegues disarmónicos complejos · **trampas de petróleo**
+`,
+    theory: [
+      { t: 'Qué es un pliegue', h: R`
+<p>Los <strong>pliegues</strong> son deformaciones <strong>continuas</strong> de forma ondulada: deformaciones de tipo <strong>plástico</strong> en las que los materiales no pierden la continuidad. La mayoría se originan por <strong>compresión</strong> y producen un <strong>acortamiento y engrosamiento</strong> de la corteza.</p>` },
+      { t: 'Elementos de un pliegue', h: R`
+<figure class="fig"><svg class="wide" viewBox="0 0 640 290" role="img" aria-label="Corte de un anticlinal y un sinclinal en capas: en cada uno, los flancos, la charnela en la zona de máxima curvatura, el plano axial que los divide y el núcleo; el anticlinal tiene las capas más antiguas en el núcleo y el sinclinal las más modernas">
+<g fill="none" stroke-width="16" stroke-linecap="butt">
+<path d="M20 230 C 90 230 110 70 180 70 C 250 70 270 230 340 230 C 410 230 430 110 500 110 C 560 110 590 190 620 190" class="st1" opacity=".55"/>
+<path d="M20 254 C 90 254 110 94 180 94 C 250 94 270 254 340 254 C 410 254 430 134 500 134 C 560 134 590 214 620 214" class="st2" opacity=".55"/>
+<path d="M20 206 C 90 206 110 46 180 46 C 250 46 270 206 340 206 C 410 206 430 86 500 86 C 560 86 590 166 620 166" class="st3" opacity=".55"/>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5">
+<line x1="180" y1="20" x2="180" y2="280"/><line x1="340" y1="160" x2="340" y2="285"/>
+</g>
+<g font-size="13" fill="currentColor">
+<text x="186" y="32">plano axial</text>
+<text x="200" y="66">charnela</text>
+<text x="70" y="150">flanco</text><text x="262" y="150">flanco</text>
+<text x="150" y="128" font-weight="700">núcleo:</text><text x="132" y="144">más antiguo</text>
+<text x="340" y="170" font-weight="700" text-anchor="middle">núcleo:</text><text x="340" y="186" text-anchor="middle">más moderno</text>
+<text x="140" y="286" font-weight="700" class="flac">ANTICLINAL</text>
+<text x="380" y="286" font-weight="700" class="flac">SINCLINAL</text>
+</g>
+</svg><figcaption>Capas de abajo (antiguas) a arriba (modernas): en el anticlinal el núcleo tiene las capas más antiguas; en el sinclinal, las más modernas.</figcaption></figure>
+<ul>
+<li><strong>Flancos:</strong> las partes laterales del pliegue.</li>
+<li><strong>Charnela:</strong> zona de <strong>máxima curvatura</strong>; la parte central donde cambia el buzamiento.</li>
+<li><strong>Plano axial:</strong> el plano que divide el pliegue en dos partes lo más simétricas posible. El ángulo que forma con un plano <strong>vertical</strong> es la <strong>vergencia</strong>.</li>
+<li><strong>Traza axial:</strong> la intersección del plano axial con la <strong>superficie topográfica</strong>.</li>
+<li><strong>Eje del pliegue:</strong> la intersección del plano axial con una de las capas. El ángulo que forma el eje con la <strong>horizontal</strong> es la <strong>inmersión</strong>.</li>
+<li><strong>Núcleo:</strong> la parte interna del pliegue.</li>
+</ul>
+<div class="mnemo"><p><strong>V</strong>ergencia con la <strong>V</strong>ertical (del plano axial) · <strong>I</strong>nmersión con lo horizontal… que se «sumerge» (del eje).</p></div>` },
+      { t: 'Clasificación de los pliegues', h: R`
+<h3>Geométrica: anticlinal y sinclinal</h3>
+<ul>
+<li><strong>Anticlinal:</strong> los flancos se inclinan hacia el <strong>exterior</strong>; en el núcleo están los materiales <strong>más antiguos</strong>. Morfología convexa.</li>
+<li><strong>Sinclinal:</strong> los flancos se inclinan hacia el <strong>interior</strong>; en el núcleo están los materiales <strong>más modernos</strong>. Morfología cóncava.</li>
+</ul>
+<div class="ojo"><p>La clave es la <strong>edad de las rocas del núcleo</strong>, no la forma: un anticlinal volcado puede parecer otra cosa, pero sigue teniendo lo más antiguo dentro.</p></div>
+<div class="mnemo"><p><strong>A</strong>nticlinal = <strong>A</strong>ntiguo en el centro, con forma de <strong>A</strong> (∩). <strong>S</strong>inclinal = forma de <strong>S</strong>onrisa (∪).</p></div>
+<h3>Por los flancos y la charnela</h3>
+<p><strong>Simétricos</strong> (los dos flancos igual de inclinados), <strong>asimétricos</strong> (uno más inclinado que otro) y <strong>volcados</strong> (un flanco ha pasado de la vertical).</p>
+<h3>Por la vergencia (orientación del plano axial)</h3>
+<p>El plano axial va de vertical (vergencia 0°) a horizontal (90°): <strong>recto</strong> (0°) → <strong>inclinado</strong> → <strong>tumbado</strong> → <strong>recumbente</strong> (90°).</p>
+<h3>Por el ángulo entre flancos</h3>
+<p><strong>Apretado</strong> (≈ 30°) → <strong>cerrado</strong> (≈ 70°) → <strong>abierto</strong> (≈ 120°).</p>
+<h3>Por la forma y el espesor de las capas</h3>
+<div class="tw"><table class="t"><thead><tr><th>Tipo</th><th>Espesor</th><th>Notas</th></tr></thead><tbody>
+<tr><td><strong>Concéntricos</strong> (paralelos, isopacos)</td><td>Se mantiene constante</td><td>El pliegue se amortigua en profundidad</td></tr>
+<tr><td><strong>Similares</strong></td><td>Engrosa en la charnela y adelgaza (laminación) en los flancos</td><td>Flujo de material plástico; todas las capas con la misma forma</td></tr>
+<tr><td><strong>Fluidales</strong></td><td>No se conserva ni forma ni espesor</td><td>Flujo extremo</td></tr>
+</tbody></table></div>
+<h3>Por la continuidad en la serie estratigráfica</h3>
+<ul>
+<li><strong>Armónico:</strong> todas las capas se pliegan igual (misma forma, longitud de onda y simetría); misma plasticidad.</li>
+<li><strong>Disarmónico:</strong> hay mucha diferencia de plasticidad: las capas duras (<strong>competentes</strong>) forman pliegues regulares y las blandas (<strong>incompetentes</strong>) sufren despegues y caos.</li>
+</ul>
+<h3>Por la forma en planta: domos y cubetas</h3>
+<ul>
+<li><strong>Domo:</strong> pliegue de contorno circular, con las capas buzando hacia fuera y el estrato <strong>más antiguo en el centro</strong> (un «anticlinal redondo»).</li>
+<li><strong>Cubeta:</strong> lo contrario: capas buzando hacia el centro y el estrato <strong>más moderno en el centro</strong> (un «sinclinal redondo»).</li>
+</ul>` },
+      { t: 'Mecanismos de plegamiento', h: R`
+<h3>a) Flexión</h3>
+<p>Al comprimir un estrato, su parte <strong>externa</strong> queda a <strong>tensión</strong> y la <strong>interna</strong> a <strong>compresión</strong>; entre ambas hay una <strong>superficie neutra</strong> sin deformación.</p>
+<ul>
+<li>En rocas sedimentarias con muchos planos de estratificación, las capas <strong>deslizan</strong> unas sobre otras (como al doblar un taco de folios).</li>
+<li>Si la roca es <strong>dúctil</strong>: adelgaza por fuera y engrosa por dentro.</li>
+<li>Si es <strong>frágil</strong>: se rompe, con <strong>fallas normales</strong> en la parte externa (tensión) e <strong>inversas</strong> en la interna (compresión).</li>
+</ul>
+<h3>b) Por cizalla</h3>
+<p>El plegamiento ocurre por deslizamiento en planos paralelos (planos de cizalla) que <strong>cortan</strong> a los estratos. Se forman pliegues <strong>similares</strong>.</p>
+<h3>c) Fluidal</h3>
+<p>Plegamiento por <strong>flujo plástico</strong> de materiales móviles (sal, rocas muy calientes).</p>
+<div class="key"><p><strong>De pliegue a pliegue-falla:</strong> si la compresión continúa, el pliegue se inclina, se vuelca y su flanco invertido acaba rompiéndose: deformación plástica que termina en rotura (Tema 11).</p></div>` },
+      { t: 'Génesis de los pliegues', h: R`
+<ul>
+<li><strong>Esfuerzos de compresión</strong>, normalmente ligados a movimientos orogénicos (Tema 12).</li>
+<li><strong>Deslizamientos gravitacionales</strong> y <strong>pliegues sinsedimentarios</strong>, formados a la vez que se depositan los sedimentos (<em>slumps</em>).</li>
+<li><strong>Intrusión</strong> de materiales (diapiros o domos salinos) o de plutones que deforman los materiales de encima.</li>
+<li><strong>Hidratación</strong> de algunos materiales (anhidrita → yeso) con aumento de volumen que deforma los materiales de al lado.</li>
+</ul>` },
+      { t: 'Relieve y mapas', h: R`
+<p>Generalmente las <strong>montañas</strong> son <strong>anticlinales</strong> y los <strong>valles</strong> <strong>sinclinales</strong> (sierras de los Merinos y Blanquilla), pero no siempre:</p>
+<div class="tw"><table class="t"><thead><tr><th>Relieve</th><th>Cuándo</th><th>Cómo es</th></tr></thead><tbody>
+<tr><td><strong>Directo</strong></td><td>Etapa temprana de erosión</td><td>Las crestas coinciden con los anticlinales; los ríos van por los sinclinales</td></tr>
+<tr><td><strong>Invertido</strong></td><td>Erosión avanzada</td><td>Los ríos vacían el núcleo blando del anticlinal (que pasa a ser valle) y los sinclinales de roca dura quedan como zonas altas</td></tr>
+</tbody></table></div>
+<p><strong>En un mapa geológico</strong> los pliegues se reconocen por la repetición simétrica de las bandas de colores y los buzamientos: en un anticlinal las capas buzan alejándose del eje y la banda central es la más antigua; en un sinclinal buzan hacia el eje y la central es la más moderna. Su símbolo es la traza axial con flechas hacia fuera (anticlinal) o hacia dentro (sinclinal). Un <strong>corte geológico</strong> (A-B) dibuja en vertical lo que el mapa muestra en planta.</p>` },
+      { t: 'Estructuras diapíricas', h: R`
+<p>Los <strong>diapiros</strong> no son pliegues ni fallas y tienen poca relación con la tectónica. Se forman por <strong>halocinesis</strong>: materiales de <strong>baja densidad</strong> y comportamiento fluido (casi siempre <strong>sal</strong>) ascienden entre rocas más densas formando <strong>columnas</strong> que abomban las rocas encajantes en su parte superior.</p>
+<ul>
+<li>No dependen de un ambiente tectónico concreto; predominan en ambientes <strong>anorogénicos</strong> (ej.: margen pasivo atlántico de Brasil), aunque también los hay en orógenos recientes (montes Zagros, Irán).</li>
+<li>Se localizan bien con <strong>prospección gravimétrica</strong> (la sal es menos densa: anomalía negativa).</li>
+<li>Por dentro tienen <strong>pliegues disarmónicos</strong> muy complejos (las evaporitas son muy dúctiles) y pueden formar <strong>trampas de petróleo</strong>.</li>
+</ul>` },
+    ],
+    map: { t: 'Pliegues', c: [
+      { t: 'Elementos', c: [{ t: 'Flancos, charnela, núcleo' }, { t: 'Plano axial → vergencia' }, { t: 'Eje → inmersión' }, { t: 'Traza axial' }] },
+      { t: 'Clasificación', c: [{ t: 'Anticlinal / sinclinal' }, { t: 'Recto → recumbente' }, { t: 'Apretado, cerrado, abierto' }, { t: 'Concéntrico, similar, fluidal' }, { t: 'Armónico / disarmónico' }, { t: 'Domo / cubeta' }] },
+      { t: 'Mecanismos', c: [{ t: 'Flexión' }, { t: 'Cizalla' }, { t: 'Fluidal' }] },
+      { t: 'Génesis', c: [{ t: 'Compresión' }, { t: 'Slumps' }, { t: 'Intrusión, hidratación' }] },
+      { t: 'Relieve', c: [{ t: 'Directo' }, { t: 'Invertido' }] },
+      { t: 'Diapiros', c: [{ t: 'Halocinesis' }, { t: 'Gravimetría, petróleo' }] },
+    ] },
+    cards: [
+      { f: 'Pliegue', b: 'Deformación continua (plástica) de forma ondulada, sin pérdida de continuidad; casi siempre por compresión.' },
+      { f: 'Charnela', b: 'Zona de máxima curvatura del pliegue, donde cambia el buzamiento.' },
+      { f: 'Plano axial', b: 'Plano que divide el pliegue en dos partes lo más simétricas posible.' },
+      { f: 'Vergencia', b: 'Ángulo entre el plano axial y un plano vertical.' },
+      { f: 'Eje del pliegue e inmersión', b: 'Eje: intersección del plano axial con una capa. Inmersión: ángulo entre el eje y la horizontal.' },
+      { f: 'Traza axial', b: 'Intersección del plano axial con la superficie topográfica.' },
+      { f: 'Anticlinal', b: 'Flancos que buzan hacia fuera; materiales más antiguos en el núcleo. Convexo.', m: 'Anticlinal = Antiguo dentro, forma de A.' },
+      { f: 'Sinclinal', b: 'Flancos que buzan hacia dentro; materiales más modernos en el núcleo. Cóncavo.' },
+      { f: 'Pliegues según la vergencia', b: 'Recto (0°), inclinado, tumbado, recumbente (90°).' },
+      { f: 'Pliegues según el ángulo entre flancos', b: 'Apretado (≈ 30°), cerrado (≈ 70°), abierto (≈ 120°).' },
+      { f: 'Pliegues concéntricos (isopacos)', b: 'El espesor de las capas se mantiene; el pliegue se amortigua en profundidad.' },
+      { f: 'Pliegues similares', b: 'Engrosan en la charnela y adelgazan en los flancos; se forman por cizalla.' },
+      { f: 'Pliegue disarmónico', b: 'Capas de plasticidad muy distinta: las competentes forman pliegues regulares y las incompetentes despegues.' },
+      { f: 'Domo y cubeta', b: 'Pliegues redondeados en planta. Domo: lo más antiguo en el centro. Cubeta: lo más moderno en el centro.' },
+      { f: 'Plegamiento por flexión', b: 'Arco externo a tensión, interno a compresión y superficie neutra. Frágil: fallas normales fuera, inversas dentro.' },
+      { f: 'Génesis de los pliegues', b: 'Compresión orogénica, deslizamientos gravitacionales y slumps, intrusiones (diapiros, plutones) e hidratación.' },
+      { f: 'Relieve invertido', b: 'La erosión vacía el núcleo blando del anticlinal (valle) y deja altos los sinclinales de roca dura.' },
+      { f: 'Diapiro', b: 'Columna de material poco denso y fluido (sal) que asciende por halocinesis y abomba las capas de encima.' },
+      { f: '¿Por qué interesan los diapiros?', b: 'Se localizan con gravimetría y pueden formar trampas de petróleo.' },
+    ],
+    quiz: [
+      { q: 'En el núcleo de un anticlinal están los materiales…', o: ['más modernos', 'más antiguos', 'metamórficos', 'volcánicos'], a: 1 },
+      { q: 'El ángulo entre el plano axial y la vertical es la…', o: ['inmersión', 'vergencia', 'dirección', 'charnela'], a: 1 },
+      { q: 'El ángulo del eje del pliegue con la horizontal es la…', o: ['inmersión', 'vergencia', 'traza axial', 'buzamiento del flanco'], a: 0 },
+      { q: 'Un pliegue con el plano axial horizontal es…', o: ['recto', 'inclinado', 'recumbente', 'abierto'], a: 2 },
+      { q: 'Los pliegues que mantienen el espesor de las capas son…', o: ['similares', 'concéntricos o isopacos', 'fluidales', 'disarmónicos'], a: 1 },
+      { q: 'El plegamiento por cizalla produce pliegues…', o: ['concéntricos', 'similares', 'en domo', 'armónicos siempre'], a: 1 },
+      { q: 'En la flexión de una capa frágil, en la parte EXTERNA aparecen…', o: ['fallas inversas', 'fallas normales', 'diapiros', 'milonitas'], a: 1, w: 'El arco externo está a tensión.' },
+      { q: 'Una cubeta tiene en el centro…', o: ['los estratos más antiguos', 'los estratos más modernos', 'sal', 'un plutón'], a: 1 },
+      { q: 'El relieve invertido es cuando…', o: ['el anticlinal forma la sierra', 'el anticlinal se vacía y queda como valle', 'no hay pliegues', 'los ríos van por los sinclinales'], a: 1 },
+      { q: 'Los diapiros se forman por…', o: ['compresión orogénica', 'halocinesis', 'flexión', 'cizalla'], a: 1 },
+      { q: 'Los slumps son pliegues…', o: ['sinsedimentarios', 'por intrusión de plutones', 'de la corteza oceánica', 'producidos por hidratación'], a: 0 },
+    ],
+    order: [
+      { t: 'Pliegues según la vergencia (de 0° a 90°)', i: ['Recto', 'Inclinado', 'Tumbado', 'Recumbente'] },
+      { t: 'Pliegues según el ángulo entre flancos (de menor a mayor)', i: ['Apretado', 'Cerrado', 'Abierto'] },
+    ],
+    match: [{ t: 'Elemento y definición', p: [['Charnela', 'Máxima curvatura'], ['Plano axial', 'Divide el pliegue en dos'], ['Eje', 'Plano axial ∩ capa'], ['Traza axial', 'Plano axial ∩ superficie'], ['Núcleo', 'Parte interna']] }],
+    ex: [
+      { id: 'p1', set: 'Problemas', n: '1', t: 'Interpretar un mapa con bandas', lvl: 2,
+        q: R`En un mapa aparecen bandas paralelas N-S: <strong>arenisca (Cretácico) · caliza (Jurásico) · arcillas (Triásico) · caliza (Jurásico) · arenisca (Cretácico)</strong>, de oeste a este. Las calizas del oeste buzan 35° W y las del este 35° E. <strong>a)</strong> ¿Qué estructura es? <strong>b)</strong> ¿Es simétrica? <strong>c)</strong> Si las arcillas forman un valle entre dos sierras de caliza, ¿qué tipo de relieve es?`,
+        hint: 'Mira la edad de la banda central y hacia dónde buzan los flancos.',
+        s: ['La serie se repite simétrica a ambos lados de la banda central: es un pliegue de eje N-S.', 'La banda central (Triásico) es la <strong>más antigua</strong> y los flancos buzan <strong>hacia fuera</strong> (W al oeste, E al este) → <strong>a) anticlinal</strong>.', 'Los dos flancos buzan lo mismo (35°) → <strong>b) simétrico</strong> (y de plano axial vertical: recto).', 'El núcleo de arcillas blandas está hundido y los flancos de caliza dura quedan altos: el anticlinal forma un valle → <strong>c) relieve invertido</strong>.'],
+        a: 'Anticlinal recto y simétrico de eje N-S, con relieve invertido.' },
+    ],
+    prac: ['vfT10', 'plieGen'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 11 · LAS FRACTURAS                                               */
+  /* ===================================================================== */
+  T.push({
+    id: 'fracturas', group: 'temas', title: 'Tema 11 · Las fracturas: fallas y diaclasas', short: 'Tema 11 · Fracturas',
+    src: 'Diapositivas del Tema 11 (2026-27) · Tarbuck y Lutgens; Orozco et al., Geología Física (2001)',
+    intro: R`Fracturas con desplazamiento (<strong>fallas</strong>) y sin él (<strong>diaclasas</strong>): elementos y saltos de una falla, los tipos (<strong>normal, inversa, desgarre, cabalgamiento</strong>), los mantos de corrimiento, la génesis, los tipos de diaclasas y cómo las fracturas modelan el <strong>relieve</strong> (escarpes, horst y graben).`,
+    sheet: R`
+# Fracturas
+- Se forman al superar el **límite de rotura** (T y P bajas: niveles superficiales) · por compresión, tensión o cizalla
+- **Diaclasas**: fracturas **sin** desplazamiento · **Fallas**: **con** desplazamiento relativo de los bloques
+# Elementos de una falla
+- **Plano de falla** (buza de 0 a 90°) · **espejo de falla** (pulido) · **estrías** (marcan la dirección del movimiento) · **brecha de falla** / milonita (roca triturada)
+- **Labios** o bloques: de **techo** (encima del plano) y de **muro** (debajo); levantado y hundido
+- **Línea de falla**: plano ∩ superficie · **escarpe de falla**: desnivel topográfico
+- **Salto**: desplazamiento entre dos puntos antes juntos: **total**, en **buzamiento**, en **dirección** y **vertical** (falla de Glen: 104 km)
+# Tipos
+| Falla | Bloque de techo | Esfuerzo | Notas |
+|---|---|---|---|
+| **Normal** (directa, de gravedad) | **Baja** (hundido) | **Tensión** | Plano buza hacia el labio hundido; suele ≈ 60° · **alarga** |
+| **Inversa** | **Sube** (levantado) | **Compresión** | Plano buza hacia el levantado; suele 45–60° · **acorta** |
+| **Desgarre** (en dirección, de rumbo) | Ni sube ni baja | **Cizalla** | Movimiento horizontal, plano vertical · **transformantes**, San Andrés |
+| **Cabalgamiento** | Sube mucho | **Compresión** | Inversa con plano **< 45°** (subhorizontal) |
+- **Manto de corrimiento**: la masa desplazada por un cabalgamiento; pone **lo antiguo encima de lo moderno** · frente, **ventana tectónica**, **klippe**
+- **Pliegue-falla**: falla en la charnela o el flanco de un pliegue
+- **Falla lístrica**: el buzamiento disminuye con la profundidad · se juntan en un **despegue** (frágil encima, dúctil debajo)
+? Normal = **N**o aguanta y se cae (gravedad) · Inversa = sube por empuje
+# Génesis
+- **Tectónicas** (procesos internos) · **atectónicas** (deslizamientos, menores)
+# Diaclasas
+- Sin desplazamiento; en **familias o sistemas** (ortogonales, radiales, circulares, poligonales)
+- **Singenéticas**: con la roca (grietas de desecación, **disyunción columnar** en basaltos, enfriamiento de plutones)
+- **Tectónicas**: posteriores, por tensión; rellenas de **diques** o **filones**
+- **De lajamiento** (descompresión): paralelas a la superficie de un plutón al erosionarse → bolos, tors, berrocales
+- **Halocinéticas**: por el ascenso de materiales poco densos
+- Influyen en meteorización, disolución, agua subterránea y en la **red de drenaje rectangular**
+# Relieve
+- Fallas de gran salto vertical: desniveles, ponen en contacto rocas distintas y trituran la roca
+- **Escarpe de falla** (forma fallada directa)
+- **Horst**: bloque levantado entre fallas (Gredos, Guadarrama) · **Graben** o fosa: hundido (Rin, mar Rojo, dorsales) · **semihorst o dovela**: fallas escalonadas
+- Desgarres: **valles rectilíneos de línea de falla** · diaclasas: guían la red de drenaje
+`,
+    theory: [
+      { t: 'Fracturas', h: R`
+<p>Cuando los esfuerzos superan el valor crítico de rotura (más allá del límite elástico o plástico, Tema 9), la roca se <strong>fractura</strong>. Ocurre sobre todo con <strong>temperatura y presión bajas</strong>, en los niveles superficiales de la corteza. Las fracturas pueden deberse a compresión, tensión o cizalla, y cada una da planos de rotura característicos.</p>
+<div class="key"><p>Según haya o no movimiento relativo a ambos lados del plano: <strong>diaclasas</strong> (fracturas <strong>sin desplazamiento</strong>, en familias con direcciones definidas) y <strong>fallas</strong> (fracturas <strong>con desplazamiento</strong>, que separan bloques o labios movidos).</p></div>` },
+      { t: 'Elementos de una falla', h: R`
+<p>Las fallas son estructuras de deformación <strong>frágil</strong> (discontinua). En un afloramiento suelen desplazar metros, pero las hay de movimiento <strong>plurikilométrico</strong> (falla de Arroyo de la Miel, Nerja; la gran falla de Glen, Escocia, tiene un salto máximo de 104 km).</p>
+<ul>
+<li><strong>Plano de falla:</strong> la superficie (no necesariamente plana) de la fractura por la que se mueven los bloques; su buzamiento va de 0 a 90°.</li>
+<li><strong>Espejo de falla:</strong> el plano cuando está pulido por la fricción.</li>
+<li><strong>Estrías:</strong> pequeñas acanaladuras («arañazos») en el plano que indican la <strong>dirección del movimiento</strong>.</li>
+<li><strong>Brecha de falla</strong> (milonita): roca triturada junto al plano por el movimiento (metamorfismo dinámico, Tema 8).</li>
+<li><strong>Labios o bloques:</strong> los dos bloques desplazados. Por su posición respecto al plano: <strong>bloque de techo</strong> (el que queda encima del plano) y <strong>de muro</strong> (debajo); por su movimiento: <strong>levantado</strong> y <strong>hundido</strong>.</li>
+<li><strong>Línea de falla:</strong> la intersección del plano de falla con la superficie del terreno.</li>
+<li><strong>Escarpe de falla:</strong> el desnivel topográfico que deja el desplazamiento vertical.</li>
+<li><strong>Salto:</strong> el desplazamiento entre dos puntos que estaban juntos antes de la rotura. Se mide como <strong>salto total</strong> (el desplazamiento real), <strong>en buzamiento</strong>, <strong>en dirección</strong> y <strong>vertical</strong>.</li>
+</ul>
+<div class="mnemo"><p>Techo y muro, como en una mina: el minero que camina por el plano de falla tiene el <strong>techo</strong> sobre la cabeza y pisa el <strong>muro</strong>.</p></div>` },
+      { t: 'Clasificación de las fallas', h: R`
+<figure class="fig"><svg class="wide" viewBox="0 0 690 240" role="img" aria-label="Tres fallas en corte: normal, con el bloque de techo bajado por tensión; inversa, con el bloque de techo subido por compresión; y de desgarre vista en planta, con los bloques moviéndose en horizontal a lo largo de un plano vertical">
+<defs><marker id="g11a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-width="1.5">
+<path d="M20 60 L100 60 L150 180 L20 180 Z" class="flsurf2"/>
+<path d="M100 60 L100 60 L150 180 L200 180 L200 90 L112 90 Z" class="flsoft"/>
+<line x1="20" y1="110" x2="120" y2="110" class="st2" stroke-width="5"/><line x1="125" y1="140" x2="200" y2="140" class="st2" stroke-width="5"/>
+<path d="M250 90 L330 90 L380 210 L250 210 Z" class="flsurf2"/>
+<path d="M318 60 L430 60 L430 210 L380 210 Z" class="flsoft"/>
+<line x1="250" y1="160" x2="358" y2="160" class="st2" stroke-width="5"/><line x1="340" y1="115" x2="430" y2="115" class="st2" stroke-width="5"/>
+<rect x="490" y="50" width="180" height="70" class="flsurf2"/><rect x="490" y="120" width="180" height="70" class="flsoft"/>
+<line x1="540" y1="70" x2="540" y2="120" class="st2" stroke-width="5"/><line x1="600" y1="120" x2="600" y2="170" class="st2" stroke-width="5"/>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2.5">
+<line x1="160" y1="72" x2="150" y2="102" marker-end="url(#g11a)" class="stac"/>
+<line x1="395" y1="100" x2="380" y2="72" marker-end="url(#g11a)" class="stac"/>
+<line x1="640" y1="85" x2="590" y2="85" marker-end="url(#g11a)" class="stac"/><line x1="520" y1="155" x2="570" y2="155" marker-end="url(#g11a)" class="stac"/>
+<line x1="30" y1="40" x2="5" y2="40" marker-end="url(#g11a)"/><line x1="190" y1="40" x2="215" y2="40" marker-end="url(#g11a)"/>
+<line x1="235" y1="40" x2="262" y2="40" marker-end="url(#g11a)"/><line x1="445" y1="40" x2="418" y2="40" marker-end="url(#g11a)"/>
+</g>
+<g font-size="14" fill="currentColor" text-anchor="middle">
+<text x="110" y="205" font-weight="700">Normal</text><text x="110" y="225">techo baja · tensión</text>
+<text x="340" y="232" font-weight="700">Inversa</text><text x="340" y="30">techo sube · compresión</text>
+<text x="580" y="210" font-weight="700">Desgarre (en planta)</text><text x="580" y="230">horizontal · cizalla</text>
+<text x="160" y="125" font-size="12">techo</text><text x="290" y="200" font-size="12">muro</text><text x="395" y="140" font-size="12">techo</text><text x="60" y="170" font-size="12">muro</text>
+</g>
+</svg><figcaption>La línea gruesa es la misma capa a ambos lados del plano: así se ve qué bloque ha subido o bajado.</figcaption></figure>
+<h3>Falla normal (directa o de gravedad)</h3>
+<p>El <strong>bloque de techo es el hundido</strong> y el levantado es el de debajo del plano. El plano buza hacia el labio hundido. Se originan por <strong>tensión</strong> y <strong>alargan</strong> la corteza. Suelen buzar unos 60°, pero no es un criterio (las hay subhorizontales).</p>
+<h3>Falla inversa</h3>
+<p>El <strong>bloque de techo es el levantado</strong>; el plano buza hacia el bloque levantado. Se originan por <strong>compresión</strong> y producen <strong>acortamiento</strong>. Normalmente (no siempre) buzan entre 45° y 60°.</p>
+<h3>Falla de desgarre (en dirección, de rumbo o longitudinal)</h3>
+<p>Los bloques se desplazan <strong>paralelos a la dirección</strong> del plano, en horizontal: no hay bloque hundido ni levantado. El plano suele ser <strong>vertical</strong>. Se originan por <strong>cizalla</strong>. Las <strong>fallas transformantes</strong> son de este tipo (falla de San Andrés, entre las placas Pacífica y Norteamericana).</p>
+<h3>Cabalgamiento y manto de corrimiento</h3>
+<p>Un <strong>cabalgamiento</strong> es una falla <strong>inversa</strong> de plano poco inclinado (<strong>&lt; 45°</strong>, a menudo subhorizontal). Cuando el bloque levantado avanza mucha distancia sobre el hundido se forma un <strong>manto de corrimiento</strong>: la masa de roca desplazada (el cabalgamiento es la falla). Pone materiales <strong>más antiguos encima de más modernos</strong> (excepción al principio de superposición). Son típicos de cordilleras muy deformadas (tectónica alpina) y de zonas de subducción y colisión.</p>
+<ul>
+<li><strong>Frente de cabalgamiento:</strong> el borde delantero del manto.</li>
+<li><strong>Ventana tectónica:</strong> agujero erosionado en el manto por el que se ven las rocas de debajo.</li>
+<li><strong>Klippe</strong> (isleo tectónico): resto aislado del manto separado por la erosión (ej.: Chief Mountain, manto de Lewis, EE. UU.).</li>
+<li>En el frente puede haber pliegues con flanco invertido. <strong>Pliegue-falla:</strong> falla originada en la charnela o en el flanco de un pliegue.</li>
+</ul>
+<h3>Atenuación en profundidad</h3>
+<p>El buzamiento de las fallas disminuye con la profundidad (<strong>falla lístrica</strong>), y varias pueden unirse en una falla casi horizontal: la <strong>falla de despegue</strong> (<em>detachment</em>), límite entre las rocas de arriba, con deformación <strong>frágil</strong>, y las de abajo, con deformación <strong>dúctil</strong>.</p>
+<div class="mnemo"><p>Si te dan el dibujo: busca el bloque que queda <strong>encima del plano</strong> (techo). ¿Ha <strong>bajado</strong>? Normal (se cae por gravedad, tensión). ¿Ha <strong>subido</strong>? Inversa (lo han empujado, compresión). ¿Se ha movido de lado? Desgarre.</p></div>` },
+      { t: 'Génesis de las fallas', h: R`
+<ul>
+<li><strong>Tectónicas:</strong> por procesos internos. Normales ← <strong>tensión</strong>; inversas y cabalgamientos ← <strong>compresión</strong> (como los pliegues: acortan); desgarres ← <strong>cizalla</strong>.</li>
+<li><strong>Atectónicas</strong> (menos importantes): por deslizamientos de tierra y otras causas menores.</li>
+</ul>` },
+      { t: 'Diaclasas', h: R`
+<p>Fracturas <strong>sin desplazamiento</strong> relativo de los bloques: las grietas y fisuras de casi todas las rocas de la corteza, de anchura, extensión y profundidad muy variables. Suelen ir en <strong>conjuntos</strong> (sistemas o juegos) con espaciado de centímetros a metros: cruzados (<strong>ortogonales</strong> si es en ángulo recto), radiales, circulares, poligonales…</p>
+<h3>Por su origen</h3>
+<div class="tw"><table class="t"><thead><tr><th>Tipo</th><th>Cómo se forman</th><th>Ejemplos</th></tr></thead><tbody>
+<tr><td><strong>Singenéticas</strong></td><td>A la vez que la roca</td><td>Grietas de desecación en arcillas; <strong>disyunción columnar</strong> de basaltos (columnas de 5–7 lados por contracción al enfriarse, Calzada del Gigante); enfriamiento y encajamiento de plutones</td></tr>
+<tr><td><strong>Tectónicas</strong></td><td>Después de la roca, por esfuerzos (de tensión)</td><td>Sistemas de diaclasas; muchas rellenas de <strong>diques</strong> ígneos o <strong>filones</strong> minerales</td></tr>
+<tr><td><strong>De lajamiento</strong> (descompresión)</td><td>Paralelas a la superficie de una roca ígnea intrusiva cuando la erosión la descomprime</td><td>Granitos en capas de cebolla; con las verticales dan <strong>bolos, tors y berrocales</strong></td></tr>
+<tr><td><strong>Halocinéticas</strong></td><td>Por esfuerzos ligados al ascenso de materiales poco densos (sal)</td><td>Diaclasas verticales y fallas sobre domos salinos</td></tr>
+</tbody></table></div>
+<p><strong>Diaclasas y pliegues:</strong> en la charnela de un pliegue el arco externo está en extensión y se abren diaclasas; el interno, en compresión.</p>
+<p><strong>Influencia:</strong> las diaclasas controlan la meteorización física y química (disolución), la circulación del agua subterránea y el trazado de los ríos: la <strong>red de drenaje rectangular</strong>, con ramas en ángulo recto que siguen fallas y diaclasas (zonas débiles).</p>
+<p><strong>Evolución de un macizo granítico:</strong> 1) macizo fracturado → 2) el agua penetra por las diaclasas, disgrega los granos (arenización) y descama → 3) se aíslan bloques y <strong>bolos</strong> → 4) la denudación exhuma los bolos y queda un <strong>tor</strong> o un <strong>berrocal</strong>.</p>` },
+      { t: 'Las fracturas y el relieve', h: R`
+<p>Las fallas de <strong>gran salto vertical</strong> son las que más influyen en la topografía, de tres modos: <strong>creando desniveles</strong> o rupturas de pendiente, <strong>poniendo en contacto rocas distintas</strong> (que se erosionan de forma diferente) y <strong>modificando la roca</strong> junto al plano (brechificación, milonitización).</p>
+<h3>Formas falladas simples</h3>
+<p>Las formas creadas por el desplazamiento vertical de una falla son <strong>formas falladas directas</strong>: una ruptura de pendiente cuyo desnivel controla el salto vertical, el <strong>escarpe de falla</strong> (Arroyo de la Miel, Málaga).</p>
+<h3>Formas falladas complejas</h3>
+<figure class="fig"><svg class="wide" viewBox="0 0 660 210" role="img" aria-label="Corte con fallas normales: un bloque central levantado entre dos fallas (horst) y a sus lados bloques hundidos (graben), por tensión">
+<defs><marker id="g11b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-width="1.5">
+<path d="M20 80 L140 80 L170 190 L20 190 Z" class="flsurf2"/>
+<path d="M156 140 L281 140 L270 190 L170 190 Z" class="flsoft"/>
+<path d="M300 60 L380 60 L410 190 L270 190 Z" class="flsurf2"/>
+<path d="M398 140 L514 140 L500 190 L410 190 Z" class="flsoft"/>
+<path d="M530 80 L640 80 L640 190 L500 190 Z" class="flsurf2"/>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="2.5">
+<line x1="40" y1="40" x2="8" y2="40" marker-end="url(#g11b)"/><line x1="620" y1="40" x2="652" y2="40" marker-end="url(#g11b)"/>
+</g>
+<g font-size="14" fill="currentColor" text-anchor="middle">
+<text x="220" y="172" font-weight="700">GRABEN</text><text x="340" y="110" font-weight="700">HORST</text><text x="455" y="172" font-weight="700">GRABEN</text>
+<text x="330" y="30">tensión → fallas normales</text>
+</g>
+</svg><figcaption>Las fallas suelen ir asociadas: bloques hundidos (graben) enmarcados por bloques levantados (horst).</figcaption></figure>
+<ul>
+<li><strong>Horst</strong> (macizo tectónico): bloque <strong>levantado</strong> entre fallas, enmarcado por escarpes (sierras de Gredos y Guadarrama).</li>
+<li><strong>Fosa tectónica o graben</strong> (rift valley): bloque o serie de bloques <strong>hundidos</strong> hacia el centro (valle del Rin, mar Rojo, dorsales).</li>
+<li><strong>Semihorst o dovela:</strong> fallas escalonadas que dan un relieve limitado por un solo escarpe.</li>
+</ul>
+<p>No hay fosa sin horst que la enmarque: los horst forman sistemas montañosos y las fosas, cuencas tectónicas. Los desniveles pueden ser de kilómetros pero se atenúan pronto (erosión arriba, relleno sedimentario abajo).</p>
+<h3>Desgarres y diaclasas</h3>
+<p>Los desgarres con mucho movimiento lateral dan escarpes transversales y grandes <strong>valles rectilíneos</strong> controlados por la fractura (<strong>valles de línea de falla</strong>). Las diaclasas las aprovecha la erosión para encajar una red de drenaje más o menos densa.</p>
+<div class="key"><p><strong>Pliegues + fallas en el relieve:</strong> las montañas suelen ser anticlinales y/o horst; los valles, sinclinales y/o graben.</p></div>` },
+    ],
+    map: { t: 'Fracturas', c: [
+      { t: 'Diaclasas (sin desplazamiento)', c: [{ t: 'Singenéticas: columnar' }, { t: 'Tectónicas: diques, filones' }, { t: 'Lajamiento: bolos, tors' }, { t: 'Halocinéticas' }] },
+      { t: 'Fallas (con desplazamiento)', c: [{ t: 'Elementos: plano, estrías, labios, salto' }, { t: 'Normal: tensión' }, { t: 'Inversa: compresión' }, { t: 'Desgarre: cizalla' }, { t: 'Cabalgamiento → manto' }] },
+      { t: 'Relieve', c: [{ t: 'Escarpe de falla' }, { t: 'Horst / graben / dovela' }, { t: 'Valles de línea de falla' }, { t: 'Drenaje rectangular' }] },
+    ] },
+    cards: [
+      { f: 'Diaclasa frente a falla', b: 'Diaclasa: fractura sin desplazamiento. Falla: fractura con desplazamiento relativo de los bloques.' },
+      { f: 'Estrías de falla', b: 'Acanaladuras en el plano de falla que indican la dirección del movimiento.' },
+      { f: 'Espejo de falla', b: 'Plano de falla pulido por la fricción entre los bloques.' },
+      { f: 'Bloque de techo y de muro', b: 'Techo: el que queda encima del plano de falla. Muro: el de debajo.' },
+      { f: 'Salto de falla', b: 'Desplazamiento entre dos puntos antes juntos: total, en buzamiento, en dirección y vertical.' },
+      { f: 'Línea de falla y escarpe de falla', b: 'Línea: intersección del plano con la superficie. Escarpe: desnivel topográfico que crea la falla.' },
+      { f: 'Falla normal', b: 'Bloque de techo hundido; plano buza hacia el labio hundido; por tensión; alarga.' },
+      { f: 'Falla inversa', b: 'Bloque de techo levantado; plano buza hacia el levantado; por compresión; acorta.' },
+      { f: 'Falla de desgarre', b: 'Movimiento horizontal paralelo a la dirección del plano (vertical); por cizalla. Ej. transformantes, San Andrés.' },
+      { f: 'Cabalgamiento', b: 'Falla inversa con plano de menos de 45° (subhorizontal).' },
+      { f: 'Manto de corrimiento', b: 'Masa de roca desplazada sobre un cabalgamiento; pone rocas antiguas sobre modernas.' },
+      { f: 'Ventana tectónica y klippe', b: 'Ventana: hueco erosionado en el manto que deja ver lo de debajo. Klippe: resto aislado del manto.' },
+      { f: 'Falla lístrica y de despegue', b: 'Lístrica: su buzamiento disminuye en profundidad. Despegue: falla casi horizontal que separa rocas frágiles (arriba) y dúctiles (abajo).' },
+      { f: 'Fallas tectónicas y atectónicas', b: 'Tectónicas: por procesos internos. Atectónicas: por deslizamientos y otras causas menores.' },
+      { f: 'Diaclasas singenéticas', b: 'Formadas a la vez que la roca: grietas de desecación, disyunción columnar de basaltos, enfriamiento de plutones.' },
+      { f: 'Diaclasas de lajamiento', b: 'Paralelas a la superficie de un plutón al descomprimirse por la erosión.' },
+      { f: 'Red de drenaje rectangular', b: 'Ríos con ramas en ángulo recto que siguen fallas y diaclasas (zonas débiles).' },
+      { f: 'Horst y graben', b: 'Horst: bloque levantado entre fallas (Gredos). Graben o fosa: bloque hundido (Rin, mar Rojo).' },
+      { f: 'Semihorst o dovela', b: 'Estructura de fallas escalonadas con un solo escarpe.' },
+    ],
+    quiz: [
+      { q: 'Una fractura sin desplazamiento es una…', o: ['falla', 'diaclasa', 'estría', 'charnela'], a: 1 },
+      { q: 'En una falla normal, el bloque de techo…', o: ['sube', 'baja', 'se mueve en horizontal', 'no se mueve'], a: 1 },
+      { q: 'Las fallas inversas se originan por…', o: ['tensión', 'compresión', 'cizalla', 'descompresión'], a: 1 },
+      { q: 'La falla de San Andrés es de tipo…', o: ['normal', 'inversa', 'desgarre (transformante)', 'cabalgamiento'], a: 2 },
+      { q: 'Un cabalgamiento es una falla inversa con el plano…', o: ['vertical', 'de más de 60°', 'de menos de 45°', 'curvo hacia arriba'], a: 2 },
+      { q: 'Lo que indica la dirección del movimiento en el plano de falla son las…', o: ['estrías', 'brechas', 'diaclasas', 'líneas de falla'], a: 0 },
+      { q: 'Un klippe es…', o: ['un hueco en el manto', 'un resto aislado del manto de corrimiento', 'una falla normal', 'una diaclasa columnar'], a: 1 },
+      { q: 'La disyunción columnar de los basaltos es una diaclasa…', o: ['singenética', 'tectónica', 'de lajamiento', 'halocinética'], a: 0 },
+      { q: 'Un horst es…', o: ['un bloque hundido entre fallas', 'un bloque levantado entre fallas', 'un pliegue', 'un manto de corrimiento'], a: 1 },
+      { q: 'El mar Rojo y el valle del Rin son ejemplos de…', o: ['horst', 'graben (fosa tectónica)', 'cabalgamientos', 'diapiros'], a: 1 },
+      { q: 'Una red de drenaje con ramas en ángulo recto indica control por…', o: ['pliegues', 'fallas y diaclasas', 'volcanes', 'glaciares'], a: 1 },
+    ],
+    match: [{ t: 'Falla y esfuerzo', p: [['Normal', 'Tensión'], ['Inversa', 'Compresión'], ['Desgarre', 'Cizalla'], ['Cabalgamiento', 'Compresión, plano < 45°']] },
+      { t: 'Diaclasa y ejemplo', p: [['Singenética', 'Disyunción columnar'], ['Tectónica', 'Relleno de filones'], ['De lajamiento', 'Capas de cebolla en granito'], ['Halocinética', 'Sobre un domo salino']] }],
+    ex: [
+      { id: 'f1', set: 'Problemas', n: '1', t: 'Reconocer la falla', lvl: 1,
+        q: R`En un talud ves un plano de falla que buza 55° hacia el este. Una capa de carbón aparece más alta en el bloque del <strong>este</strong> que en el del oeste. <strong>a)</strong> ¿Qué bloque es el de techo? <strong>b)</strong> ¿Qué tipo de falla es y qué esfuerzo la produjo? <strong>c)</strong> ¿La corteza se ha alargado o acortado?`,
+        hint: 'El plano buza hacia el este: el bloque que queda encima del plano es el del este.',
+        s: ['El plano se hunde hacia el este, así que el bloque del este queda <strong>encima</strong> del plano: <strong>a) el bloque del este es el de techo</strong>.', 'El carbón está más alto en ese bloque: el <strong>techo ha subido</strong> → <strong>b) falla inversa</strong>, por <strong>compresión</strong> (55°, no es cabalgamiento porque supera los 45°).', 'Las inversas superponen bloques: <strong>c) acortamiento</strong>.'],
+        a: 'Techo = bloque E; falla inversa por compresión; acortamiento.' },
+      { id: 'f2', set: 'Problemas', n: '2', t: 'Antiguo sobre moderno', lvl: 2,
+        q: R`En un sondeo se atraviesan, de arriba abajo: pizarras del Paleozoico, una superficie casi horizontal con roca triturada y luego calizas del Cretácico. Más lejos, en medio de un valle, afloran calizas cretácicas rodeadas por pizarras paleozoicas. Explica la estructura y nombra lo que aflora en el valle.`,
+        hint: 'Lo antiguo encima de lo moderno contradice el principio de superposición. Piensa en mantos de corrimiento.',
+        s: ['Rocas más antiguas (Paleozoico) <strong>encima</strong> de más modernas (Cretácico) separadas por una superficie casi horizontal con brecha de falla: es un <strong>cabalgamiento</strong>, y las pizarras forman un <strong>manto de corrimiento</strong>.', 'Es una falla inversa de plano subhorizontal producida por <strong>compresión</strong> (tectónica alpina).', 'En el valle la erosión ha atravesado el manto y deja ver las calizas de debajo rodeadas por el manto: es una <strong>ventana tectónica</strong>. (Si quedara un resto aislado de pizarras sobre las calizas, sería un <strong>klippe</strong>.)'],
+        a: 'Cabalgamiento con manto de corrimiento; en el valle, una ventana tectónica.' },
+    ],
+    prac: ['vfT11', 'fallaGen'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 12 · FORMACIÓN DE LAS MONTAÑAS. OROGÉNESIS                       */
+  /* ===================================================================== */
+  T.push({
+    id: 'orogenesis', group: 'temas', title: 'Tema 12 · Formación de las montañas. Orogénesis', short: 'Tema 12 · Orogénesis',
+    src: 'Diapositivas del Tema 12 (2026-27) · Tarbuck y Lutgens, Ciencias de la Tierra',
+    intro: R`Cuarta parte (los orógenos y la geología de España). Cómo se forman las montañas: <strong>subducción</strong> (arcos insulares y bordes de tipo andino), <strong>colisión continental</strong>, <strong>montañas de bloque de falla</strong> y los movimientos verticales de la corteza: <strong>isostasia</strong> y ajuste isostático. Junta lo del Tema 3 (placas) con lo de los Temas 9–11 (pliegues y fallas).`,
+    sheet: R`
+# Montañas
+- Aisladas (Kilimanjaro, **Teide**) o en **cinturones** (Bética, Alpes, Himalaya)
+- **Jóvenes** (< 100 Ma: cordillera americana, Alpes-Himalaya, Pacífico W): picos altos · **antiguas** (Paleozoico, Precámbrico: Apalaches, Urales): muy erosionadas · mismos rasgos estructurales
+- **Orogénesis**: procesos que forman un cinturón montañoso: **acortan y engrosan** la corteza (pliegues, fallas, metamorfismo, magmatismo)
+- Hipótesis antigua: arrugas por **enfriamiento** del planeta · hoy: **tectónica de placas** → sobre todo en **bordes convergentes**
+# Subducción
+- Placa oceánica que se dobla y se hunde en el manto (destrucción de placa)
+- Estructuras: **fosa** · **prisma de acreción** (sedimentos rascados) · **cuenca de antearco** · **arco volcánico** · **trasarco**
+- El agua de la placa que subduce provoca **fusión parcial** del manto → magma
+| Tipo | Subduce bajo… | Resultado | Ej. |
+|---|---|---|---|
+| **Arco insular** | Placa **oceánica** | Islas volcánicas; el más simple | Marianas, Tonga, Japón |
+| **Tipo andino** | Continente | **Arco volcánico continental**, plutones | Andes |
+- Arco insular: el tirón de la placa → **extensión trasarco** (nueva corteza detrás del arco)
+- Andino: 1) **margen pasivo** con sedimentos de plataforma y turbiditas → 2) subducción: prisma replegado, arco y plutones → (posible **rift** trasarco y nuevo océano)
+# Colisión continental
+- La corteza continental es **poco densa** → no subduce: la subducción se **detiene**
+- Montañas **compresionales**: corteza acortada y engrosada; **cinturones de pliegues y cabalgamientos**
+- **Sutura**: línea donde se sueldan los continentes (ofiolitas) · zona caliente y débil: futura ruptura
+- Ej.: **Himalaya** (India-Asia), **Alpes** (África-Europa, cierre del Tethys), **Bética, Pirineos**, Apalaches
+# Montañas de bloque de falla
+- **Extensión** y adelgazamiento cortical: fallas **normales** de gran ángulo (lístricas)
+- **Horst** (bloques altos) y **graben** (hundidos) · Ej.: **Basin and Range** (EE. UU.)
+# Isostasia
+- La corteza ligera **flota** sobre el manto denso y deformable (bloques de madera en agua)
+- Más gruesa → más alta y con **raíz** más profunda (Airy: plomada desviada por el Himalaya menos de lo esperado)
+- **Ajuste isostático**: añadir peso hunde, quitar peso eleva (barco con y sin carga)
+- Ciclo de una cordillera: **juventud** (alta, raíz profunda) → **madurez** (erosión quita carga, la corteza sube) → **vejez** (arrasada; afloran plutones profundos)
+- **Colapso gravitacional**: la raíz se calienta, fluye en profundidad y la cima se hunde con **fallas extensionales**
+- Pruebas de levantamiento: **terrazas marinas** (plataformas de abrasión) cientos de metros sobre el mar
+`,
+    theory: [
+      { t: 'Las montañas', h: R`
+<p>Las montañas se elevan de forma abrupta sobre el terreno que las rodea. Pueden estar <strong>aisladas</strong> (Kilimanjaro, Teide) o formar <strong>cinturones</strong> extensos (cordillera Bética, Alpes, Himalaya). Muestran señales de grandes fuerzas <strong>horizontales</strong> que plegaron, fallaron y deformaron la corteza; después, la meteorización, la gravedad y la erosión las modelan y acaban rebajándolas hasta el nivel del mar.</p>
+<ul>
+<li><strong>Cinturones jóvenes</strong> (menos de 100 Ma): cordillera Americana, cadena Alpina-Himalaya, montañas del Pacífico occidental. Picos muy altos.</li>
+<li><strong>Cadenas antiguas</strong> (Paleozoico y Precámbrico): muy erosionadas, con menos relieve (Apalaches, Urales).</li>
+</ul>
+<p>Las dos tienen los mismos rasgos estructurales.</p>
+<p><strong>Orogénesis:</strong> los procesos que producen un cinturón montañoso. La mayoría muestra fuerzas que <strong>acortaron y engrosaron</strong> la corteza (estratos plegados y fallados, como el Valley and Ridge de los Apalaches). Contienen rocas sedimentarias y fragmentos de corteza cristalina plegados, con metamorfismo y actividad ígnea en distinto grado; algunos están formados sobre todo por rocas <strong>ígneas</strong> (lavas y plutones).</p>
+<p>Una hipótesis antigua decía que las montañas eran «arrugas» por el <strong>enfriamiento</strong> del planeta. Hoy el modelo es el de la <strong>tectónica de placas</strong>: las montañas se forman, en su mayoría, en los <strong>bordes convergentes</strong>.</p>` },
+      { t: 'Convergencia y subducción', h: R`
+<p>En los bordes convergentes, las placas que chocan dan los esfuerzos <strong>de compresión horizontales</strong> que pliegan, fallan y metamorfizan los gruesos sedimentos de los márgenes continentales, y elevan rocas formadas bajo el mar hasta grandes alturas. Las <strong>zonas de subducción</strong> son donde se destruyen las placas: la litosfera oceánica se dobla y se hunde en el manto, donde la presión y la temperatura la transforman hasta que el manto la asimila.</p>
+<figure class="fig"><svg class="wide" viewBox="0 0 680 260" role="img" aria-label="Corte de una zona de subducción: la placa oceánica se hunde bajo otra placa en la fosa; delante del arco, el prisma de acreción y la cuenca de antearco; el agua liberada por la placa funde parcialmente el manto y el magma sube al arco volcánico; detrás queda el trasarco">
+<defs><marker id="g12a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="0" y="60" width="680" height="200" class="flsurf2"/>
+<path d="M0 70 L250 70 L640 250 L560 250 L230 100 L0 100 Z" class="flsoft" stroke="currentColor" stroke-width="1.5"/>
+<path d="M250 70 L270 60 L330 52 L420 40 L450 22 L480 40 L680 50 L680 110 L420 110 L330 95 Z" class="flsurf" stroke="currentColor" stroke-width="1.5"/>
+<path d="M265 62 L300 50 L330 52 L300 70 Z" class="fl2" opacity=".6"/>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M470 190 Q 460 120 452 40" stroke-dasharray="5 4" class="st3" stroke-width="3"/>
+<line x1="120" y1="85" x2="190" y2="85" marker-end="url(#g12a)" class="stac"/>
+<line x1="420" y1="175" x2="470" y2="190" marker-end="url(#g12a)" class="stac"/>
+</g>
+<path d="M440 22 L452 4 L464 22 Z" class="fl3"/>
+<g font-size="13" fill="currentColor">
+<text x="230" y="48" text-anchor="middle">fosa</text><text x="262" y="30" text-anchor="middle">prisma de acreción</text>
+<text x="380" y="80" text-anchor="middle">antearco</text>
+<text x="500" y="16">arco volcánico</text>
+<text x="590" y="40" text-anchor="middle">trasarco</text>
+<text x="40" y="92">litosfera oceánica</text>
+<text x="300" y="185" transform="rotate(25 300 185)">placa que subduce</text>
+<text x="482" y="150">agua → fusión parcial</text>
+<text x="40" y="200">astenosfera</text>
+</g>
+</svg><figcaption>Estructuras principales de una zona de subducción.</figcaption></figure>
+<ul>
+<li><strong>Fosa:</strong> la «cicatriz» submarina por donde se hunde la placa oceánica.</li>
+<li><strong>Prisma de acreción:</strong> sedimentos rascados de la placa que subduce y apilados.</li>
+<li><strong>Antearco</strong> (cuenca de antearco): zona entre la fosa y el arco, que atrapa sedimentos.</li>
+<li><strong>Arco volcánico:</strong> la cadena montañosa formada por el magma que asciende. El magma se genera porque el <strong>agua</strong> que suelta la placa al hundirse provoca la <strong>fusión parcial</strong> del manto de encima.</li>
+<li><strong>Trasarco:</strong> la zona por detrás del arco.</li>
+</ul>
+<p>La subducción da dos tipos de cinturones montañosos: <strong>arcos insulares</strong> (subducción bajo litosfera oceánica) y <strong>bordes de tipo andino</strong> (bajo un continente).</p>
+<h3>Arcos insulares</h3>
+<p>Los cinturones montañosos <strong>más simples</strong>. Se forman por subducción continuada de litosfera oceánica bajo otra oceánica, durante 100 Ma o más. El volcanismo, los plutones y los sedimentos acumulados aumentan poco a poco el volumen de corteza de la placa superior.</p>
+<p><strong>Subducción que provoca extensión:</strong> 1) la litosfera fría y densa se hunde; 2) su peso <strong>tira</strong> de la placa superior (succión); 3) el estiramiento rasga la corteza detrás del arco y abre un centro de expansión: <strong>extensión trasarco</strong>. Ej.: Marianas, Tonga y la apertura del mar de Japón.</p>
+<h3>Bordes de tipo andino</h3>
+<ol>
+<li><strong>Margen pasivo</strong> (antes de que haya subducción; no es un borde de placa): se depositan sedimentos de plataforma (areniscas, calizas, lutitas en aguas someras) y, en el fondo oceánico, turbiditas.</li>
+<li><strong>Empieza la subducción</strong>: se forma un <strong>arco volcánico continental</strong>; el magma atraviesa una corteza gruesa y forma <strong>plutones</strong> complejos y grandes cámaras magmáticas. El prisma de acreción crece, se repliega y puede emerger, atrapando más sedimentos en la cuenca de antearco.</li>
+<li>Puede evolucionar a una <strong>ruptura continental</strong>: el tirón de la placa estira el continente detrás del arco (fosas, <em>rift</em>) y, si la distensión sigue, lo parte y abre un mar lineal (proceso análogo a un punto caliente bajo un continente).</li>
+</ol>` },
+      { t: 'Colisiones continentales', h: R`
+<p>Si la placa que subduce lleva un <strong>continente</strong>, la subducción acaba arrastrándolo hasta la fosa. Como la corteza continental es <strong>poco densa</strong>, <strong>no puede subducir</strong>: choca con el bloque continental de enfrente y la subducción se interrumpe.</p>
+<ul>
+<li>Se forman <strong>montañas compresionales</strong> con la corteza <strong>acortada y engrosada</strong>: cordillera Bética, Pirineos, Himalaya, Apalaches, Montañas Rocosas, Alpes.</li>
+<li><strong>Himalaya:</strong> colisión de la India con Asia (Tíbet). <strong>Alpes:</strong> colisión entre África y Europa al cerrarse el mar de <strong>Tethys</strong>.</li>
+<li>La corteza se engrosa plegando y fallando: <strong>cinturones de pliegues y cabalgamientos</strong>, por deformación de gruesas series sedimentarias de aguas someras; los estratos se apilan unos encima de otros mediante cabalgamientos (Tema 11).</li>
+<li><strong>Sutura:</strong> la zona donde colisionan y se sueldan los dos continentes (con fragmentos de corteza oceánica, <strong>ofiolitas</strong>). Es una zona caliente y débil: si las placas pasan de converger a diverger, puede volver a romperse.</li>
+</ul>` },
+      { t: 'Montañas de bloque de falla', h: R`
+<p>Otros procesos, como la <strong>fragmentación continental</strong>, también levantan montañas. Las montañas de bloque de falla se relacionan con <strong>fallas normales</strong> de gran ángulo cuyo buzamiento disminuye en profundidad (lístricas). La mayoría se forman por un gran levantamiento asociado al <strong>adelgazamiento y alargamiento</strong> de la corteza: el estiramiento hunde valles (<strong>graben</strong>) y deja picos (<strong>horst</strong>) sin choque frontal.</p>
+<p>Ejemplo: la provincia de <strong>Basin and Range</strong> (oeste de EE. UU.), formada en los últimos 20 Ma por el ascenso de manto caliente y quizá el colapso gravitacional de la corteza.</p>` },
+      { t: 'Movimientos verticales: isostasia', h: R`
+<p>Además de los grandes desplazamientos horizontales de las placas, la corteza sube y baja lentamente. Prueba de <strong>levantamiento</strong>: plataformas de abrasión de las olas (terrazas marinas) a cientos de metros sobre el nivel del mar actual. Las causas no siempre son fáciles de determinar.</p>
+<div class="key"><p><strong>Isostasia:</strong> la corteza, menos densa, <strong>flota</strong> sobre las rocas más densas y deformables del manto, como bloques de madera de distintas alturas en agua: los más gruesos sobresalen más y se hunden más.</p></div>
+<figure class="fig"><svg viewBox="0 0 520 230" role="img" aria-label="Bloques de corteza de distinto grosor flotando en el manto: el más grueso sobresale más arriba y tiene una raíz más profunda, como una cordillera">
+<rect x="0" y="90" width="520" height="140" class="flsurf2"/>
+<line x1="0" y1="90" x2="520" y2="90" stroke="currentColor" stroke-dasharray="5 4"/>
+<g stroke="currentColor" stroke-width="1.5" class="flsoft">
+<rect x="40" y="70" width="100" height="60"/><rect x="190" y="25" width="110" height="160"/><rect x="350" y="60" width="110" height="80"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="90" y="105">llanura</text><text x="245" y="105">cordillera</text><text x="405" y="105">meseta</text>
+<text x="245" y="178">raíz</text>
+<text x="470" y="215">manto (denso)</text>
+</g>
+</svg><figcaption>Más espesor de corteza → más altura y una raíz más profunda.</figcaption></figure>
+<p>Así, las cordilleras se elevan porque su corteza es más gruesa y tienen <strong>raíces</strong> de roca ligera. En el primer estudio topográfico de la India la plomada se desvió hacia el Himalaya <strong>menos de lo esperado</strong>: George <strong>Airy</strong> lo explicó porque la montaña tiene una raíz de roca ligera debajo.</p>
+<h3>Ajuste isostático</h3>
+<p>Si se añade peso a la corteza, se <strong>hunde</strong>; si se retira, <strong>asciende</strong> (como un barco con y sin carga). Este paso a un nuevo equilibrio es el <strong>ajuste isostático</strong>.</p>
+<ol>
+<li><strong>Juventud:</strong> corteza muy gruesa, raíces profundas, relieve alto.</li>
+<li><strong>Madurez:</strong> la erosión rebaja las cimas (menos carga) y la corteza <strong>se eleva</strong> en respuesta; los sedimentos hunden los márgenes vecinos.</li>
+<li><strong>Vejez:</strong> la montaña queda arrasada y con grosor normal; las rocas <strong>plutónicas</strong> que estaban enterradas a gran profundidad afloran en superficie.</li>
+</ol>
+<h3>Colapso gravitacional</h3>
+<p>Ligado a la isostasia: la colisión engrosa mucho la corteza y crea una raíz profunda y fría; el manto la <strong>calienta</strong>, el material profundo se vuelve <strong>dúctil</strong> y fluye hacia los lados, y la parte alta se hunde con <strong>fallas extensionales</strong>: la montaña se adelgaza aunque siga la convergencia.</p>
+<div class="ojo"><p>La erosión de una cordillera no la hace desaparecer de golpe: cada vez que se quita material, la raíz empuja hacia arriba y sigue habiendo relieve, hasta que se agota la raíz.</p></div>` },
+    ],
+    map: { t: 'Orogénesis', c: [
+      { t: 'Subducción', c: [{ t: 'Arco insular (bajo oceánica)' }, { t: 'Tipo andino (bajo continente)' }, { t: 'Fosa, prisma, antearco, arco, trasarco' }] },
+      { t: 'Colisión continental', c: [{ t: 'Pliegues y cabalgamientos' }, { t: 'Sutura' }, { t: 'Himalaya, Alpes, Béticas, Pirineos' }] },
+      { t: 'Bloque de falla', c: [{ t: 'Extensión: horst y graben' }, { t: 'Basin and Range' }] },
+      { t: 'Isostasia', c: [{ t: 'Corteza flota sobre el manto' }, { t: 'Ajuste isostático' }, { t: 'Juventud → madurez → vejez' }, { t: 'Colapso gravitacional' }] },
+    ] },
+    cards: [
+      { f: 'Orogénesis', b: 'Conjunto de procesos que producen un cinturón montañoso: acortan y engrosan la corteza con pliegues, fallas, metamorfismo y magmatismo.' },
+      { f: 'Cinturones montañosos jóvenes y antiguos', b: 'Jóvenes (< 100 Ma): americana, Alpes-Himalaya. Antiguos (Paleozoico, Precámbrico): Apalaches, Urales, muy erosionados.' },
+      { f: '¿Dónde se forman la mayoría de las montañas?', b: 'En los bordes convergentes de placas.' },
+      { f: 'Prisma de acreción', b: 'Sedimentos rascados de la placa que subduce y apilados junto a la fosa.' },
+      { f: '¿Por qué hay volcanes sobre una zona de subducción?', b: 'El agua que libera la placa al hundirse provoca la fusión parcial del manto de encima.' },
+      { f: 'Arco insular', b: 'Subducción de litosfera oceánica bajo otra oceánica: islas volcánicas. El cinturón más simple. Marianas, Tonga, Japón.' },
+      { f: 'Extensión trasarco', b: 'El tirón de la placa que subduce estira la placa superior y abre un centro de expansión detrás del arco.' },
+      { f: 'Borde de tipo andino', b: 'Subducción bajo un continente: arco volcánico continental con grandes plutones. Empieza como margen pasivo.' },
+      { f: 'Margen pasivo', b: 'Margen continental que no es borde de placa; acumula sedimentos de plataforma y turbiditas.' },
+      { f: '¿Por qué no subduce un continente?', b: 'La corteza continental es poco densa; choca y se detiene la subducción (colisión).' },
+      { f: 'Sutura', b: 'Zona donde se sueldan dos continentes que colisionan; caliente y débil, puede romperse en el futuro.' },
+      { f: 'Ejemplos de colisión continental', b: 'Himalaya (India-Asia), Alpes (África-Europa, cierre del Tethys), Béticas, Pirineos, Apalaches.' },
+      { f: 'Montañas de bloque de falla', b: 'Horst y graben por fallas normales en una corteza que se estira y adelgaza. Basin and Range.' },
+      { f: 'Isostasia', b: 'La corteza ligera flota sobre el manto denso y deformable; más gruesa = más alta y con raíz más profunda.' },
+      { f: 'Ajuste isostático', b: 'Al añadir peso la corteza se hunde; al quitarlo (erosión, deshielo) asciende.' },
+      { f: 'Airy y el Himalaya', b: 'La plomada se desvió menos de lo esperado porque la montaña tiene una raíz de roca ligera.' },
+      { f: 'Colapso gravitacional', b: 'La raíz engrosada se calienta y fluye; la cima se hunde con fallas extensionales.' },
+      { f: '¿Por qué afloran plutones en montañas viejas?', b: 'La erosión quita carga, la corteza sube por ajuste isostático y salen a la superficie rocas que estaban muy profundas.' },
+    ],
+    quiz: [
+      { q: 'La mayoría de las cordilleras se forman en…', o: ['bordes divergentes', 'bordes convergentes', 'puntos calientes', 'el centro de las placas'], a: 1 },
+      { q: 'Las Marianas son un ejemplo de…', o: ['borde andino', 'arco insular', 'colisión continental', 'montaña de bloque de falla'], a: 1 },
+      { q: 'El magma de los arcos volcánicos se forma porque…', o: ['la corteza oceánica funde entera', 'el agua de la placa que subduce baja el punto de fusión del manto', 'hay un punto caliente', 'el prisma de acreción se calienta por fricción'], a: 1 },
+      { q: 'Los sedimentos rascados y apilados junto a la fosa forman…', o: ['el arco', 'el trasarco', 'el prisma de acreción', 'una sutura'], a: 2 },
+      { q: 'En una colisión continental…', o: ['un continente subduce bajo el otro hasta el manto', 'la subducción se detiene porque la corteza continental es poco densa', 'se forma un arco insular', 'se crea corteza oceánica'], a: 1 },
+      { q: 'Los Alpes se formaron por…', o: ['la colisión de la India y Asia', 'la colisión entre África y Europa al cerrarse el Tethys', 'subducción tipo andino', 'extensión cortical'], a: 1 },
+      { q: 'La provincia de Basin and Range es un ejemplo de…', o: ['montañas de bloque de falla', 'arco insular', 'colisión', 'diapiros'], a: 0 },
+      { q: 'Si se funde un gran casquete de hielo, la corteza de debajo…', o: ['se hunde', 'asciende', 'no cambia', 'se pliega'], a: 1, w: 'Se quita peso: ajuste isostático hacia arriba.' },
+      { q: '¿Qué explica que la plomada se desviara poco junto al Himalaya?', o: ['Que el Himalaya es muy denso', 'Que tiene una raíz de roca ligera', 'El campo magnético', 'La rotación terrestre'], a: 1 },
+      { q: 'La línea donde se sueldan dos continentes es la…', o: ['fosa', 'sutura', 'dorsal', 'falla transformante'], a: 1 },
+    ],
+    order: [
+      { t: 'Formación de un borde de tipo andino', i: ['Margen pasivo con sedimentos de plataforma', 'Empieza la subducción bajo el continente', 'Arco volcánico continental, plutones y prisma de acreción', 'Posible rift trasarco y apertura de un mar'] },
+      { t: 'Evolución isostática de una cordillera', i: ['Juventud: alta, con raíz profunda', 'Madurez: la erosión quita carga y la corteza sube', 'Vejez: arrasada, afloran plutones profundos'] },
+    ],
+    match: [{ t: 'Tipo de orógeno y ejemplo', p: [['Arco insular', 'Marianas'], ['Borde andino', 'Andes'], ['Colisión continental', 'Himalaya'], ['Bloque de falla', 'Basin and Range']] }],
+    ex: [
+      { id: 'o1', set: 'Problemas', n: '1', t: 'Del océano a la cordillera', lvl: 2,
+        q: R`Explica, en orden, cómo un océano que separa dos continentes acaba convertido en una cordillera como el Himalaya o los Alpes. Nombra las estructuras que se forman en cada fase y qué tipo de pliegues y fallas esperas.`,
+        hint: 'Margen pasivo → subducción (tipo andino) → colisión → isostasia.',
+        s: ['<strong>1. Margen pasivo:</strong> en el borde del continente se acumulan gruesas series de sedimentos de plataforma y turbiditas.', '<strong>2. Subducción tipo andino:</strong> la litosfera oceánica empieza a hundirse bajo uno de los continentes: fosa, prisma de acreción, cuenca de antearco y arco volcánico continental con plutones (el agua de la placa funde el manto).', '<strong>3. Colisión:</strong> el océano se cierra y llega el otro continente, que no puede subducir (poco denso): la subducción se detiene.', '<strong>4. Engrosamiento:</strong> compresión horizontal → cinturón de <strong>pliegues y cabalgamientos</strong> (fallas inversas de bajo ángulo, mantos de corrimiento que ponen lo antiguo sobre lo moderno), metamorfismo regional. Queda una <strong>sutura</strong> con ofiolitas.', '<strong>5. Isostasia:</strong> la corteza engrosada tiene raíz profunda y se eleva; la erosión quita carga y la corteza sigue subiendo; puede haber colapso gravitacional con fallas normales.'],
+        a: 'Margen pasivo → subducción andina → colisión (pliegues, cabalgamientos, sutura) → ajuste isostático.' },
+    ],
+    prac: ['vfT12', 'orogenoGen'],
+    links: [],
+  });
+
+  /* ===================================================================== */
+  /*  TEMA 13 · GEOLOGÍA DE ESPAÑA                                          */
+  /* ===================================================================== */
+  T.push({
+    id: 'espana', group: 'temas', title: 'Tema 13 · Geología de España', short: 'Tema 13 · Geología de España',
+    src: 'Diapositivas del Tema 13 (2026-27)',
+    intro: R`La península Ibérica como <strong>microplaca</strong> entre Europa y África, sus dos grandes dominios (<strong>basamento hercínico</strong> y <strong>cadenas alpinas</strong>), los Pirineos, la cordillera <strong>Bética</strong> (la nuestra: Málaga), la Ibérica y otros relieves alpinos, las cuencas del <strong>Duero, Tajo, Ebro y Guadalquivir</strong> y el volcanismo reciente, con las <strong>Canarias</strong>.`,
+    sheet: R`
+# La península en las placas
+- Fragmento de corteza **continental** casi rodeado de océano; varios ciclos orogénicos
+- **Microplaca o bloque Ibérico** entre las placas **Euroasiática** y **Africana**
+- Terremotos en dos bandas: **Pirineos** y **Bética** → marcan sus límites
+- Relieve actual: **orogenia alpina** (desde el Mesozoico hasta hoy)
+# Dos grandes dominios
+- **A) Basamento hercínico** (Macizo **Ibérico** o **Hespérico**, mitad W): rocas **metamórficas y plutónicas** de una cordillera **paleozoica** (orogenia **hercínica** o varisca) erosionada
+- **B) Cadenas alpinas**: rocas **sedimentarias mesozoicas y cenozoicas** deformadas en la orogenia **alpina**
+- Además: recubrimientos **cuaternarios** · **Canarias**: volcánicas (desde hace 30 Ma, activo)
+# Macizo Ibérico
+- Restos de la **cadena hercínica**, que iba de Norteamérica a Europa sin Atlántico (hoy fragmentada)
+- Zonas: **Cantábrica**, **Asturoccidental-Leonesa**, **Centro-Ibérica**, **Ossa-Morena**, **Surportuguesa** (franja pirítica)
+- Rocas sobre todo paleozoicas; en lo más profundo, **precámbricas** (otra cadena anterior)
+# De lo hercínico a lo alpino
+1. Finales del **Paleozoico**: erosión de la cadena; cuencas continentales
+2. Inicio del **Mesozoico**: bloque arrasado (peniplanizado); **fracturación tardihercínica** (Pangea)
+3. **Mesozoico**: las fallas suben y bajan bloques → transgresiones y regresiones; sedimentos marinos
+4. Finales del **Mesozoico**-Cenozoico: **Europa y África se acercan** → cordilleras alpinas
+# Pirineos
+- Basamento hercínico + series **mesozoicas** + depósitos **terciarios** sinorogénicos
+- Orógeno de **colisión**: la microplaca Ibérica **subduce ligeramente** bajo la **europea**
+- Mantos de corrimiento apilados · **doble vergencia** · zonas **norpirenaica**, **axial** y **surpirenaica**
+# Cordillera Bética
+- Interacción (finales del Terciario) de **Iberia** (N), **África** (S) y la microplaca de **Alborán** (E), que se mueve **hacia el W**
+- De Gibraltar a **Baleares**; sigue en el **Rif** (Marruecos)
+- **A)** Orla de sedimentos **neógenos** poco deformados (cuenca del Guadalquivir)
+- **B) Zonas Externas**: mesozoico-cenozoico sobre basamento hespérico: **Prebético** (plataforma somera; fallas y cabalgamientos) y **Subbético-Penibético** (marino profundo; muy deformado hacia el NW)
+- **C) Flysch del Campo de Gibraltar**: turbiditas Cretácico-Paleógeno (W)
+- **D) Zonas Internas** (metamórficas): **Maláguide**, **Alpujárride** (peridotitas de **Ronda**; sierra de Mijas) y **Nevado-Filábride** (Sierra Nevada)
+# Cordillera Ibérica y otros relieves
+- **Intraplaca**: esfuerzos transmitidos desde los bordes; desde el **Oligoceno** (≈ 40 Ma) se reactivan fallas del zócalo (direccionales, inversas, cabalgamientos) que pliegan la cobertera
+- Después, distensión: **surco de Valencia** y cuencas de Almazán y Teruel
+- **Otros relieves** sobre el basamento (fallas inversas de gran ángulo, bloques levantados): Sierra Morena, Montes de Toledo, **Sistema Central**, Cantábrica, Costero Catalana, sierras gallegas
+# Cuencas terciarias
+| Tipo | Cuencas |
+|---|---|
+| **Intracratónicas** (entre relieves intraplaca, endorreicas) | **Duero, Tajo** |
+| **De antepaís** (delante de cordilleras de borde) | **Ebro** (Pirineos), **Guadalquivir** (Béticas) |
+- **Guadalquivir**: ENE-WSW, abierta al Atlántico · **neógeno marino** (500 m E → 1200 m W) · aportes del Macizo (N) y **olistostromas** del Subbético (S) · fue conexión **Atlántico-Mediterráneo** hasta el Mioceno superior (**crisis Messiniense**)
+# Volcanismo reciente (intraplaca)
+- **Olot** (Girona): fallas alpinas; basaltos **plio-cuaternarios**
+- **Campo de Calatrava**: distensión (¿punto caliente?); basaltos
+- **Cabo de Gata** (Almería): el mayor; **andesitas** y piroclastos, **Mioceno**, submarino; ligado a un borde convergente (Alborán) → la excepción
+# Canarias
+- Actividad de los últimos **30 Ma**; edificios desde > 3000 m de profundidad
+- **Complejo basal** (submarino) → **series basálticas antiguas** (subaéreas, Mioceno) → **series modernas** (basaltos en Lanzarote, Fuerteventura, Hierro, Gomera; **traquitas y fonolitas** en Gran Canaria y Tenerife; activo)
+- Origen discutido: **bloques levantados** (compresión África-Atlántico) · **punto caliente** · modelo **unificador** · reciente: convección junto al **cratón africano**
+`,
+    theory: [
+      { t: 'La península Ibérica en las placas', h: R`
+<p>La península Ibérica es un fragmento de <strong>corteza continental</strong> casi rodeado de áreas oceánicas, que ha pasado por varios ciclos de formación y destrucción de montañas (orogénesis).</p>
+<p>Los epicentros de los terremotos de las últimas décadas se concentran en dos bandas: los <strong>Pirineos</strong> y una amplia zona de la <strong>cordillera Bética</strong>. La distribución de sismos y cordilleras marca los límites de la pequeña placa o <strong>bloque Ibérico</strong>, entre las placas <strong>Euroasiática</strong> y <strong>Africana</strong>. Esta microplaca se mueve y deforma de forma compleja por lo que le transmiten las placas grandes.</p>
+<p>El relieve actual es resultado de levantamientos, hundimientos y formación y destrucción de montañas que empezaron a principios del <strong>Mesozoico</strong> y siguen hoy: la <strong>orogenia alpina</strong>.</p>` },
+      { t: 'Las grandes unidades geológicas', h: R`
+<div class="tw"><table class="t"><thead><tr><th>Dominio</th><th>Rocas</th><th>Orogenia</th><th>Dónde</th></tr></thead><tbody>
+<tr><td><strong>A) Basamento hercínico</strong> (Macizo Ibérico o Hespérico)</td><td>Metamórficas y plutónicas (también sedimentarias y algo de volcánicas)</td><td><strong>Hercínica</strong> (varisca), era Primaria o Paleozoico; después erosionada</td><td>Mitad <strong>occidental</strong> y algunos puntos dentro de las cadenas alpinas</td></tr>
+<tr><td><strong>B) Cadenas alpinas</strong> y su cobertera</td><td>Sedimentarias de la era <strong>Secundaria</strong> (Mesozoico) y <strong>Cenozoico</strong></td><td><strong>Alpina</strong></td><td>Pirineos, Béticas, Ibérica, Costero Catalana, orlas costeras</td></tr>
+<tr><td>Recubrimientos</td><td>Sedimentarias <strong>cuaternarias</strong></td><td>—</td><td>Muchos lugares</td></tr>
+<tr><td><strong>Canarias</strong></td><td>Volcánicas recientes</td><td>— (actividad desde hace 30 Ma, sigue)</td><td>Atlántico</td></tr>
+</tbody></table></div>
+<p>En los <strong>bordes</strong> del bloque Ibérico, donde converge con otras placas, se formaron dos grandes cordilleras alpinas: la <strong>Bética</strong> y los <strong>Pirineos</strong>, parte del cinturón alpino que va del estrecho de Gibraltar al Himalaya. Las fuerzas transmitidas hacia el <strong>interior</strong> crearon la cordillera <strong>Ibérica</strong> y los relieves alpinos del Macizo Hespérico, y también zonas hundidas que se rellenaron de sedimentos: las cuencas del <strong>Duero, Tajo, Ebro y Guadalquivir</strong>.</p>
+<div class="mnemo"><p>España en dos colores: a la izquierda (W) lo <strong>viejo y duro</strong> (granitos, pizarras, gneises: Galicia, Extremadura, Sistema Central); a la derecha y en los bordes lo <strong>joven y sedimentario</strong> (calizas, margas: Béticas, Pirineos, Ibérica), con las cuencas rellenas en medio.</p></div>` },
+      { t: 'Basamento hercínico: el Macizo Ibérico', h: R`
+<p>En la mitad occidental aflora un conjunto de rocas sobre todo <strong>metamórficas y plutónicas</strong> que en la era Primaria formaron una gran cordillera, la <strong>cadena Hercínica</strong>, que se extendía entre Norteamérica y Europa (de Alemania al este de Norteamérica) cuando aún no existía el océano Atlántico. Hoy está desmembrada en fragmentos en España, Portugal, Inglaterra, Francia, centro de Europa, norte de África y Norteamérica.</p>
+<p>La mayoría de sus rocas son del <strong>Paleozoico</strong>, pero en las zonas más internas y profundas hay rocas <strong>precámbricas</strong>, quizá restos de una cadena aún más antigua.</p>
+<p><strong>Zonas</strong> (de N a S): <strong>Cantábrica</strong> (cabalgamientos hercínicos plegados, muy deformados), <strong>Asturoccidental-Leonesa</strong>, <strong>Centro-Ibérica</strong> (la más extensa; complejos catazonales como Cabo Ortegal y Órdenes, «Ollo de Sapo», batolito de los Pedroches), <strong>Ossa-Morena</strong> y <strong>Surportuguesa</strong> (con la <strong>franja pirítica</strong>, Riotinto).</p>
+<h3>Del desmantelamiento hercínico a las cordilleras alpinas</h3>
+<ol>
+<li>A finales del <strong>Paleozoico</strong> empieza la erosión de la cadena; los sedimentos se acumulan en cuencas continentales pequeñas y profundas. La erosión la arrasa y nivela y deja aflorar sus zonas profundas.</li>
+<li>A comienzos del <strong>Mesozoico</strong> el bloque Ibérico está casi <strong>peniplanizado</strong> y se rompe en bloques por grandes fallas: la <strong>fracturación tardihercínica</strong>, por los movimientos laterales de los bloques de <strong>Pangea</strong>.</li>
+<li>Durante el <strong>Mesozoico</strong> esas fallas suben y bajan bloques: transgresiones y regresiones marinas con grandes espesores de sedimentos marinos.</li>
+<li>A finales del <strong>Mesozoico</strong>, al acercarse las placas <strong>Euroasiática y Africana</strong>, empiezan a formarse las cordilleras alpinas.</li>
+</ol>` },
+      { t: 'Cordilleras alpinas: Pirineos', h: R`
+<p>En su estructura entran el <strong>basamento hercínico</strong>, series sedimentarias <strong>mesozoicas</strong> y depósitos <strong>terciarios sinorogénicos</strong>.</p>
+<ul>
+<li>Origen: <strong>acortamiento cortical</strong> por la interacción de la placa Ibérico-Africana con la <strong>Euroasiática</strong>. Es un <strong>orógeno de colisión</strong> en el que la microplaca Ibérica <strong>subduce ligeramente bajo la placa europea</strong>.</li>
+<li>A la vez se apilan y desplazan <strong>mantos de corrimiento</strong> que forman las distintas zonas.</li>
+<li>Unidades: <strong>zona norpirenaica</strong>, <strong>zona axial</strong> (zócalo hercínico) y <strong>zona surpirenaica</strong>, con frentes de cabalgamiento a cada lado: la cadena tiene <strong>doble vergencia</strong> (hacia el N en Francia y hacia el S en España), con zonas del antepaís plegadas. La <strong>falla norpirenaica</strong> marca la sutura.</li>
+</ul>` },
+      { t: 'Cordilleras alpinas: la cordillera Bética', h: R`
+<p>Resultado de la interacción, a finales del Terciario, de <strong>tres placas</strong>: la microplaca <strong>Ibérica</strong> al norte, la placa <strong>Africana</strong> al sur y la microplaca de <strong>Alborán</strong> (Meso-Mediterránea) al este. El desplazamiento del dominio de Alborán <strong>de este a oeste</strong> empuja y apila las unidades externas hacia el <strong>NW</strong> en España y hacia el <strong>SW</strong> en el norte de África. Ese movimiento es complejo: compresión en el frente y extensión hacia el interior.</p>
+<p>Se extiende del estrecho de <strong>Gibraltar</strong> a las <strong>Baleares</strong> y continúa en África por el norte de Marruecos (<strong>Rif</strong>): forma el arco <strong>Bético-Rifeño</strong>, parte del orógeno alpino perimediterráneo.</p>
+<figure class="fig"><svg class="wide" viewBox="0 0 680 150" role="img" aria-label="Corte NNW-SSE de la cordillera Bética: de norte a sur, cuenca del Guadalquivir, Prebético, unidades intermedias, Subbético y flysch del Campo de Gibraltar en las Zonas Externas sobre la placa Ibérica; después las Zonas Internas: Nevado-Filábride, Alpujárride y Maláguide sobre la placa de Alborán">
+<g stroke="currentColor" stroke-width="1">
+<rect x="10" y="40" width="80" height="40" class="flsurf2"/>
+<rect x="90" y="40" width="80" height="40" class="fl1" opacity=".35"/>
+<rect x="170" y="40" width="130" height="40" class="fl1" opacity=".6"/>
+<rect x="300" y="40" width="70" height="40" class="fl2" opacity=".45"/>
+<rect x="370" y="40" width="100" height="40" class="fl3" opacity=".45"/>
+<rect x="470" y="40" width="100" height="40" class="fl3" opacity=".65"/>
+<rect x="570" y="40" width="100" height="40" class="fl3" opacity=".9"/>
+</g>
+<g font-size="12" fill="currentColor" text-anchor="middle">
+<text x="50" y="64">Guadalquivir</text><text x="130" y="64">Prebético</text><text x="235" y="64">Subbético</text><text x="335" y="58">Flysch</text><text x="335" y="72">C. Gibraltar</text>
+<text x="420" y="58">Nevado-</text><text x="420" y="72">Filábride</text><text x="520" y="64">Alpujárride</text><text x="620" y="64">Maláguide</text>
+<text x="190" y="25" font-weight="700">ZONAS EXTERNAS (placa Ibérica)</text><text x="520" y="25" font-weight="700">ZONAS INTERNAS (Alborán)</text>
+<text x="20" y="105" text-anchor="start">NNW</text><text x="665" y="105" text-anchor="end">SSE</text>
+<text x="340" y="105">sedimentario, poco o nada metamórfico ← · → metamórfico</text>
+</g>
+</svg><figcaption>Esquema simplificado (de norte a sur) de las unidades béticas. En el corte real los mantos se superponen hacia el NNW.</figcaption></figure>
+<div class="tw"><table class="t"><thead><tr><th>Unidad</th><th>Qué es</th></tr></thead><tbody>
+<tr><td><strong>A) Orla neógena</strong></td><td>Sedimentos <strong>neógenos</strong> poco o nada deformados de las cuencas que rodean la cadena (cuenca del <strong>Guadalquivir</strong>)</td></tr>
+<tr><td><strong>B) Zonas Externas</strong></td><td>Orla de sedimentos <strong>mesozoicos y cenozoicos</strong> sobre un zócalo metamórfico del Macizo Hespérico:<br>· <strong>Prebético</strong>: depósitos de <strong>plataforma continental somera</strong>, con fallas y cabalgamientos.<br>· <strong>Subbético-Penibético</strong>: depósitos marinos <strong>más profundos</strong>, muy deformados con cabalgamientos y pliegues apilados del SE hacia el NW (dolomías y calizas jurásicas de la sierra de María, Almería).</td></tr>
+<tr><td><strong>C) Flysch del Campo de Gibraltar</strong></td><td>La parte más <strong>occidental</strong>: depósitos <strong>turbidíticos</strong> tipo flysch del Cretácico-Paleógeno (flysch margo-areniscoso-micáceo de Algeciras)</td></tr>
+<tr><td><strong>D) Zonas Internas</strong></td><td>Rocas <strong>metamórficas</strong> premesozoicas y mesozoicas con distinto grado: <strong>Maláguide</strong>, <strong>Alpujárride</strong> (con las rocas ultrabásicas: <strong>peridotitas de Ronda</strong>; sierra de Mijas) y <strong>Nevado-Filábride</strong> (Sierra Nevada)</td></tr>
+</tbody></table></div>
+<div class="mnemo"><p>Zonas Internas de abajo arriba: <strong>N-A-M</strong> → <strong>N</strong>evado-Filábride, <strong>A</strong>lpujárride, <strong>M</strong>aláguide («<strong>NAM</strong>, ñam, me como Málaga»). Externas de N a S: <strong>Pre</strong>bético (el de <strong>pre</strong>-, más cerca del continente, somero) y <strong>Sub</strong>bético (más profundo).</p></div>` },
+      { t: 'Cordillera Ibérica y otros relieves alpinos', h: R`
+<p>La <strong>cordillera Ibérica</strong> no está en un borde de placa: se forma por los esfuerzos <strong>transmitidos hacia el interior</strong> desde los bordes (cordillera <strong>intraplaca</strong>). Esos esfuerzos rompen el basamento (fallas) y estas deforman y pliegan la cobertera sedimentaria.</p>
+<ul>
+<li>Desde el <strong>Oligoceno</strong> (≈ 40 Ma) se reactivan las antiguas fallas del zócalo hercínico como fallas direccionales, inversas y cabalgamientos.</li>
+<li>Una etapa <strong>distensiva</strong> posterior abre el <strong>surco de Valencia</strong> y depresiones rellenas de Terciario (cuencas de Almazán y Teruel).</li>
+</ul>
+<p><strong>Otros relieves alpinos</strong> sobre el basamento hercínico, también por esfuerzos transmitidos al interior: <strong>Sierra Morena</strong>, <strong>Montes de Toledo</strong>, <strong>Sistema Central</strong>, <strong>cordillera Cantábrica</strong>, <strong>Costero Catalana</strong> y sierras de Galicia. Se formaron por <strong>reactivación de fallas antiguas</strong> (inversas de gran ángulo o direccionales) que levantaron grandes bloques (como horst). Entre ellos quedaron zonas hundidas que se rellenaron con lo erosionado: las cuencas terciarias <strong>endorreicas</strong> del <strong>Duero y el Tajo</strong>.</p>` },
+      { t: 'Las grandes cuencas', h: R`
+<p>Durante el Terciario la microplaca Ibérica se deformó mucho por su desplazamiento hacia el este (apertura del Atlántico) y su posición entre Europa y África (convergencia N-S). Se formaron cuencas sedimentarias:</p>
+<div class="tw"><table class="t"><thead><tr><th>Tipo</th><th>Cuencas</th><th>Origen</th></tr></thead><tbody>
+<tr><td><strong>Intracratónicas</strong></td><td><strong>Duero, Tajo</strong></td><td>Asociadas a los relieves alpinos <strong>intraplaca</strong>; endorreicas</td></tr>
+<tr><td><strong>De antepaís</strong></td><td><strong>Ebro</strong> (Pirineos), <strong>Guadalquivir</strong> (Béticas)</td><td>Delante de las cordilleras de los <strong>bordes</strong> de la microplaca</td></tr>
+<tr><td>Extensionales</td><td>Surco de Valencia y cuencas asociadas</td><td>Extensión del surco de Valencia</td></tr>
+</tbody></table></div>
+<h3>Cuenca del Guadalquivir</h3>
+<ul>
+<li>En el sur, a lo largo del flanco norte de las Béticas; alargada <strong>ENE-WSW</strong> y <strong>abierta al mar</strong> por el oeste.</li>
+<li>Rellena de sedimentos <strong>neógenos marinos</strong> (Mioceno-Plioceno) y cuaternarios en su parte baja; la sedimentación sigue hoy bajo el mar en el golfo de Cádiz.</li>
+<li>Separa el antepaís emergido (Macizo Hespérico) de las Béticas, y se desarrolló <strong>a la vez</strong> que la cordillera.</li>
+<li>Espesor de sedimentos: unos <strong>500 m</strong> en el este y <strong>1200 m</strong> en el oeste.</li>
+<li>Relleno: aportes detríticos del <strong>Macizo Hespérico</strong> (norte) y de los mantos béticos (sur): <strong>olistostromas</strong> de deslizamientos del Subbético.</li>
+<li>Durante casi todo el Neógeno fue la <strong>conexión marina entre el Atlántico y el Mediterráneo</strong> (estrecho del Guadalquivir); se cerró en el <strong>Mioceno superior</strong>, probablemente en relación con la <strong>crisis Messiniense</strong>.</li>
+</ul>` },
+      { t: 'Volcanismo reciente y Canarias', h: R`
+<p>El volcanismo reciente de la península y de Canarias <strong>no está ligado a bordes de placa</strong> (salvo quizá el cabo de Gata): es volcanismo <strong>intraplaca</strong>.</p>
+<div class="tw"><table class="t"><thead><tr><th>Zona</th><th>Rocas y edad</th><th>Origen</th></tr></thead><tbody>
+<tr><td><strong>Olot</strong> (Girona)</td><td>Grandes masas de <strong>basaltos</strong>; máximo en el <strong>Plio-Cuaternario</strong></td><td>Fallas de la orogenia alpina que formó los Pirineos</td></tr>
+<tr><td><strong>Campo de Calatrava</strong> (Ciudad Real)</td><td>Sobre todo <strong>basaltos</strong></td><td>Distensión de las cuencas miocenas, reactivada en el Plio-Cuaternario; se ha propuesto un punto caliente</td></tr>
+<tr><td><strong>Cabo de Gata</strong> (Almería)</td><td>La zona volcánica más amplia: <strong>andesitas</strong> y muchos piroclastos; <strong>Mioceno</strong>, en medio subacuático</td><td>Evolución del Mediterráneo occidental; posiblemente un <strong>borde convergente</strong> (placa de Alborán)</td></tr>
+</tbody></table></div>
+<div class="ojo"><p>Andesitas = magma de zona de subducción (Tema 5): por eso el cabo de Gata es la excepción al volcanismo intraplaca.</p></div>
+<h3>Islas Canarias</h3>
+<p>Área volcánica con actividad en los últimos <strong>30 Ma</strong>. Las islas arrancan del fondo oceánico a más de <strong>3000 m</strong> de profundidad: hay mucho volumen volcánico bajo el agua. Tres grandes conjuntos de rocas:</p>
+<ol>
+<li><strong>Complejo basal:</strong> el primer periodo ígneo (rocas volcánicas <strong>submarinas</strong>); es la base sobre la que se construyen las islas.</li>
+<li><strong>Series basálticas antiguas:</strong> tras emerger las islas, actividad <strong>subaérea</strong>: coladas de basalto con piroclastos; grandes edificios en el <strong>Mioceno medio</strong>.</li>
+<li><strong>Series volcánicas modernas:</strong> erupciones de tipo central, con rocas distintas según la isla: en <strong>Lanzarote, Fuerteventura, Hierro y Gomera</strong> las emisiones cuaternarias son solo <strong>basálticas</strong>; en <strong>Gran Canaria y Tenerife</strong> hay más variedad, con <strong>traquitas y fonolitas</strong> (Teide). <strong>Sigue activo.</strong></li>
+</ol>
+<h3>¿Cómo se formaron?</h3>
+<p>Su origen no está resuelto (uno de los archipiélagos oceánicos más complejos):</p>
+<ul>
+<li><strong>Modelo tectónico</strong> (el más aceptado históricamente): <strong>levantamiento de bloques</strong> del fondo oceánico por la compresión entre África y la expansión atlántica; la descompresión de esos levantamientos generaría magmas bajo cada isla.</li>
+<li><strong>Modelo térmico:</strong> un <strong>punto caliente</strong> (complejo).</li>
+<li><strong>Modelo unificador</strong> (Anguita y Hernán, 2000): aspectos tectónicos más una anomalía térmica residual.</li>
+<li><strong>Hipótesis reciente:</strong> la convección del manto interactúa con una litosfera heterogénea: el borde del <strong>cratón africano</strong> «frío» junto a la litosfera «caliente» bajo Canarias modifica el ascenso del magma (anomalías de onda S a 150 km).</li>
+</ul>` },
+    ],
+    map: { t: 'Geología de España', c: [
+      { t: 'Microplaca Ibérica', c: [{ t: 'Entre Euroasiática y Africana' }, { t: 'Sismos: Pirineos y Béticas' }] },
+      { t: 'Basamento hercínico', c: [{ t: 'Macizo Ibérico (W)' }, { t: 'Metamórficas y plutónicas, Paleozoico' }, { t: 'Fracturación tardihercínica' }] },
+      { t: 'Cadenas alpinas', c: [{ t: 'Pirineos: colisión, doble vergencia' }, { t: 'Béticas: Externas, Flysch, Internas' }, { t: 'Ibérica: intraplaca' }, { t: 'Sistema Central, Sierra Morena…' }] },
+      { t: 'Cuencas', c: [{ t: 'Intracratónicas: Duero, Tajo' }, { t: 'Antepaís: Ebro, Guadalquivir' }] },
+      { t: 'Volcanismo', c: [{ t: 'Olot, Calatrava: basaltos' }, { t: 'Cabo de Gata: andesitas' }, { t: 'Canarias: 30 Ma, activo' }] },
+    ] },
+    cards: [
+      { f: '¿Qué marca los límites de la microplaca Ibérica?', b: 'La distribución de terremotos y cordilleras: Pirineos y cordillera Bética.' },
+      { f: 'Los dos grandes dominios geológicos de la península', b: 'A) Basamento hercínico (metamórficas y plutónicas, Paleozoico). B) Rocas sedimentarias mesozoicas y cenozoicas deformadas en la orogenia alpina.' },
+      { f: 'Macizo Ibérico o Hespérico', b: 'Basamento de la mitad occidental: restos de la cadena hercínica paleozoica, que iba de Norteamérica a Europa antes del Atlántico.' },
+      { f: 'Zonas del Macizo Ibérico', b: 'Cantábrica, Asturoccidental-Leonesa, Centro-Ibérica, Ossa-Morena y Surportuguesa (franja pirítica).' },
+      { f: 'Fracturación tardihercínica', b: 'Gran fracturación del bloque Ibérico arrasado a comienzos del Mesozoico, por los movimientos de los bloques de Pangea.' },
+      { f: 'Origen de los Pirineos', b: 'Colisión: la microplaca Ibérica subduce ligeramente bajo la europea; apilamiento de mantos y doble vergencia.' },
+      { f: 'Placas que forman la cordillera Bética', b: 'Ibérica (N), Africana (S) y microplaca de Alborán (E), que se desplaza hacia el oeste.' },
+      { f: 'Prebético y Subbético', b: 'Zonas Externas béticas. Prebético: plataforma somera, fallas y cabalgamientos. Subbético: marino más profundo, muy deformado hacia el NW.' },
+      { f: 'Flysch del Campo de Gibraltar', b: 'Parte más occidental de la Bética: turbiditas del Cretácico-Paleógeno.' },
+      { f: 'Zonas Internas béticas', b: 'Metamórficas: Nevado-Filábride (Sierra Nevada), Alpujárride (peridotitas de Ronda) y Maláguide.', m: '«NAM»' },
+      { f: '¿Dónde están las peridotitas de Ronda?', b: 'En el complejo Alpujárride de las Zonas Internas béticas.' },
+      { f: 'Cordillera Ibérica', b: 'Cordillera intraplaca: esfuerzos transmitidos desde los bordes reactivan desde el Oligoceno las fallas del zócalo y pliegan la cobertera.' },
+      { f: 'Origen del Sistema Central y Sierra Morena', b: 'Reactivación alpina de fallas antiguas (inversas de gran ángulo o direccionales) que levantaron bloques del basamento hercínico.' },
+      { f: 'Cuencas intracratónicas y de antepaís', b: 'Intracratónicas (relieves intraplaca): Duero y Tajo. De antepaís (delante de cordilleras de borde): Ebro y Guadalquivir.' },
+      { f: 'Cuenca del Guadalquivir', b: 'Antepaís de las Béticas, rellena de Neógeno marino; conectó Atlántico y Mediterráneo hasta el Mioceno superior (crisis Messiniense).' },
+      { f: 'Olistostromas del Guadalquivir', b: 'Masas deslizadas desde los mantos del Subbético hacia la cuenca.' },
+      { f: 'Volcanismo de Olot y Campo de Calatrava', b: 'Intraplaca, basáltico. Olot: fallas alpinas (Plio-Cuaternario). Calatrava: distensión (¿punto caliente?).' },
+      { f: 'Volcanismo del cabo de Gata', b: 'El más amplio de la península: andesitas y piroclastos del Mioceno, submarino; ligado a un borde convergente (Alborán).' },
+      { f: 'Los tres conjuntos de rocas de Canarias', b: 'Complejo basal (submarino) → series basálticas antiguas (subaéreas, Mioceno) → series volcánicas modernas (activas).' },
+      { f: 'Islas canarias con traquitas y fonolitas', b: 'Gran Canaria y Tenerife. En Lanzarote, Fuerteventura, Hierro y Gomera, las emisiones cuaternarias son basálticas.' },
+      { f: 'Modelos del origen de Canarias', b: 'Tectónico (bloques levantados), punto caliente, unificador (Anguita y Hernán, 2000) y convección junto al cratón africano.' },
+    ],
+    quiz: [
+      { q: 'El Macizo Ibérico está formado sobre todo por rocas…', o: ['sedimentarias mesozoicas', 'metamórficas y plutónicas paleozoicas', 'volcánicas recientes', 'evaporitas'], a: 1 },
+      { q: 'La orogenia que formó el Macizo Ibérico es la…', o: ['alpina', 'hercínica (varisca)', 'caledoniana', 'cadomiense'], a: 1 },
+      { q: 'Los Pirineos son un orógeno de colisión en el que…', o: ['Europa subduce bajo Iberia', 'Iberia subduce ligeramente bajo Europa', 'no hay subducción ni colisión', 'África subduce bajo Iberia'], a: 1 },
+      { q: 'La microplaca de Alborán se desplaza hacia el…', o: ['norte', 'este', 'oeste', 'sur'], a: 2 },
+      { q: 'Sierra Nevada pertenece al complejo…', o: ['Maláguide', 'Alpujárride', 'Nevado-Filábride', 'Prebético'], a: 2 },
+      { q: 'Las peridotitas de Ronda están en el…', o: ['Alpujárride', 'Subbético', 'Flysch del Campo de Gibraltar', 'Macizo Ibérico'], a: 0 },
+      { q: 'El Prebético se formó en…', o: ['aguas marinas profundas', 'una plataforma continental somera', 'un medio volcánico', 'un lago'], a: 1 },
+      { q: 'La cordillera Ibérica es una cadena…', o: ['de borde de placa', 'intraplaca', 'volcánica', 'hercínica sin deformar'], a: 1 },
+      { q: 'Las cuencas del Duero y del Tajo son…', o: ['de antepaís', 'intracratónicas', 'oceánicas', 'de rift trasarco'], a: 1 },
+      { q: 'La cuenca del Guadalquivir es…', o: ['intracratónica y endorreica', 'una cuenca de antepaís de las Béticas', 'parte del Macizo Ibérico', 'una cuenca volcánica'], a: 1 },
+      { q: 'El volcanismo del cabo de Gata es sobre todo…', o: ['basáltico', 'andesítico', 'fonolítico', 'riolítico'], a: 1 },
+      { q: '¿En qué islas hay traquitas y fonolitas?', o: ['Lanzarote y Fuerteventura', 'Gran Canaria y Tenerife', 'Hierro y Gomera', 'Solo en La Palma'], a: 1 },
+    ],
+    order: [{ t: 'Historia geológica de la península', i: ['Orogenia hercínica (Paleozoico): cadena de montañas', 'Erosión y arrasamiento de la cadena (finales del Paleozoico)', 'Fracturación tardihercínica (inicio del Mesozoico)', 'Sedimentación marina con transgresiones y regresiones (Mesozoico)', 'Orogenia alpina: Pirineos, Béticas, Ibérica (finales del Mesozoico-Cenozoico)', 'Relleno de las cuencas terciarias y volcanismo reciente'] }],
+    match: [
+      { t: 'Unidad y qué es', p: [['Macizo Ibérico', 'Basamento hercínico'], ['Subbético', 'Zona Externa bética profunda'], ['Alpujárride', 'Zona Interna con peridotitas'], ['Cuenca del Ebro', 'Antepaís de los Pirineos'], ['Cabo de Gata', 'Andesitas miocenas']] },
+    ],
+    ex: [
+      { id: 'e1', set: 'Problemas', n: '1', t: 'Un viaje de Salamanca a Málaga', lvl: 2,
+        q: R`Viajas de Salamanca a Málaga pasando por Madrid y Jaén. Indica en orden qué grandes unidades geológicas cruzas y qué rocas esperas en cada una.`,
+        hint: 'Macizo Ibérico → cuencas → Sistema Central → … → Béticas externas e internas.',
+        s: ['<strong>Salamanca:</strong> Macizo Ibérico (zona Centro-Ibérica): granitos, pizarras y gneises paleozoicos, con cobertera terciaria de la <strong>cuenca del Duero</strong> (intracratónica).', '<strong>Sistema Central</strong>: relieve alpino sobre el basamento hercínico, bloque levantado por fallas inversas: granitos y gneises.', '<strong>Madrid</strong>: <strong>cuenca del Tajo</strong> (intracratónica): sedimentos terciarios continentales (arcosas, arcillas, yesos).', '<strong>Montes de Toledo y Sierra Morena</strong>: de nuevo el Macizo Ibérico (pizarras, cuarcitas, granitos como el batolito de los Pedroches).', '<strong>Valle del Guadalquivir</strong> (Jaén): cuenca de antepaís con Neógeno marino y olistostromas.', '<strong>Zonas Externas béticas</strong>: calizas y margas mesozoicas y cenozoicas del Prebético y Subbético, muy plegadas y cabalgadas.', '<strong>Málaga:</strong> <strong>Zonas Internas</strong>: rocas metamórficas Maláguides y Alpujárrides (sierra de Mijas; peridotitas en la serranía de Ronda), y cuencas neógenas costeras.'],
+        a: 'Macizo Ibérico/Duero → Sistema Central → Tajo → Sierra Morena → Guadalquivir → Béticas externas → Béticas internas.' },
+    ],
+    prac: ['vfT13', 'espanaGen'],
+    links: [],
+  });
+
+  /* ===================================================================== */
   /*  GENERADORES DE PREGUNTAS (pestaña Práctica)                           */
   /* ===================================================================== */
   const distinct = arr => arr.filter((x, i) => arr.indexOf(x) === i);
@@ -2821,6 +3847,140 @@ ${W('qap', 'qap')}
     ['La coesita puede formarse por impacto de meteoritos.', true, 'También en subducciones de ultra alta presión.'],
     ['Las serpentinitas de Ronda proceden de peridotitas.', true, 'Por hidratación (retrogradación).'],
   ], 'Verdadero o falso · Tema 8');
+
+  G.vfT9 = mkVF([
+    ['La presión litostática reduce el volumen de la roca pero no cambia su forma.', true, 'Es un esfuerzo no dirigido: igual en todas direcciones.'],
+    ['La cizalla está formada por fuerzas alineadas y divergentes.', false, 'Eso es la tensión; la cizalla son fuerzas no alineadas que producen deslizamiento lateral.'],
+    ['La deformación elástica es permanente.', false, 'La roca recupera su forma al cesar el esfuerzo; la permanente es la plástica.'],
+    ['La mayoría de las rocas de la superficie son frágiles.', true, 'Con T y presión de confinamiento bajas se rompen.'],
+    ['El agua en los poros favorece la deformación dúctil.', true, 'Lubrica y reduce la resistencia de la roca.'],
+    ['Un granito seco tiende a plegarse con facilidad.', false, 'Las rocas cristalinas de enlaces fuertes tienden a fracturarse.'],
+    ['Esfuerzos pequeños mantenidos mucho tiempo pueden deformar plásticamente una roca.', true, 'El tiempo es uno de los cinco factores.'],
+    ['El buzamiento indica el ángulo de inclinación y hacia dónde se inclina la capa.', true, 'Ej.: 30° hacia el E.'],
+    ['La dirección de una capa se mide respecto a la vertical.', false, 'Se mide respecto al norte, sobre una horizontal de la capa.'],
+  ], 'Verdadero o falso · Tema 9');
+  G.vfT10 = mkVF([
+    ['En el núcleo de un sinclinal están los materiales más antiguos.', false, 'Están los más modernos; los antiguos, en el anticlinal.'],
+    ['La vergencia es el ángulo entre el plano axial y la vertical.', true, 'De 0° (recto) a 90° (recumbente).'],
+    ['La inmersión es el ángulo entre el eje del pliegue y la horizontal.', true, 'El eje es la intersección del plano axial con una capa.'],
+    ['Los pliegues concéntricos mantienen el espesor de las capas.', true, 'Por eso se llaman isopacos; se amortiguan en profundidad.'],
+    ['Los pliegues similares se forman por flexión.', false, 'Se forman por cizalla; engrosan en la charnela y adelgazan en los flancos.'],
+    ['En la flexión de una capa frágil, en el arco externo aparecen fallas normales.', true, 'El arco externo está a tensión.'],
+    ['Un domo tiene los estratos más antiguos en el centro.', true, 'Es como un anticlinal redondo; la cubeta, al revés.'],
+    ['En el relieve invertido, el anticlinal forma la sierra.', false, 'En el invertido el anticlinal se vacía y queda como valle; en el directo forma la sierra.'],
+    ['Los diapiros se localizan bien con prospección gravimétrica.', true, 'La sal es menos densa y da una anomalía negativa.'],
+  ], 'Verdadero o falso · Tema 10');
+  G.vfT11 = mkVF([
+    ['Una diaclasa es una fractura con desplazamiento.', false, 'Sin desplazamiento; la que tiene desplazamiento es la falla.'],
+    ['En una falla normal el bloque de techo es el hundido.', true, 'Por tensión: la corteza se alarga.'],
+    ['Las fallas inversas alargan la corteza.', false, 'La acortan: se originan por compresión.'],
+    ['En una falla de desgarre no hay bloque hundido ni levantado.', true, 'El movimiento es horizontal, paralelo a la dirección del plano.'],
+    ['Un cabalgamiento es una falla inversa de plano de menos de 45°.', true, 'A menudo subhorizontal.'],
+    ['Un manto de corrimiento puede poner rocas antiguas sobre modernas.', true, 'Es una excepción al principio de superposición.'],
+    ['Las estrías del plano de falla indican la dirección del movimiento.', true, 'Son como arañazos.'],
+    ['La disyunción columnar es una diaclasa tectónica.', false, 'Es singenética: se forma al enfriarse la lava.'],
+    ['Un graben es un bloque levantado entre fallas.', false, 'Es un bloque hundido (fosa tectónica); el levantado es el horst.'],
+  ], 'Verdadero o falso · Tema 11');
+  G.vfT12 = mkVF([
+    ['La mayoría de las montañas se forman en bordes convergentes.', true, 'Según la tectónica de placas.'],
+    ['Los arcos insulares se forman por subducción bajo un continente.', false, 'Bajo litosfera oceánica; bajo un continente es el borde de tipo andino.'],
+    ['El agua liberada por la placa que subduce ayuda a fundir el manto.', true, 'Baja el punto de fusión: fusión parcial.'],
+    ['En una colisión continental un continente subduce entero bajo el otro.', false, 'La corteza continental es poco densa y no subduce; la subducción se detiene.'],
+    ['La sutura es la zona donde se sueldan dos continentes.', true, 'Caliente y débil: puede volver a romperse.'],
+    ['Las montañas de bloque de falla se forman por fallas inversas.', false, 'Por fallas normales en una corteza que se estira (horst y graben).'],
+    ['Según la isostasia, al erosionarse una cordillera la corteza asciende.', true, 'Se quita peso: ajuste isostático.'],
+    ['Las cordilleras tienen raíces de roca ligera bajo ellas.', true, 'Lo explicó Airy con la plomada del Himalaya.'],
+    ['Los Apalaches son un cinturón montañoso joven.', false, 'Son antiguos (Paleozoico) y están muy erosionados.'],
+  ], 'Verdadero o falso · Tema 12');
+  G.vfT13 = mkVF([
+    ['El Macizo Ibérico ocupa la mitad oriental de la península.', false, 'Ocupa la mitad occidental.'],
+    ['La cadena hercínica se formó en el Paleozoico.', true, 'Iba de Norteamérica a Europa antes del Atlántico.'],
+    ['En los Pirineos, Iberia subduce ligeramente bajo Europa.', true, 'Orógeno de colisión con doble vergencia.'],
+    ['La microplaca de Alborán se desplaza de oeste a este.', false, 'De este a oeste.'],
+    ['Las peridotitas de Ronda pertenecen al complejo Alpujárride.', true, 'Zonas Internas béticas.'],
+    ['El Prebético tiene depósitos marinos más profundos que el Subbético.', false, 'Al revés: el Prebético es de plataforma somera.'],
+    ['La cordillera Ibérica está en un borde de placa.', false, 'Es intraplaca: esfuerzos transmitidos desde los bordes.'],
+    ['Las cuencas del Duero y del Tajo son de antepaís.', false, 'Son intracratónicas; las de antepaís son Ebro y Guadalquivir.'],
+    ['La cuenca del Guadalquivir comunicó el Atlántico con el Mediterráneo.', true, 'Hasta el Mioceno superior (crisis Messiniense).'],
+    ['El volcanismo del cabo de Gata es sobre todo andesítico.', true, 'Por eso se relaciona con un borde convergente.'],
+    ['En Lanzarote abundan las fonolitas.', false, 'Sus emisiones cuaternarias son basálticas; traquitas y fonolitas, en Gran Canaria y Tenerife.'],
+  ], 'Verdadero o falso · Tema 13');
+
+  /* ---------- Tema 9: esfuerzo, deformación y comportamiento ---------- */
+  const ESF = [
+    ['Fuerzas alineadas que se separan; la roca se alarga', 'Tensión'],
+    ['Fuerzas alineadas que se acercan; la roca se acorta y engruesa', 'Compresión'],
+    ['Fuerzas no alineadas en sentidos opuestos; los bloques deslizan de lado', 'Cizalla'],
+    ['Peso de las capas de encima, igual en todas direcciones; baja el volumen', 'Presión litostática'],
+  ];
+  const COMP = [
+    ['Granito seco en superficie, esfuerzo rápido', 'Frágil: fallas y diaclasas'], ['Margas con agua a 10 km de profundidad, millones de años', 'Dúctil: pliegues'],
+    ['Halita cargada por sedimentos', 'Dúctil: asciende como diapiro'], ['Basalto frío golpeado por un terremoto', 'Frágil: fallas y diaclasas'],
+    ['Pizarra foliada a alta temperatura', 'Dúctil: pliegues'], ['Cuarcita en un afloramiento con poca presión de confinamiento', 'Frágil: fallas y diaclasas'],
+  ];
+  const nextEsf = bag(ESF), nextComp = bag(COMP);
+  G.esfuerzoGen = { t: 'Esfuerzos y comportamiento', d: 'Situación → tipo de esfuerzo, o → frágil o dúctil.', make() {
+    if (Math.random() < 0.5) { const [d, n] = nextEsf(); const k = mc(n, ESF.map(x => x[1])); return { q: d + ': ¿qué esfuerzo es?', kind: 'mc', o: k.o, a: k.a, s: [n + '.'] }; }
+    const [d, n] = nextComp(); const k = mc(n, ['Frágil: fallas y diaclasas', 'Dúctil: pliegues', 'Dúctil: asciende como diapiro']);
+    return { q: d + ': ¿cómo se deformará?', kind: 'mc', o: k.o, a: k.a, s: [n + '. Frágil: T y P bajas, roca cristalina seca, esfuerzo rápido. Dúctil: T y P altas, roca blanda o foliada, agua, esfuerzo lento.'] };
+  } };
+
+  /* ---------- Tema 10: tipo de pliegue ---------- */
+  const PLIE = [
+    ['Flancos que buzan hacia fuera y el Triásico en el núcleo, rodeado de Jurásico', 'Anticlinal'], ['Flancos que buzan hacia dentro y el Mioceno en el núcleo, rodeado de Cretácico', 'Sinclinal'],
+    ['Plano axial horizontal', 'Recumbente'], ['Plano axial vertical', 'Recto'], ['Ángulo entre flancos de unos 30°', 'Apretado'], ['Ángulo entre flancos de unos 120°', 'Abierto'],
+    ['Las capas mantienen su espesor y el pliegue se amortigua en profundidad', 'Concéntrico (isopaco)'], ['Las capas engrosan en la charnela y adelgazan en los flancos', 'Similar'],
+    ['Capas competentes con pliegues regulares y capas incompetentes con despegues', 'Disarmónico'], ['Afloramiento circular con las capas más antiguas en el centro', 'Domo'],
+    ['Afloramiento circular con las capas más modernas en el centro', 'Cubeta'], ['Columna de sal que sube y abomba las capas de encima', 'Diapiro'],
+  ];
+  const nextPlie = bag(PLIE);
+  G.plieGen = { t: '¿Qué pliegue es?', d: 'Descripción → tipo de pliegue.', make() {
+    const [d, n] = nextPlie(); const k = mc(n, PLIE.map(x => x[1]));
+    return { q: d + '. ¿Qué es?', kind: 'mc', o: k.o, a: k.a, s: [n + '.'] };
+  } };
+
+  /* ---------- Tema 11: tipo de falla ---------- */
+  const FALL = [
+    ['El bloque de techo ha bajado respecto al de muro', 'Normal'], ['El bloque de techo ha subido respecto al de muro; plano a 55°', 'Inversa'],
+    ['Los bloques se mueven en horizontal a lo largo de un plano vertical', 'Desgarre'], ['Falla inversa con plano a 20° que superpone rocas paleozoicas sobre cretácicas', 'Cabalgamiento'],
+    ['Falla producida por tensión que alarga la corteza', 'Normal'], ['Falla producida por compresión con plano de unos 50°', 'Inversa'],
+    ['Falla producida por cizalla, como las transformantes', 'Desgarre'], ['Grieta sin desplazamiento en un sistema ortogonal', 'Diaclasa'],
+    ['Columnas hexagonales en una colada de basalto', 'Diaclasa'], ['Bloque levantado entre dos fallas normales', 'Horst'], ['Bloque hundido entre dos fallas normales', 'Graben'],
+  ];
+  const nextFall = bag(FALL);
+  G.fallaGen = { t: '¿Qué fractura es?', d: 'Descripción → falla, diaclasa o estructura.', make() {
+    const [d, n] = nextFall(); const k = mc(n, ['Normal', 'Inversa', 'Desgarre', 'Cabalgamiento', 'Diaclasa', 'Horst', 'Graben']);
+    return { q: d + '. ¿Qué es?', kind: 'mc', o: k.o, a: k.a, s: [n + '. Normal: techo baja (tensión) · inversa: techo sube (compresión) · desgarre: horizontal (cizalla) · cabalgamiento: inversa < 45°.'] };
+  } };
+
+  /* ---------- Tema 12: tipo de orógeno ---------- */
+  const OROG = [
+    ['Una placa oceánica subduce bajo otra oceánica', 'Arco insular'], ['Marianas, Tonga, Japón', 'Arco insular'],
+    ['Una placa oceánica subduce bajo un continente, con grandes plutones', 'Borde de tipo andino'], ['Andes', 'Borde de tipo andino'],
+    ['Dos continentes chocan y se detiene la subducción', 'Colisión continental'], ['Himalaya, Alpes, Béticas', 'Colisión continental'],
+    ['La corteza se estira: horst y graben con fallas normales', 'Montañas de bloque de falla'], ['Basin and Range', 'Montañas de bloque de falla'],
+  ];
+  const nextOrog = bag(OROG);
+  G.orogenoGen = { t: '¿Qué tipo de orógeno?', d: 'Situación o ejemplo → tipo de montaña.', make() {
+    const [d, n] = nextOrog(); const k = mc(n, ['Arco insular', 'Borde de tipo andino', 'Colisión continental', 'Montañas de bloque de falla']);
+    return { q: d + ': ¿qué tipo de cinturón montañoso es?', kind: 'mc', o: k.o, a: k.a, s: [n + '.'] };
+  } };
+
+  /* ---------- Tema 13: ¿a qué unidad pertenece? ---------- */
+  const ESP = [
+    ['Granitos y pizarras paleozoicos de Galicia y Extremadura', 'Macizo Ibérico (basamento hercínico)'], ['Franja pirítica de Riotinto', 'Macizo Ibérico (basamento hercínico)'],
+    ['Peridotitas de Ronda', 'Zonas Internas béticas'], ['Rocas metamórficas de Sierra Nevada', 'Zonas Internas béticas'],
+    ['Calizas jurásicas de plataforma somera de Jaén y Alicante', 'Zonas Externas béticas'], ['Calizas y margas marinas profundas muy cabalgadas hacia el NW', 'Zonas Externas béticas'],
+    ['Turbiditas cretácico-paleógenas de Algeciras', 'Flysch del Campo de Gibraltar'], ['Neógeno marino con olistostromas, abierto al Atlántico', 'Cuenca del Guadalquivir'],
+    ['Cuenca terciaria intracratónica endorreica de Castilla y León', 'Cuenca del Duero'], ['Cuenca de antepaís al sur de los Pirineos', 'Cuenca del Ebro'],
+    ['Cordillera intraplaca por reactivación de fallas del zócalo desde el Oligoceno', 'Cordillera Ibérica'], ['Orógeno de colisión con doble vergencia y zona axial', 'Pirineos'],
+    ['Andesitas y piroclastos miocenos submarinos', 'Cabo de Gata'], ['Basaltos plio-cuaternarios ligados a fallas alpinas en Girona', 'Olot'],
+  ];
+  const nextEsp = bag(ESP);
+  G.espanaGen = { t: 'Geología de España', d: 'Roca o rasgo → unidad geológica.', make() {
+    const [d, n] = nextEsp(); const k = mc(n, ESP.map(x => x[1]));
+    return { q: d + ': ¿a qué unidad pertenece?', kind: 'mc', o: k.o, a: k.a, s: [n + '.'] };
+  } };
 
   /* ===================================================================== */
   Cuaderno.register({
