@@ -1,0 +1,7 @@
+// Single-player games: no server, they work offline once the site has been opened.
+// To add one: create solo/<id>.js exporting mount(root, kit) → { destroy } (and optionally bestText()),
+// then add a line here.
+export const SOLO = [
+  { id: 'minesweeper', name: 'Minesweeper', emoji: '💣', blurb: 'Clear the field without hitting a mine.', module: './minesweeper.js' },
+  { id: 'sudoku', name: 'Sudoku', emoji: '🔢', blurb: 'Fill the grid so every row, column and box has 1–9.', module: './sudoku.js' },
+];

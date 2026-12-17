@@ -3,6 +3,9 @@
 //   2. import it here and add it to the list
 // The backend imports this same file, so pushing it redeploys the server with the new game.
 import tycoon from './tycoon/rules.js';
+import yaniv from './yaniv/rules.js';
+import chinchon from './chinchon/rules.js';
+import poker from './poker/rules.js';
 
-export const GAME_LIST = [tycoon];
+export const GAME_LIST = [tycoon, yaniv, chinchon, poker];
 export const GAMES = Object.fromEntries(GAME_LIST.map(g => [g.id, g]));

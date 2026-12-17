@@ -138,7 +138,7 @@ export class Lobby extends DurableObject {
     do { id = randomId(); } while (this.getRoom(id));
     seats = Math.max(game.minPlayers, Math.min(game.maxPlayers, Number(seats) || game.defaultPlayers || game.maxPlayers));
     title = String(title || '').trim().slice(0, 32) || `${user.name}’s table`;
-    const people = (players && players.length ? players : [user]).slice(0, seats).map(p => ({ name: p.name, avatar: p.avatar }));
+    const people = (players && players.length ? players : [user]).slice(0, seats).map(p => ({ name: p.name, avatar: p.avatar, ...(p.bot ? { bot: p.bot } : {}) }));
     const meta = { id, game: game.id, title, host: user.name, seats, settings: { ...game.defaultSettings(), ...(settings || {}) },
       players: people, status: 'waiting', created: Date.now() };
     const stub = this.env.ROOM.get(this.env.ROOM.idFromName(id));

@@ -7,6 +7,7 @@ import * as fx from './fx.js';
 import { renderSettings, stepper } from './settings.js';
 import { GAMES, GAME_LIST } from '../registry.js';
 import { AVATARS } from '../avatars.js';
+import { SOLO } from '../solo/registry.js';
 
 const { esc, toast, sheet, money, haptic } = fx;
 const root = document.getElementById('app');
@@ -31,6 +32,8 @@ function route() {
   const m = h.match(/^\/room\/([a-z0-9]{4,12})/);
   if (m) return showRoom(m[1]);
   if (h === '/admin' && auth.user?.admin) return showAdmin();
+  const so = h.match(/^\/solo\/([a-z0-9-]+)/);
+  if (so && SOLO.some(g => g.id === so[1])) return showSolo(so[1]);
   showLobby();
 }
 
@@ -191,7 +194,9 @@ function showLobby() {
       <button class="icon-btn" data-me aria-label="Your profile"></button>
     </header>
     <button class="btn primary big block" data-new style="margin-top:6px">＋ New game</button>
-    <div data-list></div>`;
+    <div data-list></div>
+    <div class="section-title">Play solo</div>
+    <div class="solo-grid">${SOLO.map(g => `<button class="solo-tile" data-solo="${g.id}"><span class="ge">${g.emoji}</span><b>${esc(g.name)}</b><small data-best="${g.id}">${esc(g.blurb)}</small></button>`).join('')}</div>`;
   const list = root.querySelector('[data-list]');
   const meBtn = root.querySelector('[data-me]');
   const draw = () => {
@@ -206,12 +211,18 @@ function showLobby() {
     list.innerHTML = sec('Your games', mine, 'You’re not in any game yet. Start one, or join an open table.')
       + (open.length || !mine.length ? sec('Open tables', open, 'No open tables right now.') : '')
       + (watch.length ? sec('Being played', watch) : '');
-    if (!lobbyLive?.open && !rooms.length) list.innerHTML = '<div class="loading" style="min-height:30dvh"><div class="spinner"></div>Loading tables…</div>';
+    if (!lobbyLive?.open && !rooms.length) list.innerHTML = navigator.onLine === false
+      ? '<div class="empty" style="margin-top:18px">You’re offline. Tables need a connection, but the solo games below work.</div>'
+      : '<div class="loading" style="min-height:22dvh"><div class="spinner"></div>Loading tables…</div>';
   };
   draw();
   list.onclick = e => { const c = e.target.closest('[data-room]'); if (c) { sound.play('tap'); location.hash = `#/room/${c.dataset.room}`; } };
   list.onkeydown = e => { if (e.key === 'Enter') e.target.closest('[data-room]')?.click(); };
   root.querySelector('[data-new]').onclick = () => { sound.play('pop'); newGameSheet(); };
+  root.querySelector('.solo-grid').onclick = e => { const t = e.target.closest('[data-solo]'); if (t) { sound.play('tap'); location.hash = `#/solo/${t.dataset.solo}`; } };
+  for (const g of SOLO) import(new URL(`../solo/${g.module.replace(/^\.\//, '')}`, import.meta.url).href).then(m => {
+    const t = m.bestText?.(); const el = root.querySelector(`[data-best="${g.id}"]`); if (t && el) el.textContent = t;
+  }).catch(() => {});
   root.querySelector('[data-sound]').onclick = e => { e.currentTarget.textContent = sound.toggle() ? '🔇' : '🔊'; };
   meBtn.onclick = () => { sound.play('tap'); profileSheet(draw); };
   view = { onRooms: draw };
@@ -317,6 +328,25 @@ async function showAdmin() {
   load();
 }
 
+// ===================================================================== solo games (no server)
+async function showSolo(id) {
+  const g = SOLO.find(x => x.id === id);
+  root.innerHTML = `
+    <header class="topbar"><button class="icon-btn" data-back aria-label="Back to lobby">←</button>
+      <div class="grow"><div class="title-sm">${g.emoji} ${esc(g.name)}</div><div class="sub-sm">Solo, works offline</div></div>
+      <button class="icon-btn" data-sound aria-label="Sound on or off">${sound.muted ? '🔇' : '🔊'}</button></header>
+    <main data-body><div class="loading"><div class="spinner"></div></div></main>`;
+  root.querySelector('[data-back]').onclick = () => { sound.play('tap'); location.hash = '#/'; };
+  root.querySelector('[data-sound]').onclick = e => { e.currentTarget.textContent = sound.toggle() ? '🔇' : '🔊'; };
+  let inst = null, gone = false;
+  view = { destroy() { gone = true; inst?.destroy?.(); } };
+  const mod = await import(new URL(`../solo/${g.module.replace(/^\.\//, '')}`, import.meta.url).href);
+  if (gone) return;
+  const body = root.querySelector('[data-body]');
+  body.innerHTML = '';
+  inst = mod.mount(body, kit);
+}
+
 // ===================================================================== room
 function showRoom(id) {
   let snap = null, ui = null, uiPromise = null, chain = Promise.resolve(), queued = 0, refN = 0;
@@ -413,10 +443,16 @@ function showRoom(id) {
     const seated = r.players.some(p => same(p.name, me));
     const isHost = same(r.host, me) || auth.user.admin;
     const online = new Set((r.online || []).map(n => n.toLowerCase()));
-    const seats = r.players.map((p, i) => `<div class="seat-tile" data-seat-name="${esc(p.name)}" style="--c:var(--seat-${i % 4})">
-        <span class="seat-av">${esc(p.avatar)}${online.has(p.name.toLowerCase()) ? '<i class="online"></i>' : ''}</span>
-        <b>${esc(p.name)}</b>${same(p.name, r.host) ? '<small>host</small>' : ''}</div>`).join('')
-      + Array.from({ length: r.seats - r.players.length }, () => `<div class="seat-tile empty-tile">${seated ? '<span class="seat-av">·</span><b>Free seat</b>' : '<button class="seat-av join-plus" data-join aria-label="Take this seat">＋</button><b>Free seat</b>'}</div>`).join('');
+    const LEVEL = { easy: 'Easy', normal: 'Normal', hard: 'Hard' };
+    const seats = r.players.map((p, i) => p.bot
+      ? `<div class="seat-tile" data-seat-name="${esc(p.name)}" style="--c:var(--seat-${i % 8})">
+          <span class="seat-av">🤖</span><b>${esc(p.name)}</b><span class="bot-level">${LEVEL[p.bot]}</span>
+          ${isHost ? `<button class="x" data-rmbot="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">✕</button>` : ''}</div>`
+      : `<div class="seat-tile" data-seat-name="${esc(p.name)}" style="--c:var(--seat-${i % 8})">
+          <span class="seat-av">${esc(p.avatar)}${online.has(p.name.toLowerCase()) ? '<i class="online"></i>' : ''}</span>
+          <b>${esc(p.name)}</b>${same(p.name, r.host) ? '<small>host</small>' : ''}</div>`).join('')
+      + Array.from({ length: r.seats - r.players.length }, () => `<div class="seat-tile empty-tile">${seated ? '<span class="seat-av">·</span>' : '<button class="seat-av join-plus" data-join aria-label="Take this seat">＋</button>'}<b>Free</b>
+          ${isHost && g.bot ? '<span class="seat-actions"><button class="btn small" data-addbot>🤖 Bot</button></span>' : ''}</div>`).join('');
     const enough = r.players.length >= g.minPlayers;
     body.innerHTML = `
       <div class="card game-hero"><span class="ge">${g.emoji}</span><div><b>${esc(g.name)}</b><div class="hint">${esc(g.blurb)}</div></div></div>
@@ -436,6 +472,15 @@ function showRoom(id) {
     body.querySelector('[data-leave]')?.addEventListener('click', () => { sound.play('tap'); live.send({ t: 'leave' }); });
     body.querySelector('[data-start]')?.addEventListener('click', () => { sound.play('pop'); live.send({ t: 'start' }); });
     body.querySelector('[data-share]').onclick = () => share(r);
+    body.querySelectorAll('[data-rmbot]').forEach(b => { b.onclick = () => { sound.play('tap'); live.send({ t: 'removeBot', name: b.dataset.rmbot }); }; });
+    body.querySelectorAll('[data-addbot]').forEach(b => { b.onclick = () => {
+      sound.play('tap');
+      const sh = sheet(`<h2>Add a bot</h2><div class="level-grid">
+        <button class="btn block" data-level="easy">😊 Easy <small>makes mistakes</small></button>
+        <button class="btn block" data-level="normal">🙂 Normal <small>plays sensibly</small></button>
+        <button class="btn block" data-level="hard">😈 Hard <small>plays to win</small></button></div>`);
+      sh.body.onclick = e => { const l = e.target.closest('[data-level]'); if (l) { live.send({ t: 'addBot', level: l.dataset.level }); sound.play('join'); sh.close(); } };
+    }; });
   }
 
   async function share(r) {

@@ -1,0 +1,43 @@
+/* Solo games */
+.solo { display: grid; gap: 12px; padding-top: 4px; }
+.ms-levels { justify-content: center; margin-top: 0; }
+.ms-levels button { min-width: 84px; }
+.ms-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; font-weight: 800; }
+.ms-bar b { font-family: var(--display); font-weight: 400; font-size: 22px; }
+.ms-face { font-size: 30px; width: 52px; height: 52px; border: 3px solid var(--ink); border-radius: 16px; background: var(--sun); box-shadow: 0 3px 0 var(--ink); padding: 0; }
+.ms-face:active { transform: translateY(3px); box-shadow: none; }
+.ms-board-wrap { overflow-x: auto; }
+.ms-board { --cols: 9; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 2px; background: var(--ink); border: 3px solid var(--ink); border-radius: 14px; padding: 2px; box-shadow: 0 5px 0 #121B86; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ms-c { aspect-ratio: 1; border: 0; padding: 0; border-radius: 5px; background: linear-gradient(#8FA0FF, #6B7DF5); box-shadow: inset 0 -3px 0 rgba(26,20,70,.35), inset 0 2px 0 rgba(255,255,255,.4); font-family: var(--display); font-size: clamp(13px, calc(70vw / var(--cols)), 24px); display: grid; place-items: center; line-height: 1; color: var(--ink); }
+.ms-c.open { background: #F2F4FF; box-shadow: none; }
+.ms-c.flag { background: linear-gradient(#FFD86B, #FFC43D); font-size: clamp(11px, calc(55vw / var(--cols)), 20px); }
+.ms-c.boom { background: var(--tomato); }
+.ms-c.mine { background: #FFE3E0; font-size: clamp(11px, calc(55vw / var(--cols)), 20px); }
+.ms-c.wrong { background: #FFE3E0; font-size: clamp(10px, calc(50vw / var(--cols)), 18px); }
+.ms-c.n1 { color: #2A7DE1; } .ms-c.n2 { color: #12A37A; } .ms-c.n3 { color: #E5352B; } .ms-c.n4 { color: #7A3FE0; }
+.ms-c.n5 { color: #D97A00; } .ms-c.n6 { color: #0E9AA7; } .ms-c.n7 { color: var(--ink); } .ms-c.n8 { color: #6F6A9C; }
+.ms-tools .btn[aria-pressed="true"] { background: var(--sun); }
+.sd-grid { display: grid; grid-template-columns: repeat(9, 1fr); background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 5px 0 #121B86; }
+.sd-c { aspect-ratio: 1; border: 0; border-right: 1px solid #C9CEEE; border-bottom: 1px solid #C9CEEE; background: #fff; padding: 0; font-family: var(--display); font-size: clamp(18px, 6.4vw, 30px); color: var(--grape); display: grid; place-items: center; position: relative; }
+.sd-c.given { color: var(--ink); }
+.sd-c.br { border-right: 3px solid var(--ink); }
+.sd-c.bb { border-bottom: 3px solid var(--ink); }
+.sd-c.peer { background: #EEF0FF; }
+.sd-c.same { background: #FFE9A8; }
+.sd-c.sel { background: var(--sun); }
+.sd-c.wrong { color: #E5352B; background: #FFE3E0; }
+.sd-notes { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(3, 1fr); font-family: var(--ui); font-weight: 800; font-size: clamp(7px, 2.2vw, 11px); color: var(--ink-soft); line-height: 1; }
+.sd-notes i { font-style: normal; display: grid; place-items: center; }
+.sd-pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.sd-num { position: relative; aspect-ratio: .8; border: 3px solid var(--ink); border-radius: 12px; background: var(--paper); box-shadow: 0 3px 0 var(--ink); font-family: var(--display); font-size: clamp(18px, 6vw, 28px); padding: 0; }
+.sd-num small { position: absolute; top: 1px; right: 4px; font-family: var(--ui); font-size: 10px; font-weight: 800; color: var(--ink-soft); }
+.sd-num:active { transform: translateY(3px); box-shadow: none; }
+.sd-num.done { opacity: .3; }
+.sd-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sd-tools .btn { padding: 4px 6px; font-size: 14px; }
+.solo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.solo-tile { display: grid; gap: 2px; text-align: left; border: 3px solid var(--ink); border-radius: var(--r-lg); background: var(--paper); box-shadow: 0 5px 0 var(--ink); padding: 12px; }
+.solo-tile .ge { font-size: 32px; }
+.solo-tile b { font-family: var(--display); font-weight: 400; font-size: 20px; }
+.solo-tile small { color: var(--ink-soft); font-weight: 600; font-size: 12.5px; }
+.solo-tile:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }

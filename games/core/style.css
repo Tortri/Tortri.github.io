@@ -215,8 +215,9 @@ button { cursor: pointer; }
 .game-hero { display: flex; gap: 14px; align-items: center; margin-top: 4px; }
 .game-hero .ge { font-size: 44px; width: 64px; height: 64px; border: var(--line); border-radius: 18px; display: grid; place-items: center; background: var(--paper-2); flex: none; }
 .game-hero b { font-family: var(--display); font-weight: 400; font-size: 24px; }
-.seats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.seat-tile { display: flex; align-items: center; gap: 10px; background: var(--paper); border: var(--line); border-radius: var(--r-md); padding: 10px; box-shadow: 0 4px 0 var(--ink); min-width: 0; }
+.seats-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 520px) { .seats-grid { grid-template-columns: repeat(2, 1fr); } }
+.seat-tile { display: flex; align-items: center; gap: 10px; min-height: 64px; background: var(--paper); border: var(--line); border-radius: var(--r-md); padding: 10px; box-shadow: 0 4px 0 var(--ink); min-width: 0; }
 .seat-tile b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .seat-tile small { margin-left: auto; font-weight: 800; color: var(--ink-soft); }
 .seat-av { width: 44px; height: 44px; flex: none; border: var(--line); border-radius: 50%; background: var(--c, var(--paper-2)); display: grid; place-items: center; font-size: 24px; position: relative; }
@@ -239,3 +240,13 @@ button { cursor: pointer; }
 
 .die.wiggle { animation: wiggle .28s linear infinite; }
 @keyframes wiggle { 0% { rotate: 0deg; } 25% { rotate: 14deg; } 75% { rotate: -14deg; } 100% { rotate: 0deg; } }
+
+/* more seat colours for bigger card tables */
+:root { --seat-4: var(--grape); --seat-5: var(--sun); --seat-6: #FF9F1C; --seat-7: #9AA3C7; }
+.seat-tile .bot-level { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+.seat-tile .x { border: 2px solid var(--ink); background: #fff; border-radius: 10px; width: 30px; height: 30px; font-weight: 800; padding: 0; flex: none; }
+.empty-tile .seat-actions { display: flex; gap: 6px; margin-left: auto; }
+.empty-tile .btn.small { min-height: 34px; padding: 2px 12px; font-size: 14px; color: var(--ink); }
+.level-grid { display: grid; gap: 10px; }
+.level-grid .btn { justify-content: flex-start; }
+.level-grid small { font-weight: 600; color: var(--ink-soft); margin-left: auto; }

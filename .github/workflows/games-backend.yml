@@ -5,7 +5,7 @@ name: Deploy games backend
 on:
   push:
     branches: ["main"]
-    paths: ["games-backend/**", "games/registry.js", "games/avatars.js", "games/*/rules.js", "games/*/data.js", ".github/workflows/games-backend.yml"]
+    paths: ["games-backend/**", "games/registry.js", "games/avatars.js", "games/shared/**", "games/*/rules.js", "games/*/data.js", ".github/workflows/games-backend.yml"]
   workflow_dispatch:
 
 concurrency:

@@ -571,6 +571,98 @@ function pruneOffers(s) {
     o.give.props.every(p => !tradeable(s, o.from, p)) && o.get.props.every(p => !tradeable(s, o.to, p)));
 }
 
+
+// ---------------------------------------------------------------- bots
+// level: 'easy' (careless, random-ish), 'normal' (sensible), 'hard' (keeps reserves, chases sets, trades shrewdly).
+const groupValue = (s, seat, pos) => {
+  const g = BOARD[pos].group, mates = GROUP_POS[g];
+  const mine = mates.filter(p => s.props[p].owner === seat).length;
+  return mine; // how many of this set the seat already owns
+};
+function propValue(s, seat, pos, level) {
+  const sp = BOARD[pos];
+  let v = sp.price;
+  const owned = groupValue(s, seat, pos), size = GROUP_POS[sp.group].length;
+  if (level !== 'easy') {
+    if (owned + 1 === size) v *= level === 'hard' ? 2.2 : 1.6;      // completes a set
+    else if (owned > 0) v *= 1.25;
+    if (GROUP_POS[sp.group].some(p => s.props[p].owner !== null && s.props[p].owner !== seat)) v *= 0.9;
+  }
+  return v;
+}
+export function bot(s, seat, level, rng) {
+  const me = s.players[seat];
+  const mine = Object.keys(s.props).map(Number).filter(p => s.props[p].owner === seat);
+  const reserve = level === 'hard' ? 160 : level === 'normal' ? 100 : 20;
+  const debt = s.debts.find(d => d.from === seat);
+  if (debt) {
+    if (me.cash >= debt.amount) return { type: 'payDebt' };
+    const byPrice = mine.slice().sort((a, b) => BOARD[a].price - BOARD[b].price);
+    for (const p of byPrice.slice().reverse()) if (!canSell(s, seat, p)) return { type: 'sell', pos: p };
+    for (const p of byPrice) if (!canMortgage(s, seat, p)) return { type: 'mortgage', pos: p };
+    return { type: 'bankrupt' };
+  }
+  const offer = s.offers.find(o => o.to === seat);
+  if (offer) {
+    const val = (x, owner, receiver) => x.cash + x.cards * 50 + x.props.reduce((t, p) => t + propValue(s, receiver, p, level), 0);
+    const gain = val(offer.give, offer.from, seat), loss = val(offer.get, seat, offer.from) + offer.get.props.reduce((t, p) => t + (ownsGroup(s, seat, BOARD[p].group) ? 400 : 0), 0);
+    const bar = level === 'hard' ? 1.3 : level === 'normal' ? 1.1 : 0.6 + rng() * 0.8;
+    const ok = gain >= loss * bar && offer.get.cash <= me.cash;
+    return { type: ok ? 'acceptOffer' : 'rejectOffer', id: offer.id };
+  }
+  if (s.phase === 'auction' && s.auction) {
+    const a = s.auction;
+    if (a.passed.includes(seat) || a.bidder === seat) return { type: 'payDebt' };
+    const worthIt = propValue(s, seat, a.pos, level) * (level === 'easy' ? 0.5 + rng() * 0.7 : level === 'normal' ? 0.85 : 1);
+    const step = a.bid < 100 ? 10 : 25;
+    const next = a.bid + step;
+    if (next <= worthIt && next <= me.cash - reserve) return { type: 'bid', amount: next };
+    return { type: 'passBid' };
+  }
+  if (s.turn !== seat) return { type: 'payDebt' };
+  if (s.phase === 'roll') {
+    if (me.jail) {
+      if (me.cards.length) return { type: 'useCard' };
+      const early = s.round < 12;
+      if (me.cash >= JAIL_FINE + reserve && (level !== 'hard' || early)) return { type: 'payJail' };
+    }
+    return { type: 'roll' };
+  }
+  if (s.phase === 'buy') {
+    const sp = BOARD[s.pending];
+    const completes = groupValue(s, seat, s.pending) + 1 === GROUP_POS[sp.group].length;
+    const keep = level === 'easy' ? (rng() < 0.3 ? 400 : 0) : completes ? 0 : reserve;
+    return { type: me.cash - sp.price >= keep ? 'buy' : 'decline' };
+  }
+  if (s.phase === 'end') {
+    if (level !== 'easy' || rng() < 0.4) {
+      const buildReserve = level === 'hard' ? 150 : 250;
+      const builds = mine.filter(p => !canBuild(s, seat, p)).sort((a, b) => BOARD[b].price - BOARD[a].price);
+      for (const p of builds) if (me.cash - GROUPS[BOARD[p].group].house >= buildReserve) return { type: 'build', pos: p };
+      const back = mine.filter(p => !canUnmortgage(s, seat, p));
+      for (const p of back) if (me.cash - unmortgageCost(p) >= 500) return { type: 'unmortgage', pos: p };
+    }
+    return { type: 'endTurn' };
+  }
+  return { type: 'endTurn' };
+}
+
+// Seats that may act outside their turn: bots answer trade offers addressed to them.
+export function botOptional(s) { return s.over ? [] : s.offers.map(o => o.to); }
+
+// How long the clients need to animate these events (so bots don't rush ahead of the dice).
+export function animTime(events) {
+  let t = 0;
+  for (const e of events) {
+    if (e.type === 'roll') t += 800;
+    else if (e.type === 'move') t += e.fly || !e.steps ? 600 : Math.abs(e.steps) * (Math.abs(e.steps) > 8 ? 95 : 120) + 200;
+    else if (e.type === 'card') t += Math.min(3600, 1500 + e.text.length * 22);
+    else if (e.type === 'pay' || e.type === 'buy') t += 350;
+    else if (['jail', 'bankrupt', 'auction', 'turn', 'win'].includes(e.type)) t += 500;
+  }
+  return t;
+}
+
 // ---------------------------------------------------------------- game interface
 export function setup(players, settings, rng) {
   const st = cleanSettings(settings);
@@ -608,7 +700,7 @@ export function waitingFor(s) {
 }
 
 // What clients see: everything except the order of the card decks.
-export function view(s) {
+export function view(s, seat) { // eslint-disable-line no-unused-vars
   return { ...s, decks: { trip: s.decks.trip.length, post: s.decks.post.length } };
 }
 
@@ -629,7 +721,7 @@ export default {
   defaultPlayers: 4,
   settings: SETTINGS,
   defaultSettings,
-  setup, move, waitingFor, view, summary,
+  setup, move, waitingFor, view, summary, bot, botOptional, animTime,
   resignMove: { type: 'bankrupt' }, // used when the admin takes a player out of a running game
   ui: './tycoon/ui.js',
 };

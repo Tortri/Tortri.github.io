@@ -1,7 +1,18 @@
 // Network-first service worker: always fresh when online, cached copy when offline.
 // Never touches cross-origin requests (Cloudflare Worker API, CDNs) or non-GET requests.
-const CACHE = 'portal-v2';
-self.addEventListener('install', () => self.skipWaiting());
+const CACHE = 'portal-v3';
+// Game Night files kept offline, so the solo games work without a connection once the site has been opened.
+const PRECACHE = ['/games/', '/games/manifest.webmanifest', '/games/icons/icon-192.png',
+  '/games/core/style.css', '/games/core/cards.css', '/games/solo/solo.css', '/games/tycoon/ui.css',
+  '/games/core/fonts/lilita-one.woff2', '/games/core/fonts/baloo-2.woff2',
+  '/games/core/app.js', '/games/core/api.js', '/games/core/config.js', '/games/core/sound.js', '/games/core/dice.js',
+  '/games/core/fx.js', '/games/core/settings.js', '/games/core/cards.js', '/games/core/cardtable.js',
+  '/games/registry.js', '/games/avatars.js', '/games/shared/cards.js',
+  '/games/tycoon/rules.js', '/games/tycoon/data.js', '/games/yaniv/rules.js', '/games/chinchon/rules.js', '/games/poker/rules.js',
+  '/games/solo/registry.js', '/games/solo/minesweeper.js', '/games/solo/sudoku.js'];
+self.addEventListener('install', e => e.waitUntil(
+  caches.open(CACHE).then(c => Promise.all(PRECACHE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
+    .then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
