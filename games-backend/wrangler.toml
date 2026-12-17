@@ -1,0 +1,24 @@
+# Game Night backend — deployed automatically by .github/workflows/games-backend.yml
+name = "games-backend"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://tortri.github.io,http://localhost:8000,http://127.0.0.1:8000"
+ADMIN_USER = "Jacob"
+# PBKDF2-SHA256 hash of the admin password (the password itself is not stored anywhere).
+# To change it: node games-backend/tools/hash-password.mjs 'new-password'  and paste the output here.
+ADMIN_HASH = "pbkdf2$100000$crWVexmxPIzzmrjqN787gQ==$GHdhCCr5RB+glZTFaDg8QVMUJGFwr9t7ognLUYEZVVI="
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby", "Room"]

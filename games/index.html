@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game Night</title>
+  <meta name="description" content="Family board games, live on your phone.">
+  <link rel="manifest" href="/games/manifest.webmanifest">
+  <meta name="theme-color" content="#2B3FE0">
+  <link rel="icon" href="/games/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/games/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" href="/games/core/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/games/core/fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/games/core/style.css">
+  <link rel="stylesheet" href="/games/tycoon/ui.css">
+  <link rel="modulepreload" href="/games/core/app.js">
+  <link rel="modulepreload" href="/games/tycoon/ui.js">
+</head>
+<body>
+  <div id="app"><div class="loading"><div class="spinner"></div></div></div>
+  <script type="module" src="/games/core/app.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+</body>
+</html>

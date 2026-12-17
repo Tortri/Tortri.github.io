@@ -1,0 +1,33 @@
+# Deploys the Game Night backend (games-backend/) to Cloudflare Workers whenever it or the game rules change.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: Deploy games backend
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["games-backend/**", "games/registry.js", "games/avatars.js", "games/*/rules.js", "games/*/data.js", ".github/workflows/games-backend.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: games-backend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Secrets missing
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets, then re-run this workflow."
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+      - name: Deploy with wrangler
+        if: env.HAS_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: games-backend
+          wranglerVersion: "4.176.0"
