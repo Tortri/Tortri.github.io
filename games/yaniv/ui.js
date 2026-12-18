@@ -14,13 +14,20 @@ class YanivUI extends CardTable {
   get group() { return this.sel.length ? arrangeGroup(this.sel) : null; }
 
   handCards(s) { return sortHand(s.players[this.my]?.hand || []); }
+  get mySlap() { const s = this.s; return s && s.phase === 'slap' && s.slap?.seat === this.my ? s.slap.card : null; }
+  handClass(c) { return c === this.mySlap ? 'pick' : ''; }
+  toggleSelect(c) {
+    if (this.mySlap) { if (c === this.mySlap) this.act({ type: 'slap' }); return; }
+    super.toggleSelect(c);
+  }
   oppBadge(p, i, s) { return p.out ? 'out' : `<b>${p.score}</b> / ${s.settings.limit}`; }
   meBadge(p, i, s) { return p.out ? 'out' : `hand <b>${handValue(p.hand || [])}</b>&nbsp; score <b>${p.score}</b>`; }
 
   async update(snap, events) {
-    const wasMine = this.myTurn;
+    const wasMine = this.myTurn, hadSlap = !!this.mySlap;
     await super.update(snap, events);
     if (!wasMine && this.myTurn && events.length) { this.kit.sound.play('turn'); this.kit.fx.haptic(25); }
+    if (!hadSlap && this.mySlap) { this.kit.sound.play('gavel'); this.kit.fx.haptic([40, 40, 40]); }
   }
 
   renderCenter(s) {
@@ -31,6 +38,7 @@ class YanivUI extends CardTable {
       <div class="pile" data-pile><div class="fan">${s.top.map(c => this.card(c, { cls: takes.includes(c) ? 'pick' : '', attrs: takes.includes(c) ? `data-take="${c}" role="button" tabindex="0"` : '' })).join('')}</div><span class="pile-label">Last discard</span></div>`;
     const nm = i => s.players[i].name;
     this.statusEl.textContent = s.over ? `🏆 ${nm(s.over.winner)} wins!` : s.phase === 'reveal' ? 'Round over'
+      : s.phase === 'slap' ? (s.slap.seat === this.my ? '💥 Smackdown chance!' : `${nm(s.slap.seat)} might smack one down…`)
       : s.turn === this.my ? 'Your turn' : `${nm(s.turn)}’s turn`;
   }
 
@@ -52,6 +60,17 @@ class YanivUI extends CardTable {
       const canNext = this.my >= 0 && !s.players[this.my].out;
       this.dock.innerHTML = `<div class="card dock-card"><b>${L.asaf.length ? 'Asaf!' : 'Yaniv!'}</b><div class="reveal-list">${rows}</div>
         ${canNext ? '<button class="btn primary block" data-next>Next round</button>' : `<div class="hint">Waiting for the next round…</div>`}</div>`;
+      return;
+    }
+    if (s.phase === 'slap') {
+      if (this.mySlap) {
+        this.dock.innerHTML = `<div class="card dock-card"><div class="smack-row">${this.card(this.mySlap)}<div>
+          <button class="btn big block smack" data-slap>SMACKDOWN! 💥</button>
+          <button class="btn block" data-keep style="margin-top:8px">Keep it</button></div></div>
+          <div class="hint" style="margin-top:8px">You drew a card that matches what you just threw. Smack it down to get rid of it too — or tap it in your hand.</div></div>`;
+      } else {
+        this.dock.innerHTML = `<div class="card dock-card wait"><span style="font-size:26px">💥</span><span><b>${this.name(s.slap.seat)}</b> drew a match and might smack it down…</span></div>`;
+      }
       return;
     }
     if (!this.myTurn) {
@@ -80,6 +99,8 @@ class YanivUI extends CardTable {
     if (this.commonDock(b)) return;
     if (b.hasAttribute('data-yaniv')) return this.act({ type: 'yaniv' }, b);
     if (b.hasAttribute('data-next')) return this.act({ type: 'next' }, b);
+    if (b.hasAttribute('data-slap')) return this.act({ type: 'slap' }, b);
+    if (b.hasAttribute('data-keep')) return this.act({ type: 'keep' }, b);
   }
 
   async playEvent(ev, s) {
@@ -102,6 +123,12 @@ class YanivUI extends CardTable {
         await this.fly(src, from, ev.seat === this.my ? ev.drew : (ev.take === 'deck' ? null : ev.take), { duration: 340 });
         break;
       }
+      case 'slap':
+        sound.play('gavel'); fx.haptic(50);
+        await this.fly(this.oppEl(ev.seat), pile, ev.card, { duration: 320, rotate: -12 });
+        fx.banner('Smackdown!', { color: '#FF5A4E' });
+        await fx.sleep(400);
+        break;
       case 'yaniv': fx.banner('Yaniv!'); sound.play('win'); fx.haptic(50); await fx.sleep(700); break;
       case 'asaf': fx.banner('Asaf!', { color: '#FF5A4E' }); sound.play('bankrupt'); await fx.sleep(800); break;
       case 'reveal': sound.play('coin'); break;
@@ -127,6 +154,7 @@ class YanivUI extends CardTable {
       <p><b>Card values:</b> A = 1, 2–10 as shown, J/Q/K = 10, joker = 0 (jokers are wild in sets and runs).</p>
       <p><b>Yaniv!</b> At the start of your turn, if your hand is worth ${st.yanivAt} or less you can call Yaniv. Everyone reveals and adds their hand to their score; you add nothing.</p>
       <p><b>Asaf!</b> If someone has as little as you or less, they win the round instead and you get your hand +${st.asaf}.</p>
+      ${st.slap ? '<p><b>Smackdown:</b> if the card you draw from the deck matches what you just threw (same rank, or it continues your run), a red SMACKDOWN button appears. Tap it to throw that card down too.</p>' : ''}
       ${st.lucky ? `<p><b>Lucky landing:</b> land exactly on a multiple of ${st.lucky} and your score drops by 50.</p>` : ''}`;
   }
 }

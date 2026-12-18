@@ -136,10 +136,13 @@ export class CardTable {
     const n = cards.length;
     const classes = cards.map(c => this.handClass(c) + (this.sel.includes(c) ? ' sel' : ''));
     const gaps = classes.filter(c => /\bgap\b/.test(c)).length;
-    const W = (this.handEl.clientWidth || innerWidth - 24) - 10;
-    const cw = Math.max(40, Math.min(74, W / ((n - 1) * 0.64 + 1 + gaps * 0.48 || 1)));
+    // Big cards, nearly side by side; only overlap when there are many (each stays ≥ ~40px wide to tap).
+    const W = (this.handEl.clientWidth || innerWidth - 24) - 8, GAP = 10;
+    const cw = Math.max(58, Math.min(88, (W - gaps * GAP) / Math.max(1, n * 0.93)));
+    const step = n > 1 ? Math.min(cw * 0.94, (W - cw - gaps * GAP) / (n - 1)) : cw;
     this.handEl.style.setProperty('--n', n);
     this.handEl.style.setProperty('--hcw', `${cw.toFixed(1)}px`);
+    this.handEl.style.setProperty('--hm', `${(step - cw).toFixed(1)}px`);
     this.handEl.innerHTML = cards.map((c, k) => this.card(c, { cls: classes[k] })).join('');
   }
   handClass() { return ''; }

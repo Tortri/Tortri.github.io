@@ -1,11 +1,12 @@
-// World Tycoon — rules. Pure JavaScript, no DOM: the same file runs in the browser and on the server
+// Bankroll — rules. Pure JavaScript, no DOM: the same file runs in the browser and on the server
 // (games-backend), which is the only one allowed to apply moves. Every move goes through move().
-import { BOARD, GROUPS, CARDS, AIRPORT_RENT, JAIL_POS, JAIL_FINE } from './data.js';
+// One die, 28 spaces: Start, Surprise, Jail and Auction in the corners; streets of 2 and 3 plus one
+// infrastructure space on each side.
+import { BOARD, GROUPS, CARDS, INFRA_RENT, JAIL_POS, JAIL_FINE } from './data.js';
 
 const N_SPACES = BOARD.length;
-const OWNABLE = new Set(['city', 'airport', 'utility']);
-const AIRPORTS = BOARD.map((s, i) => (s.type === 'airport' ? i : -1)).filter(i => i >= 0);
-const UTILITIES = BOARD.map((s, i) => (s.type === 'utility' ? i : -1)).filter(i => i >= 0);
+const OWNABLE = new Set(['city', 'infra']);
+const INFRA = BOARD.map((s, i) => (s.type === 'infra' ? i : -1)).filter(i => i >= 0);
 const GROUP_POS = {};
 BOARD.forEach((s, i) => { if (s.group) (GROUP_POS[s.group] ||= []).push(i); });
 
@@ -23,12 +24,10 @@ const SETTINGS = [
     hint: 'When the last round ends, the richest player wins.' },
   { key: 'startCash', label: 'Starting cash', type: 'choice', default: 1500,
     options: [1000, 1500, 2000, 3000].map(v => ({ value: v, label: money(v) })) },
-  { key: 'goSalary', label: 'Salary for passing GO', type: 'choice', default: 200,
+  { key: 'goSalary', label: 'Salary for passing Start', type: 'choice', default: 200,
     options: [100, 200, 300, 400].map(v => ({ value: v, label: money(v) })) },
-  { key: 'auctions', label: 'Auctions', type: 'toggle', default: true,
-    hint: 'If someone skips buying a city, everyone can bid on it.' },
-  { key: 'jackpot', label: 'Beach Break jackpot', type: 'toggle', default: false,
-    hint: 'Taxes and fees pile up; whoever lands on Beach Break takes them.' },
+  { key: 'auctions', label: 'Auction skipped cities', type: 'toggle', default: true,
+    hint: 'If someone doesn’t buy a city, everyone can bid on it.' },
 ];
 
 export function defaultSettings() {
@@ -62,19 +61,11 @@ export function ownsGroup(s, seat, group) {
 function groupHasBuildings(s, group) { return GROUP_POS[group].some(p => s.props[p].houses > 0); }
 export function groupOf(pos) { return GROUP_POS[BOARD[pos].group] || []; }
 
-export function rentFor(s, pos, { double = false, utilMult = 0, diceTotal = 0 } = {}) {
+export function rentFor(s, pos) {
   const sp = BOARD[pos], pr = s.props[pos];
   if (pr.owner === null || pr.mortgaged) return 0;
-  let rent = 0;
-  if (sp.type === 'city') {
-    rent = pr.houses > 0 ? sp.rent[pr.houses] : sp.rent[0] * (ownsGroup(s, pr.owner, sp.group) ? 2 : 1);
-  } else if (sp.type === 'airport') {
-    rent = AIRPORT_RENT[AIRPORTS.filter(p => s.props[p].owner === pr.owner).length];
-  } else if (sp.type === 'utility') {
-    const both = UTILITIES.every(p => s.props[p].owner === pr.owner);
-    rent = diceTotal * (utilMult || (both ? 10 : 4));
-  }
-  return double ? rent * 2 : rent;
+  if (sp.type === 'city') return pr.houses > 0 ? sp.rent[pr.houses] : sp.rent[0] * (ownsGroup(s, pr.owner, sp.group) ? 2 : 1);
+  return INFRA_RENT[INFRA.filter(p => s.props[p].owner === pr.owner).length];
 }
 
 export function worth(s, seat) {
@@ -133,7 +124,6 @@ function tradeable(s, seat, pos) {
 }
 
 // ---------------------------------------------------------------- money
-function feeDest(s) { return s.settings.jackpot ? 'pot' : 'bank'; }
 function gain(C, seat, amount) {
   C.s.players[seat].cash += amount;
   C.ev.push({ type: 'cash', seat, amount });
@@ -141,10 +131,9 @@ function gain(C, seat, amount) {
 function transfer(C, from, to, amount, why) {
   const s = C.s;
   s.players[from].cash -= amount;
-  if (to === 'pot') s.pot += amount;
-  else if (to !== 'bank') s.players[to].cash += amount;
+  if (to !== 'bank') s.players[to].cash += amount;
   C.ev.push({ type: 'pay', from, to, amount });
-  const dest = to === 'bank' ? 'the bank' : to === 'pot' ? 'the jackpot' : nm(s, to);
+  const dest = to === 'bank' ? 'the bank' : nm(s, to);
   log(C, `${nm(s, from)} paid ${money(amount)} to ${dest}${why ? ` (${why})` : ''}.`);
 }
 function charge(C, from, to, amount, why) {
@@ -170,13 +159,13 @@ function settleDebts(C) {
 function moveTo(C, seat, to, { steps = null, salary = true, fly = false } = {}) {
   const s = C.s, p = s.players[seat], from = p.pos;
   const fwd = steps ?? ((to - from + N_SPACES) % N_SPACES);
-  const passGo = salary && fwd > 0 && from + fwd >= N_SPACES && !(fly && to === JAIL_POS);
+  const passGo = salary && fwd > 0 && from + fwd >= N_SPACES && !(fly && to === JAIL_POS) && to !== JAIL_POS;
   p.pos = to;
   C.ev.push({ type: 'move', seat, from, to, steps: fwd, fly });
   if (passGo) {
     gain(C, seat, s.settings.goSalary);
     C.ev.push({ type: 'go', seat, amount: s.settings.goSalary });
-    log(C, `${p.name} passed GO and collected ${money(s.settings.goSalary)}.`);
+    log(C, `${p.name} passed Start and collected ${money(s.settings.goSalary)}.`);
   }
 }
 function moveBack(C, seat, n) {
@@ -188,73 +177,63 @@ function sendToJail(C, seat) {
   const s = C.s, p = s.players[seat];
   const from = p.pos;
   p.pos = JAIL_POS; p.jail = true; p.jailTurns = 0;
-  if (s.turn === seat) { s.again = false; s.doubles = 0; }
-  C.ev.push({ type: 'move', seat, from, to: JAIL_POS, steps: 0, fly: true });
+  if (from !== JAIL_POS) C.ev.push({ type: 'move', seat, from, to: JAIL_POS, steps: 0, fly: true });
   C.ev.push({ type: 'jail', seat });
-  log(C, `${p.name} was sent to Customs.`);
+  log(C, `${p.name} is in Jail.`);
 }
 
-function land(C, seat, opts = {}) {
+function startAuction(C, pos) {
+  const s = C.s;
+  s.auction = { pos, bid: 0, bidder: null, passed: [] };
+  s.pending = pos;
+  s.phase = 'auction';
+  C.ev.push({ type: 'auction', pos });
+  log(C, `🔨 ${BOARD[pos].name} is up for auction.`);
+}
+
+function land(C, seat) {
   const s = C.s, p = s.players[seat], pos = p.pos, sp = BOARD[pos];
   if (OWNABLE.has(sp.type)) {
     const pr = s.props[pos];
-    if (pr.owner === null) {
-      s.phase = 'buy'; s.pending = pos;
-      return;
-    }
+    if (pr.owner === null) { s.phase = 'buy'; s.pending = pos; return; }
     if (pr.owner === seat || pr.mortgaged) return;
-    const diceTotal = s.dice ? s.dice[0] + s.dice[1] : 7;
-    const rent = rentFor(s, pos, { ...opts, diceTotal });
+    const rent = rentFor(s, pos);
     C.ev.push({ type: 'rent', seat, owner: pr.owner, pos, amount: rent });
     charge(C, seat, pr.owner, rent, `rent for ${sp.name}`);
     return;
   }
-  switch (sp.type) {
-    case 'tax': charge(C, seat, feeDest(s), sp.amount, sp.name); break;
-    case 'trip': case 'post': drawCard(C, seat, sp.type); break;
-    case 'gotojail': sendToJail(C, seat); break;
-    case 'beach':
-      if (s.pot > 0) {
-        const pot = s.pot; s.pot = 0; gain(C, seat, pot);
-        C.ev.push({ type: 'jackpot', seat, amount: pot });
-        log(C, `${p.name} hit the Beach Break jackpot: ${money(pot)}!`);
-      }
-      break;
+  if (sp.type === 'surprise') return drawCard(C, seat);
+  if (sp.type === 'jail') return sendToJail(C, seat);
+  if (sp.type === 'auction') {
+    const free = Object.keys(s.props).map(Number).filter(k => s.props[k].owner === null);
+    if (!free.length || active(s).length < 2) { log(C, 'Nothing left to auction.'); return; }
+    return startAuction(C, free[Math.floor(C.rng() * free.length)]);
   }
 }
 
-function drawCard(C, seat, deck) {
+function drawCard(C, seat) {
   const s = C.s, p = s.players[seat];
-  if (!s.decks[deck].length) return;
-  const id = s.decks[deck].shift();
+  const id = s.deck.shift();
+  s.deck.push(id);
   const card = CARDS[id];
-  if (card.a[0] !== 'pass') s.decks[deck].push(id);
-  C.ev.push({ type: 'card', seat, deck, text: card.text });
-  log(C, `${p.name} drew a ${deck === 'trip' ? 'Lucky Trip' : 'Postcard'}: “${card.text}”`);
+  C.ev.push({ type: 'card', seat, text: card.text });
+  log(C, `🎁 ${p.name}: “${card.text}”`);
   const [kind, x, y] = card.a;
   const others = active(s).filter(i => i !== seat);
   switch (kind) {
-    case 'goto': moveTo(C, seat, x); land(C, seat); break;
-    case 'airport': {
-      const to = AIRPORTS.find(a => a > p.pos) ?? AIRPORTS[0];
-      moveTo(C, seat, to); land(C, seat, { double: true }); break;
-    }
-    case 'utility': {
-      const to = UTILITIES.find(u => u > p.pos) ?? UTILITIES[0];
-      moveTo(C, seat, to); land(C, seat, { utilMult: 10 }); break;
-    }
     case 'gain': gain(C, seat, x); break;
-    case 'pay': charge(C, seat, feeDest(s), x, 'card'); break;
-    case 'pass': p.cards.push(deck); break;
+    case 'pay': charge(C, seat, 'bank', x, 'surprise'); break;
+    case 'goto': moveTo(C, seat, x); land(C, seat); break;
+    case 'forward': moveTo(C, seat, (p.pos + x) % N_SPACES, { steps: x }); land(C, seat); break;
     case 'back': moveBack(C, seat, x); land(C, seat); break;
     case 'jail': sendToJail(C, seat); break;
     case 'repairs': {
       let total = 0;
       for (const pr of Object.values(s.props)) if (pr.owner === seat && pr.houses) total += pr.houses === 5 ? y : pr.houses * x;
-      charge(C, seat, feeDest(s), total, 'repairs');
+      charge(C, seat, 'bank', total, 'repairs');
       break;
     }
-    case 'payEach': for (const o of others) charge(C, seat, o, x, 'card'); break;
+    case 'payEach': for (const o of others) charge(C, seat, o, x, 'surprise'); break;
     case 'collectEach': for (const o of others) charge(C, o, seat, x, 'birthday'); break;
   }
 }
@@ -263,8 +242,7 @@ function drawCard(C, seat, deck) {
 function after(C) {
   const s = C.s;
   if (s.phase === 'buy' || s.phase === 'auction' || s.over) return;
-  const p = s.players[s.turn];
-  s.phase = s.again && !p.jail ? 'roll' : 'end';
+  s.phase = 'end';
 }
 
 function advanceTurn(C) {
@@ -275,7 +253,7 @@ function advanceTurn(C) {
     s.round++;
     if (s.settings.maxRounds && s.round > s.settings.maxRounds) return finishRichest(C, 'rounds');
   }
-  s.turn = next; s.phase = 'roll'; s.again = false; s.doubles = 0; s.pending = null;
+  s.turn = next; s.phase = 'roll'; s.pending = null;
   C.ev.push({ type: 'turn', seat: next });
 }
 
@@ -286,7 +264,7 @@ function finish(C, winner, reason) {
   s.over = { winner, reason, ranking };
   s.phase = 'over'; s.auction = null; s.pending = null; s.debts = []; s.offers = [];
   C.ev.push({ type: 'win', seat: winner, reason });
-  const why = { last: 'is the last tycoon standing', target: `reached ${money(s.settings.targetWorth)}`, rounds: 'is the richest after the final round' }[reason];
+  const why = { last: 'is the last one standing', target: `reached ${money(s.settings.targetWorth)}`, rounds: 'is the richest after the final round' }[reason];
   log(C, `🏆 ${nm(s, winner)} ${why}!`);
 }
 function finishRichest(C, reason) {
@@ -310,13 +288,8 @@ function bankrupt(C, seat, creditor) {
     if (toPlayer) pr.owner = creditor;
     else { pr.owner = null; pr.mortgaged = false; }
   }
-  if (toPlayer) {
-    s.players[creditor].cash += Math.max(0, p.cash);
-    s.players[creditor].cards.push(...p.cards);
-  } else {
-    for (const d of p.cards) s.decks[d].push(d === 'trip' ? 't9' : 'p5');
-  }
-  p.cash = 0; p.cards = []; p.bankrupt = true; p.jail = false;
+  if (toPlayer) s.players[creditor].cash += Math.max(0, p.cash);
+  p.cash = 0; p.bankrupt = true; p.jail = false;
   s.debts = s.debts.filter(d => d.from !== seat && d.to !== seat);
   s.offers = s.offers.filter(o => o.from !== seat && o.to !== seat);
   C.ev.push({ type: 'bankrupt', seat, to: toPlayer ? creditor : 'bank' });
@@ -366,55 +339,35 @@ const MOVES = {
   roll(C, seat) {
     needTurn(C, seat, 'roll');
     const s = C.s, p = s.players[seat];
-    const d = [die(C.rng), die(C.rng)], total = d[0] + d[1], dbl = d[0] === d[1];
-    s.dice = d;
-    C.ev.push({ type: 'roll', seat, dice: d });
+    const d = die(C.rng);
+    s.dice = [d];
+    C.ev.push({ type: 'roll', seat, dice: [d] });
     if (p.jail) {
-      s.again = false;
-      if (dbl) {
+      if (d >= 5) {
         p.jail = false; p.jailTurns = 0;
-        log(C, `${p.name} rolled doubles and left Customs.`);
+        log(C, `${p.name} rolled a ${d} and broke out of Jail.`);
       } else if (++p.jailTurns >= 3) {
         p.jail = false; p.jailTurns = 0;
         log(C, `${p.name} paid the fine after three tries.`);
-        charge(C, seat, feeDest(s), JAIL_FINE, 'Customs fine');
+        charge(C, seat, 'bank', JAIL_FINE, 'jail fine');
       } else {
-        log(C, `${p.name} rolled ${d[0]}+${d[1]} and stays in Customs.`);
+        log(C, `${p.name} rolled a ${d} and stays in Jail.`);
         s.phase = 'end';
         return;
       }
-    } else if (dbl) {
-      if (++s.doubles >= 3) {
-        log(C, `${p.name} rolled three doubles in a row. Suspicious!`);
-        sendToJail(C, seat); s.phase = 'end';
-        return;
-      }
-      s.again = true;
-    } else s.again = false;
-    log(C, `${p.name} rolled ${d[0]}+${d[1]}.`);
-    moveTo(C, seat, (p.pos + total) % N_SPACES, { steps: total });
+    } else log(C, `${p.name} rolled a ${d}.`);
+    moveTo(C, seat, (p.pos + d) % N_SPACES, { steps: d });
     land(C, seat);
     after(C);
   },
   payJail(C, seat) {
     needTurn(C, seat, 'roll');
     const s = C.s, p = s.players[seat];
-    if (!p.jail) fail('You’re not in Customs');
+    if (!p.jail) fail('You’re not in Jail');
     if (p.cash < JAIL_FINE) fail('Not enough cash for the fine');
-    transfer(C, seat, feeDest(s), JAIL_FINE, 'Customs fine');
+    transfer(C, seat, 'bank', JAIL_FINE, 'jail fine');
     p.jail = false; p.jailTurns = 0;
     C.ev.push({ type: 'free', seat });
-  },
-  useCard(C, seat) {
-    needTurn(C, seat, 'roll');
-    const s = C.s, p = s.players[seat];
-    if (!p.jail) fail('You’re not in Customs');
-    if (!p.cards.length) fail('You have no Customs pass');
-    const deck = p.cards.pop();
-    s.decks[deck].push(deck === 'trip' ? 't9' : 'p5');
-    p.jail = false; p.jailTurns = 0;
-    C.ev.push({ type: 'free', seat });
-    log(C, `${p.name} used a Customs pass.`);
   },
   buy(C, seat) {
     needTurn(C, seat, 'buy');
@@ -430,12 +383,8 @@ const MOVES = {
   decline(C, seat) {
     needTurn(C, seat, 'buy');
     const s = C.s, pos = s.pending;
-    if (s.settings.auctions && active(s).length > 1) {
-      s.auction = { pos, bid: 0, bidder: null, passed: [] };
-      s.phase = 'auction';
-      C.ev.push({ type: 'auction', pos });
-      log(C, `🔨 ${BOARD[pos].name} is up for auction.`);
-    } else {
+    if (s.settings.auctions && active(s).length > 1) startAuction(C, pos);
+    else {
       s.pending = null; s.phase = 'end';
       after(C);
     }
@@ -519,12 +468,10 @@ const MOVES = {
       const props = [...new Set((x.props || []).map(Number))];
       for (const p of props) { const e = tradeable(s, owner, p); if (e) fail(e); }
       const cash = Math.max(0, Math.floor(Number(x.cash) || 0));
-      const cards = Math.max(0, Math.floor(Number(x.cards) || 0));
-      if (cards > s.players[owner].cards.length) fail('Not enough Customs passes');
-      return { cash, props, cards };
+      return { cash, props, cards: 0 };
     };
     const give = side(mv.give, seat), get = side(mv.get, to);
-    if (!give.cash && !give.props.length && !give.cards && !get.cash && !get.props.length && !get.cards) fail('The offer is empty');
+    if (!give.cash && !give.props.length && !get.cash && !get.props.length) fail('The offer is empty');
     if (give.cash > s.players[seat].cash) fail('You don’t have that much cash');
     const offer = { id: s.nextOfferId++, from: seat, to, give, get };
     s.offers.push(offer);
@@ -538,13 +485,11 @@ const MOVES = {
     const check = (x, owner) => {
       for (const p of x.props) { const e = tradeable(s, owner, p); if (e) fail(e); }
       if (x.cash > s.players[owner].cash) fail(`${nm(s, owner)} doesn’t have ${money(x.cash)} right now`);
-      if (x.cards > s.players[owner].cards.length) fail('Customs pass no longer available');
     };
     check(o.give, o.from); check(o.get, o.to);
     const move = (x, from, to) => {
       for (const p of x.props) s.props[p].owner = to;
       s.players[from].cash -= x.cash; s.players[to].cash += x.cash;
-      for (let i = 0; i < x.cards; i++) s.players[to].cards.push(s.players[from].cards.pop());
     };
     move(o.give, o.from, o.to); move(o.get, o.to, o.from);
     s.offers = s.offers.filter(x => x !== o);
@@ -604,7 +549,7 @@ export function bot(s, seat, level, rng) {
   }
   const offer = s.offers.find(o => o.to === seat);
   if (offer) {
-    const val = (x, owner, receiver) => x.cash + x.cards * 50 + x.props.reduce((t, p) => t + propValue(s, receiver, p, level), 0);
+    const val = (x, owner, receiver) => x.cash + x.props.reduce((t, p) => t + propValue(s, receiver, p, level), 0);
     const gain = val(offer.give, offer.from, seat), loss = val(offer.get, seat, offer.from) + offer.get.props.reduce((t, p) => t + (ownsGroup(s, seat, BOARD[p].group) ? 400 : 0), 0);
     const bar = level === 'hard' ? 1.3 : level === 'normal' ? 1.1 : 0.6 + rng() * 0.8;
     const ok = gain >= loss * bar && offer.get.cash <= me.cash;
@@ -621,11 +566,7 @@ export function bot(s, seat, level, rng) {
   }
   if (s.turn !== seat) return { type: 'payDebt' };
   if (s.phase === 'roll') {
-    if (me.jail) {
-      if (me.cards.length) return { type: 'useCard' };
-      const early = s.round < 12;
-      if (me.cash >= JAIL_FINE + reserve && (level !== 'hard' || early)) return { type: 'payJail' };
-    }
+    if (me.jail && me.cash >= JAIL_FINE + reserve && (level !== 'hard' || s.round < 10)) return { type: 'payJail' };
     return { type: 'roll' };
   }
   if (s.phase === 'buy') {
@@ -654,28 +595,29 @@ export function botOptional(s) { return s.over ? [] : s.offers.map(o => o.to); }
 export function animTime(events) {
   let t = 0;
   for (const e of events) {
-    if (e.type === 'roll') t += 800;
-    else if (e.type === 'move') t += e.fly || !e.steps ? 600 : Math.abs(e.steps) * (Math.abs(e.steps) > 8 ? 95 : 120) + 200;
+    if (e.type === 'roll') t += 750;
+    else if (e.type === 'move') t += e.fly || !e.steps ? 650 : Math.abs(e.steps) * STEP_MS + 150;
     else if (e.type === 'card') t += Math.min(3600, 1500 + e.text.length * 22);
     else if (e.type === 'pay' || e.type === 'buy') t += 350;
     else if (['jail', 'bankrupt', 'auction', 'turn', 'win'].includes(e.type)) t += 500;
   }
   return t;
 }
+export const STEP_MS = 190;
 
 // ---------------------------------------------------------------- game interface
 export function setup(players, settings, rng) {
   const st = cleanSettings(settings);
   const props = {};
   BOARD.forEach((_, i) => { if (isOwnable(i)) props[i] = { owner: null, houses: 0, mortgaged: false }; });
-  const ids = d => Object.keys(CARDS).filter(k => CARDS[k].deck === d);
   return {
+    v: 2,
     settings: st,
-    players: players.map(p => ({ name: p.name, avatar: p.avatar, cash: st.startCash, pos: 0, jail: false, jailTurns: 0, cards: [], bankrupt: false })),
-    props, turn: 0, phase: 'roll', again: false, doubles: 0, dice: null, pending: null,
+    players: players.map(p => ({ name: p.name, avatar: p.avatar, cash: st.startCash, pos: 0, jail: false, jailTurns: 0, bankrupt: false })),
+    props, turn: 0, phase: 'roll', dice: null, pending: null,
     auction: null, debts: [], offers: [], nextOfferId: 1,
-    decks: { trip: shuffle(ids('trip'), rng), post: shuffle(ids('post'), rng) },
-    round: 1, pot: 0, log: [`Round 1 — ${players[0].name} starts.`], over: null,
+    deck: shuffle(CARDS.map((_, i) => i), rng),
+    round: 1, log: [`Round 1 — ${players[0].name} starts.`], over: null,
   };
 }
 
@@ -699,9 +641,9 @@ export function waitingFor(s) {
   return [s.turn];
 }
 
-// What clients see: everything except the order of the card decks.
+// What clients see: everything except the order of the Surprise cards.
 export function view(s, seat) { // eslint-disable-line no-unused-vars
-  return { ...s, decks: { trip: s.decks.trip.length, post: s.decks.post.length } };
+  return { ...s, deck: s.deck.length };
 }
 
 export function summary(s) {
@@ -712,16 +654,25 @@ export function summary(s) {
 export { GameError };
 
 export default {
-  id: 'tycoon',
-  name: 'World Tycoon',
-  emoji: '🌍',
-  blurb: 'Buy cities around the world, build hotels, and squeeze rent out of your family.',
+  id: 'bankroll',
+  name: 'Bankroll',
+  emoji: '💰',
+  blurb: 'Roll one die, buy cities around the world, build hotels, and collect rent from your family.',
   minPlayers: 2,
   maxPlayers: 4,
   defaultPlayers: 4,
   settings: SETTINGS,
   defaultSettings,
-  setup, move, waitingFor, view, summary, bot, botOptional, animTime,
+  setup, move, waitingFor, view, summary, bot, botOptional, animTime, check,
   resignMove: { type: 'bankrupt' }, // used when the admin takes a player out of a running game
-  ui: './tycoon/ui.js',
+  ui: './bankroll/ui.js',
 };
+
+export function check(s) {
+  for (const p of s.players) if (p.cash < 0) throw new Error('negative cash');
+  for (const [pos, pr] of Object.entries(s.props)) {
+    if (pr.owner !== null && s.players[pr.owner].bankrupt) throw new Error('owned by bankrupt');
+    if (pr.houses && pr.mortgaged) throw new Error('houses on mortgaged');
+    if (pr.houses && !ownsGroup(s, pr.owner, BOARD[pos].group)) throw new Error('houses without set');
+  }
+}

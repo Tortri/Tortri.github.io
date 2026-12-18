@@ -122,7 +122,14 @@ export class Lobby extends DurableObject {
 
   // ---------------------------------------------------------------- rooms
   rooms() {
-    return this.sql.exec('SELECT data FROM rooms ORDER BY updated DESC').toArray().map(r => JSON.parse(r.data));
+    const all = this.sql.exec('SELECT data FROM rooms ORDER BY updated DESC').toArray().map(r => JSON.parse(r.data));
+    // Tables of games that no longer exist (e.g. the old World Tycoon) are removed for good.
+    const gone = all.filter(r => !GAMES[r.game]);
+    for (const r of gone) {
+      this.sql.exec('DELETE FROM rooms WHERE id = ?', r.id);
+      this.ctx.waitUntil?.(this.env.ROOM.get(this.env.ROOM.idFromName(r.id)).adminDelete().catch(() => {}));
+    }
+    return gone.length ? all.filter(r => GAMES[r.game]) : all;
   }
   getRoom(id) {
     const r = this.sql.exec('SELECT data FROM rooms WHERE id = ?', id).toArray()[0];

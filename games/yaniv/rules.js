@@ -16,11 +16,16 @@ const SETTINGS = [
     options: [{ value: 0, label: 'Off' }, { value: 50, label: 'On 50s' }, { value: 100, label: 'On 100s' }],
     hint: 'Land exactly on a multiple and your score drops by 50.' },
   { key: 'jokers', label: 'Jokers', type: 'choice', default: 2, options: opt([0, 2, 4]) },
+  { key: 'slap', label: 'Smackdown', type: 'toggle', default: true,
+    hint: 'Draw a card from the deck that matches what you just threw? Smack it down on the pile too.' },
 ];
 export function defaultSettings() { return Object.fromEntries(SETTINGS.map(s => [s.key, s.default])); }
 function clean(input = {}) {
   const out = defaultSettings();
-  for (const s of SETTINGS) if (s.options.some(o => o.value === input[s.key])) out[s.key] = input[s.key];
+  for (const s of SETTINGS) {
+    const v = input[s.key];
+    if (s.type === 'toggle' ? typeof v === 'boolean' : s.options.some(o => o.value === v)) out[s.key] = v;
+  }
   return out;
 }
 
@@ -51,6 +56,18 @@ export function arrangeGroup(cards) {
   return out;
 }
 const isRun = g => g.length >= 3 && !g.every(c => isJoker(c) || rankOf(c) === rankOf(g.find(x => !isJoker(x)) || 'X'));
+// Smackdown: a card drawn from the deck that matches the group just thrown (same rank, or extends the run).
+export function canSlap(group, card) {
+  if (!card || isJoker(card) || !group?.length) return false;
+  const nat = group.filter(c => !isJoker(c));
+  if (!nat.length) return false;
+  if (!isRun(group)) return rankOf(card) === rankOf(nat[0]);
+  if (suitOf(card) !== suitOf(nat[0])) return false;
+  const i0 = group.findIndex(c => !isJoker(c));
+  const low = rankOf(group[i0]) - i0, high = low + group.length - 1;
+  return rankOf(card) === low - 1 || rankOf(card) === high + 1;
+}
+
 // Cards that may be taken from the previous discard: any card of a set, the ends of a run.
 export function takeable(top) {
   if (!top.length) return [];
@@ -163,6 +180,25 @@ const MOVES = {
     p.hand = hand;
     ev.push({ type: 'play', seat, cards: group, take: mv.take === 'deck' ? 'deck' : drew, drew });
     log(s, `${p.name} discarded ${group.length > 1 ? `${group.length} cards` : 'a card'} and took ${mv.take === 'deck' ? 'from the deck' : 'from the pile'}.`);
+    if (s.settings.slap && mv.take === 'deck' && canSlap(group, drew)) {
+      s.phase = 'slap'; s.slap = { seat, card: drew };       // they may smack it down before the next player goes
+      return;
+    }
+    s.turn = nextAlive(s, seat);
+  },
+  slap(s, seat, mv, rng, ev) {
+    if (s.phase !== 'slap' || s.slap?.seat !== seat) fail('Nothing to smack down');
+    const p = s.players[seat], card = s.slap.card;
+    if (!takeCards(p.hand, [card])) fail('You don’t have that card any more');
+    s.top = arrangeGroup([...s.top, card]) || [...s.top, card];
+    ev.push({ type: 'slap', seat, card });
+    log(s, `💥 ${p.name} smacked down a card!`);
+    s.phase = 'play'; s.slap = null;
+    s.turn = nextAlive(s, seat);
+  },
+  keep(s, seat) {
+    if (s.phase !== 'slap' || s.slap?.seat !== seat) fail('Nothing to keep');
+    s.phase = 'play'; s.slap = null;
     s.turn = nextAlive(s, seat);
   },
   next(s, seat, mv, rng, ev) {
@@ -177,6 +213,7 @@ const MOVES = {
     ev.push({ type: 'out', seat });
     log(s, `${p.name} left the game.`);
     if (finishIfDone(s, ev)) return;
+    if (s.phase === 'slap' && s.slap?.seat === seat) { s.phase = 'play'; s.slap = null; }
     if (s.turn === seat) s.turn = nextAlive(s, seat);
     if (s.starter === seat) s.starter = nextAlive(s, seat);
   },
@@ -197,6 +234,7 @@ export function move(state, seat, mv, rng) {
 export function waitingFor(s) {
   if (s.over) return [];
   if (s.phase === 'reveal') return [s.starter];
+  if (s.phase === 'slap') return [s.slap.seat];
   return [s.turn];
 }
 
@@ -204,6 +242,7 @@ export function view(s, seat) {
   return {
     ...s,
     deck: s.deck.length, pile: s.pile.length,
+    slap: s.slap ? { seat: s.slap.seat, card: s.slap.seat === seat ? s.slap.card : null } : null,
     players: s.players.map((p, i) => ({ ...p, hand: i === seat ? p.hand : null, count: p.hand.length })),
   };
 }
@@ -223,6 +262,7 @@ export function animTime(events) {
   for (const e of events) {
     if (e.type === 'deal') t += 1400;
     else if (e.type === 'play') t += 900;
+    else if (e.type === 'slap') t += 700;
     else if (e.type === 'reveal') t += 4200;
     else if (e.type === 'win') t += 1000;
   }
@@ -251,7 +291,9 @@ function legalGroups(hand) {
 }
 export function bot(s, seat, level, rng) {
   if (s.phase === 'reveal') return { type: 'next' };
+  if (s.phase === 'slap') return { type: level === 'easy' && rng() < 0.3 ? 'keep' : 'slap' };
   const me = s.players[seat], hand = me.hand, total = handValue(hand);
+  if (!hand.length) return { type: 'yaniv' };
   const opp = alive(s).filter(i => i !== seat);
   const minOpp = Math.min(...opp.map(i => s.players[i].count));
   if (total <= s.settings.yanivAt) {
@@ -283,7 +325,7 @@ export function bot(s, seat, level, rng) {
 }
 export function check(s) {
   const n = s.deck.length + s.pile.length + s.top.length + s.players.reduce((t, p) => t + p.hand.length, 0);
-  if (!s.over && s.phase === 'play' && n !== 52 + s.settings.jokers) throw new Error('card count ' + n);
+  if (!s.over && (s.phase === 'play' || s.phase === 'slap') && n !== 52 + s.settings.jokers) throw new Error('card count ' + n);
 }
 
 export { GameError };

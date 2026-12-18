@@ -70,14 +70,14 @@
 .pile-label { font-size: 12px; font-weight: 800; color: #E4FFF3; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
 .stack { position: relative; }
 .deck-stack { position: relative; cursor: pointer; border: 0; background: none; padding: 0; }
-.deck-stack .pc { --cw: 60px; }
+.deck-stack .pc { --cw: 66px; }
 .deck-stack::before, .deck-stack::after { content: ''; position: absolute; inset: 0; border-radius: 9px; background: var(--table); border: 2.5px solid var(--ink); }
 .deck-stack::before { translate: 4px 4px; } .deck-stack::after { translate: 2px 2px; }
 .deck-stack .pc { position: relative; z-index: 1; }
 .deck-stack.pick .pc { animation: pickPulse 1.1s ease-in-out infinite; }
 .deck-count { position: absolute; z-index: 2; right: -8px; top: -8px; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 0 6px; font-size: 12px; font-weight: 800; }
 .fan { display: flex; }
-.fan .pc { --cw: 58px; margin-left: -26px; }
+.fan .pc { --cw: 64px; margin-left: -28px; }
 .fan .pc:first-child { margin-left: 0; }
 
 .ct-me { margin-top: 12px; }
@@ -87,12 +87,15 @@
 .me-badge { margin-left: auto; font-size: 14px; }
 .me-badge b { font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--sun); }
 .ct-hand {
-  --n: 5; display: flex; justify-content: center; padding: 22px 4px 6px; min-height: 120px;
+  --n: 5; display: flex; justify-content: center; padding: 24px 4px 8px; min-height: 140px;
 }
-.ct-hand .pc { --cw: var(--hcw, 60px); margin-left: calc(var(--cw) * -.36); cursor: pointer; }
+.ct-hand .pc { --cw: var(--hcw, 70px); margin-left: var(--hm, -8px); cursor: pointer; }
 .ct-hand .pc:first-child { margin-left: 0; }
-.ct-hand .pc.gap { margin-left: calc(var(--cw) * .12); }
-.ct-dock { margin-top: 6px; min-height: 58px; }
+.ct-hand .pc.gap { margin-left: calc(var(--hm, -8px) + 10px); }
+.ct-dock { margin-top: 8px; min-height: 62px; }
+.ct-dock .btn { min-height: 58px; font-size: 19px; }
+.ct-dock .btn.big { min-height: 66px; font-size: 27px; }
+.ct-dock .btn.small { min-height: 44px; font-size: 16px; }
 .ct-tabs { margin: 16px 0 10px; }
 .dock-card { padding: 12px; }
 .dock-card.wait { display: flex; align-items: center; gap: 10px; font-weight: 600; min-height: 58px; }
@@ -135,3 +138,10 @@
 .raise-head b { font-family: var(--display); font-weight: 400; font-size: 30px; }
 .raise-slider { width: 100%; margin: 8px 0 12px; accent-color: var(--ink); height: 28px; }
 .bid-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+/* Yaniv smackdown */
+.smack { animation: smack 0.7s ease-in-out infinite; background: var(--tomato) !important; color: #fff; font-family: var(--display); font-size: 30px !important; letter-spacing: .5px; }
+@keyframes smack { 0%, 100% { transform: scale(1) rotate(-1deg); box-shadow: 0 4px 0 var(--ink), 0 0 0 0 rgba(255,90,78,.6); }
+  50% { transform: scale(1.04) rotate(1deg); box-shadow: 0 4px 0 var(--ink), 0 0 0 10px rgba(255,90,78,0); } }
+.smack-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.smack-row .pc { --cw: 62px; }

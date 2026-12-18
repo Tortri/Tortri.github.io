@@ -180,9 +180,10 @@ export class Room extends DurableObject {
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server);
     server.serializeAttachment(user);
-    if (!this.meta) {
+    if (!this.meta || !this.game) {
       server.send(JSON.stringify({ t: 'deleted', reason: 'missing' }));
       server.close(4000, 'missing');
+      if (this.meta) this.ctx.waitUntil?.(this.destroy('missing'));
     } else {
       server.send(JSON.stringify(this.snapshot(this.seatOf(user.name))));
       this.broadcast({ t: 'presence', online: this.online() });
