@@ -2,14 +2,14 @@
 // 28 spaces: 4 corners, and on each side a street of 2, one infrastructure space, and a street of 3.
 
 export const GROUPS = {
-  brown:  { color: '#A0613A', house: 50 },
-  sky:    { color: '#5CCFF5', house: 50 },
-  pink:   { color: '#FF6FB5', house: 100 },
-  orange: { color: '#FF9F1C', house: 100 },
-  red:    { color: '#FF4D4D', house: 150 },
-  yellow: { color: '#FFD23F', house: 150 },
-  green:  { color: '#26C467', house: 200 },
-  navy:   { color: '#3A5BFF', house: 200 },
+  brown:  { color: '#8DC34A', house: 50 },
+  sky:    { color: '#3FA9F5', house: 50 },
+  pink:   { color: '#D94F86', house: 100 },
+  orange: { color: '#F5A11B', house: 100 },
+  red:    { color: '#26A98B', house: 150 },
+  yellow: { color: '#C07A45', house: 150 },
+  green:  { color: '#7E4CCB', house: 200 },
+  navy:   { color: '#FF5A36', house: 200 },
   infra:  { color: '#9AA3C7' },
 };
 

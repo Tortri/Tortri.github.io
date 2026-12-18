@@ -18,9 +18,9 @@ const side = pos => (pos % 7 === 0 ? 'corner' : pos < 7 ? 'bottom' : pos < 14 ? 
 const OUT = { bottom: [0, 1], top: [0, -1], left: [-1, 0], right: [1, 0], corner: [0, 0] };
 const GROUP_ORDER = ['brown', 'sky', 'pink', 'orange', 'red', 'yellow', 'green', 'navy', 'infra'];
 const CORNER = {
-  start: s => `<span class="ce">🏁</span><b>Start</b><small>+$${s?.settings.goSalary ?? 200}</small>`,
-  surprise: () => '<span class="ce">🎁</span><b>Surprise</b>',
-  jail: () => '<span class="ce">🔒</span><b>Jail</b>',
+  start: () => '<span class="ce">🏁</span><b>Start</b>',
+  surprise: () => '<span class="ce">❔</span><b>Surprise</b>',
+  jail: () => '<span class="ce">🚔</span><b>Jail</b>',
   auction: () => '<span class="ce">🔨</span><b>Auction</b>',
 };
 
@@ -35,16 +35,18 @@ class BankrollUI {
         <div class="br-board">
           ${BOARD.map((sp, i) => this.cellHTML(sp, i)).join('')}
           <div class="br-center">
-            <div class="br-players"></div>
-            <div class="br-mid"><div class="br-die"></div><div class="br-status" aria-live="polite"></div></div>
-            <div class="br-dock"></div>
-            <div class="br-links">
-              <button data-sheet="cities">🏙️ Cities</button>
-              <button data-sheet="trades">🤝 Trade<span class="badge hidden"></span></button>
-              <button data-sheet="log" aria-label="Log">📜</button>
-            </div>
+            <div class="br-goal"></div>
+            <div class="br-die"></div>
+            <div class="br-status" aria-live="polite"></div>
           </div>
           <div class="br-tokens"></div>
+        </div>
+        <div class="br-players"></div>
+        <div class="br-dock"></div>
+        <div class="br-links">
+          <button data-sheet="cities">🏙️ Cities</button>
+          <button data-sheet="trades">🤝 Trade<span class="badge hidden"></span></button>
+          <button data-sheet="log">📜 Log</button>
         </div>
       </div>`;
     this.board = root.querySelector('.br-board');
@@ -53,33 +55,26 @@ class BankrollUI {
     this.playersEl = root.querySelector('.br-players');
     this.dock = root.querySelector('.br-dock');
     this.statusEl = root.querySelector('.br-status');
-    this.dice = new this.kit.Dice(root.querySelector('.br-die'), { count: 1, size: 52 });
-    this.board.addEventListener('click', e => {
+    this.goalEl = root.querySelector('.br-goal');
+    this.dice = new this.kit.Dice(root.querySelector('.br-die'), { count: 1, size: 64 });
+    root.querySelector('.br').addEventListener('click', e => {
       const c = e.target.closest('.cell'); if (c) { this.kit.sound.play('tap'); return this.propertySheet(Number(c.dataset.pos)); }
       const l = e.target.closest('[data-sheet]'); if (l) { this.kit.sound.play('tap'); return this.openSheet(l.dataset.sheet); }
       const pl = e.target.closest('.pl[data-seat]'); if (pl) { this.kit.sound.play('tap'); return this.playerSheet(Number(pl.dataset.seat)); }
     });
     this.dock.onclick = e => this.onDock(e);
-    this.fit = () => {
-      const top = this.board.getBoundingClientRect().top + window.scrollY;
-      const vh = window.visualViewport?.height || innerHeight;
-      const w = this.board.clientWidth;
-      const h = Math.max(Math.min(vh - top - 10, w * 2.1), w * 1.05);
-      this.board.style.height = `${Math.round(h)}px`;
-      this.placeTokens();
-    };
+    this.fit = () => this.placeTokens();
     addEventListener('resize', this.fit);
     this.ro = new ResizeObserver(() => this.placeTokens());
     this.ro.observe(this.board);
-    requestAnimationFrame(this.fit);
   }
 
   cellHTML(sp, i) {
     const [r, c] = place(i), sd = side(i);
-    if (sd === 'corner') return `<button class="cell corner t-${sp.type}" data-pos="${i}" style="grid-area:${r}/${c}" aria-label="${sp.name}">${CORNER[sp.type]()}</button>`;
-    const band = sp.type === 'city' ? `<span class="band" style="background:${GROUPS[sp.group].color}"><span class="houses"></span></span>` : '';
-    return `<button class="cell ${sd} t-${sp.type}" data-pos="${i}" style="grid-area:${r}/${c}" aria-label="${sp.name}">${band}
-      <span class="fl">${sp.flag}</span><span class="nm">${sp.short}</span><span class="pr">$${sp.price}</span></button>`;
+    const at = `data-pos="${i}" style="grid-area:${r}/${c}${sp.group ? `;--g:${GROUPS[sp.group].color}` : ''}" aria-label="${sp.name}"`;
+    if (sd === 'corner') return `<button class="cell corner t-${sp.type}" ${at}>${CORNER[sp.type]()}</button>`;
+    if (sp.type === 'infra') return `<button class="cell t-infra" ${at}><span class="il">${sp.name}</span><span class="ico">${sp.flag}</span><span class="pr">$${sp.price}</span></button>`;
+    return `<button class="cell t-city" ${at}><span class="pr">$${sp.price}</span><span class="nm">${sp.name}</span></button>`;
   }
 
   // ------------------------------------------------------------------ helpers
@@ -94,23 +89,18 @@ class BankrollUI {
     this.busy = false;
     if (btn?.isConnected) btn.disabled = false;
   }
-  // Where a token sits inside a cell: in the outer part, away from the name and price.
+  // Where a token sits inside a cell: the lower part, so the price stays readable.
   spot(pos, k = 0, n = 1) {
-    const el = this.cells[pos], sd = side(pos);
+    const el = this.cells[pos];
     const w = el.offsetWidth, h = el.offsetHeight;
-    let x = el.offsetLeft + w / 2, y = el.offsetTop + h / 2;
-    if (sd === 'top') y = el.offsetTop + h * 0.2;
-    else if (sd === 'left') { x -= 5; y = el.offsetTop + h * 0.8; }
-    else if (sd === 'right') { x += 5; y = el.offsetTop + h * 0.8; }
-    else y = el.offsetTop + h * (sd === 'corner' ? 0.86 : 0.8);   // bottom row and corners
+    let x = el.offsetLeft + w / 2, y = el.offsetTop + h * 0.76;
     if (n > 1) {
-      const t = this.tokenSize();
       const [dx, dy] = [[-1, -1], [1, -1], [-1, 1], [1, 1]][k % 4];
-      x += dx * t * 0.5; y += dy * t * 0.3;
+      x += dx * w * 0.2; y += dy * h * 0.1;
     }
     return [x, y];
   }
-  tokenSize() { return Math.max(13, Math.min(20, this.cells[1].offsetWidth * 0.36)); }
+  tokenSize() { return Math.max(12, Math.min(20, this.cells[1].offsetWidth * 0.3)); }
 
   // ------------------------------------------------------------------ server updates
   async update(snap, events) {
@@ -216,7 +206,7 @@ class BankrollUI {
     sound.play('card');
     const card = document.createElement('div');
     card.className = 'ty-card';
-    card.innerHTML = `<div class="ty-card-in"><div class="ty-card-head">🎁 Surprise</div><p>${esc(ev.text)}</p><small>${esc(this.s.players[ev.seat]?.name || '')}</small></div>`;
+    card.innerHTML = `<div class="ty-card-in"><div class="ty-card-head">❔ Surprise</div><p>${esc(ev.text)}</p><small>${esc(this.s.players[ev.seat]?.name || '')}</small></div>`;
     document.body.append(card);
     return new Promise(res => {
       let done = false;
@@ -237,15 +227,14 @@ class BankrollUI {
     const s = this.s;
     this.cells.forEach((c, i) => {
       const pr = s.props[i];
-      if (BOARD[i].type === 'start') c.innerHTML = CORNER.start(s);
       if (!pr) return;
+      const sp = BOARD[i];
       c.classList.toggle('owned', pr.owner !== null);
       c.classList.toggle('mortgaged', !!pr.mortgaged);
       if (pr.owner !== null) c.style.setProperty('--own', `var(--seat-${pr.owner})`); else c.style.removeProperty('--own');
-      const h = c.querySelector('.houses');
-      if (h) h.innerHTML = pr.houses === 5 ? '<i class="hotel"></i>' : '<i></i>'.repeat(pr.houses);
-      const prEl = c.querySelector('.pr');
-      prEl.textContent = pr.owner === null ? `$${BOARD[i].price}` : pr.mortgaged ? 'mortgaged' : `rent $${rentFor(s, i)}`;
+      const el = c.querySelector('.pr');
+      const houses = pr.houses === 5 ? '🏨 ' : pr.houses ? '🏠'.repeat(pr.houses) + ' ' : '';
+      el.innerHTML = pr.owner === null ? `$${sp.price}` : pr.mortgaged ? 'mortgaged' : `${houses ? `<i class="hs">${houses}</i>` : ''}$${rentFor(s, i)}`;
     });
     const here = s.auction?.pos ?? s.pending;
     this.cells.forEach((c, i) => c.classList.toggle('focus', i === here));
@@ -287,9 +276,13 @@ class BankrollUI {
     const online = new Set((this.snap?.room.online || []).map(n => n.toLowerCase()));
     const bots = new Set((this.snap?.room.players || []).filter(p => p.bot).map(p => p.name.toLowerCase()));
     const act = new Set(this.waitingSeats());
+    this.playersEl.style.setProperty('--n', s.players.length);
     if (this.playersEl.children.length !== s.players.length) {
       this.playersEl.innerHTML = s.players.map((p, i) => `<button class="pl" data-seat="${i}" style="--c:var(--seat-${i})">
-        <i class="dot"></i><span class="pl-nm">${esc(p.name)}</span><span class="pl-tag"></span><b class="cash" data-cash="${p.cash}">${this.money(p.cash)}</b></button>`).join('');
+        <span class="pl-av">${esc(p.avatar)}<i class="pl-tok"></i></span>
+        <span class="pl-txt"><span class="pl-nm">${esc(p.name)}</span>
+          <span class="pl-money"><b class="cash" data-cash="${p.cash}">${this.money(p.cash)}</b> <small class="worth"></small></span></span>
+        <span class="pl-tag"></span></button>`).join('');
     }
     s.players.forEach((p, i) => {
       const r = this.row(i);
@@ -297,7 +290,8 @@ class BankrollUI {
       r.classList.toggle('broke', p.bankrupt);
       r.classList.toggle('me', i === this.my);
       r.classList.toggle('away', !online.has(p.name.toLowerCase()) && !bots.has(p.name.toLowerCase()));
-      r.querySelector('.pl-tag').textContent = p.bankrupt ? '💥' : p.jail ? '🔒' : bots.has(p.name.toLowerCase()) ? '🤖' : '';
+      r.querySelector('.pl-tag').textContent = p.bankrupt ? '💥' : p.jail ? '🚔' : '';
+      r.querySelector('.worth').textContent = `(${this.money(worth(s, i))})`;
       if (!keepCash) this.tweenCash(r.querySelector('.cash'), p.cash);
     });
   }
@@ -315,17 +309,17 @@ class BankrollUI {
     requestAnimationFrame(step);
   }
   renderStatus() {
-    const s = this.s, my = this.my;
+    const s = this.s, my = this.my, st = s.settings;
     const nm = i => s.players[i].name;
     let text;
     if (s.over) text = `🏆 ${nm(s.over.winner)} wins!`;
     else if (s.debts.length) text = `${nm(s.debts[0].from)} must pay`;
-    else if (s.phase === 'auction') text = '🔨 Auction';
+    else if (s.phase === 'auction') text = '🔨 Auction!';
     else text = s.turn === my ? 'Your turn' : `${nm(s.turn)}’s turn`;
-    const round = `Round ${s.round}${s.settings.maxRounds ? ` / ${s.settings.maxRounds}` : ''}${s.settings.targetWorth ? `, first to ${this.money(s.settings.targetWorth)}` : ''}`;
-    this.statusEl.innerHTML = `<b></b><small></small>`;
+    this.goalEl.innerHTML = st.targetWorth ? `<b>${this.money(st.targetWorth)}</b> net worth to win` : st.maxRounds ? `Richest after <b>${st.maxRounds}</b> rounds wins` : 'Last one standing wins';
+    this.statusEl.innerHTML = '<b></b><small></small>';
     this.statusEl.querySelector('b').textContent = text;
-    this.statusEl.querySelector('small').textContent = round;
+    this.statusEl.querySelector('small').textContent = `Round ${s.round}${st.maxRounds ? ` of ${st.maxRounds}` : ''}`;
   }
   renderLinks() {
     const n = this.s.offers.filter(o => o.to === this.my).length;
@@ -366,7 +360,7 @@ class BankrollUI {
     } else if (s.turn === my) {
       if (s.phase === 'roll') {
         h = me.jail
-          ? `<div class="dock-msg"><b>🔒 You’re in Jail</b><small>Roll a 5 or 6 to get out (try ${me.jailTurns + 1} of 3), or pay.</small></div>
+          ? `<div class="dock-msg"><b>🚔 You’re in Jail</b><small>Roll a 5 or 6 to get out (try ${me.jailTurns + 1} of 3), or pay.</small></div>
              <button class="btn primary big block" data-move="roll">🎲 Roll</button><button class="btn block" data-move="payJail" ${me.cash < JAIL_FINE ? 'disabled' : ''}>Pay ${this.money(JAIL_FINE)}</button>`
           : '<button class="btn primary big block roll-btn" data-move="roll">🎲 Roll</button>';
       } else if (s.phase === 'buy') {
@@ -599,7 +593,7 @@ class BankrollUI {
       <p><b>Goal:</b> be the richest. Depending on the table you win by being the last one not bankrupt, by reaching the target net worth, or by being richest after the last round.</p>
       <p><b>Your turn:</b> roll the die and move. Land on a free city or infrastructure space and you can buy it. If you skip, everyone can bid on it.</p>
       <p><b>Rent:</b> others pay you when they land on yours. Own a whole colour street (2 or 3 cities) to double the rent and build houses, then a hotel. Infrastructure rent grows with how many of the 4 you own.</p>
-      <p><b>Corners:</b> 🏁 Start pays your salary each time you pass. 🎁 Surprise draws a card. 🔒 Jail locks you in: roll a 5 or 6, or pay ${this.money(JAIL_FINE)}. 🔨 Auction puts a random free city up for bidding.</p>
+      <p><b>Corners:</b> 🏁 Start pays your salary each time you pass. ❔ Surprise draws a card. 🚔 Jail locks you in: roll a 5 or 6, or pay ${this.money(JAIL_FINE)}. 🔨 Auction puts a random free city up for bidding.</p>
       <p><b>Short on cash?</b> Sell houses or mortgage cities from <b>Cities</b>. Debts are paid automatically once you have enough.</p>
       <p><b>Trade</b> cities and cash with anyone, any time. Tap any square to see its details.</p></div>`);
   }

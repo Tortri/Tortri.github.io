@@ -1,6 +1,6 @@
 // Network-first service worker: always fresh when online, cached copy when offline.
 // Never touches cross-origin requests (Cloudflare Worker API, CDNs) or non-GET requests.
-const CACHE = 'portal-v4';
+const CACHE = 'portal-v5';
 // Game Night files kept offline, so the solo games work without a connection once the site has been opened.
 const PRECACHE = ['/games/', '/games/manifest.webmanifest', '/games/icons/icon-192.png',
   '/games/core/style.css', '/games/core/cards.css', '/games/solo/solo.css', '/games/bankroll/ui.css',
@@ -8,7 +8,7 @@ const PRECACHE = ['/games/', '/games/manifest.webmanifest', '/games/icons/icon-1
   '/games/core/app.js', '/games/core/api.js', '/games/core/config.js', '/games/core/sound.js', '/games/core/dice.js',
   '/games/core/fx.js', '/games/core/settings.js', '/games/core/cards.js', '/games/core/cardtable.js',
   '/games/registry.js', '/games/avatars.js', '/games/shared/cards.js',
-  '/games/bankroll/rules.js', '/games/bankroll/data.js', '/games/yaniv/rules.js', '/games/chinchon/rules.js', '/games/poker/rules.js',
+  '/games/bankroll/rules.js', '/games/bankroll/data.js', '/games/hexland/rules.js', '/games/hexland/data.js', '/games/hexland/ui.js', '/games/hexland/ui.css', '/games/yaniv/rules.js', '/games/chinchon/rules.js', '/games/poker/rules.js',
   '/games/solo/registry.js', '/games/solo/minesweeper.js', '/games/solo/sudoku.js'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => Promise.all(PRECACHE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
