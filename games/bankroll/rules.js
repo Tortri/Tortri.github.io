@@ -1,12 +1,14 @@
 // Bankroll — rules. Pure JavaScript, no DOM: the same file runs in the browser and on the server
 // (games-backend), which is the only one allowed to apply moves. Every move goes through move().
-// One die, 28 spaces: Start, Surprise, Jail and Auction in the corners; streets of 2 and 3 plus one
-// infrastructure space on each side.
+// One die, 28 spaces: Start, Surprise, Jail and Trade in the corners; streets of 2 and 3 plus one
+// infrastructure space on each side. Rolling a 6 gives another roll. Trading only happens on the
+// Trade corner: whoever lands there can send offers until they move on.
 import { BOARD, GROUPS, CARDS, INFRA_RENT, JAIL_POS, JAIL_FINE } from './data.js';
 
 const N_SPACES = BOARD.length;
 const OWNABLE = new Set(['city', 'infra']);
 const INFRA = BOARD.map((s, i) => (s.type === 'infra' ? i : -1)).filter(i => i >= 0);
+export const TRADE_POS = BOARD.findIndex(s => s.type === 'trade');
 const GROUP_POS = {};
 BOARD.forEach((s, i) => { if (s.group) (GROUP_POS[s.group] ||= []).push(i); });
 
@@ -116,6 +118,10 @@ export function canUnmortgage(s, seat, pos) {
   if (s.players[seat].cash < unmortgageCost(pos)) return 'Not enough cash';
   return null;
 }
+export function canTradeNow(s, seat) {
+  const p = s.players[seat];
+  return !!p && !s.over && s.turn === seat && s.phase === 'end' && p.pos === TRADE_POS && !p.jail && !p.bankrupt;
+}
 function tradeable(s, seat, pos) {
   if (!isOwnable(pos)) return 'That can’t be traded';
   if (s.props[pos].owner !== seat) return `${BOARD[pos].name} isn’t theirs any more`;
@@ -176,7 +182,7 @@ function moveBack(C, seat, n) {
 function sendToJail(C, seat) {
   const s = C.s, p = s.players[seat];
   const from = p.pos;
-  p.pos = JAIL_POS; p.jail = true; p.jailTurns = 0;
+  p.pos = JAIL_POS; p.jail = true; p.jailTurns = 0; s.again = false;
   if (from !== JAIL_POS) C.ev.push({ type: 'move', seat, from, to: JAIL_POS, steps: 0, fly: true });
   C.ev.push({ type: 'jail', seat });
   log(C, `${p.name} is in Jail.`);
@@ -204,10 +210,9 @@ function land(C, seat) {
   }
   if (sp.type === 'surprise') return drawCard(C, seat);
   if (sp.type === 'jail') return sendToJail(C, seat);
-  if (sp.type === 'auction') {
-    const free = Object.keys(s.props).map(Number).filter(k => s.props[k].owner === null);
-    if (!free.length || active(s).length < 2) { log(C, 'Nothing left to auction.'); return; }
-    return startAuction(C, free[Math.floor(C.rng() * free.length)]);
+  if (sp.type === 'trade' && active(s).length > 1) {
+    C.ev.push({ type: 'tradeField', seat });
+    log(C, `🤝 ${p.name} can trade now.`);
   }
 }
 
@@ -253,7 +258,7 @@ function advanceTurn(C) {
     s.round++;
     if (s.settings.maxRounds && s.round > s.settings.maxRounds) return finishRichest(C, 'rounds');
   }
-  s.turn = next; s.phase = 'roll'; s.pending = null;
+  s.turn = next; s.phase = 'roll'; s.pending = null; s.again = false; s.offers = []; s.tradeTries = 0;
   C.ev.push({ type: 'turn', seat: next });
 }
 
@@ -337,8 +342,10 @@ function ownedPos(C, pos) {
 
 const MOVES = {
   roll(C, seat) {
+    if (C.s.phase === 'end' && C.s.again && C.s.turn === seat) C.s.phase = 'roll';   // "Roll again" after a 6
     needTurn(C, seat, 'roll');
-    const s = C.s, p = s.players[seat];
+    const s = C.s, p = s.players[seat], wasJailed = p.jail;
+    s.again = false; s.offers = []; s.tradeTries = 0;            // leaving the Trade corner closes its offers
     const d = die(C.rng);
     s.dice = [d];
     C.ev.push({ type: 'roll', seat, dice: [d] });
@@ -359,6 +366,11 @@ const MOVES = {
     moveTo(C, seat, (p.pos + d) % N_SPACES, { steps: d });
     land(C, seat);
     after(C);
+    if (d === 6 && !wasJailed && !p.jail && !p.bankrupt && !s.over && s.turn === seat) {
+      s.again = true;
+      C.ev.push({ type: 'again', seat });
+      log(C, `🎲 A 6! ${p.name} rolls again.`);
+    }
   },
   payJail(C, seat) {
     needTurn(C, seat, 'roll');
@@ -419,6 +431,7 @@ const MOVES = {
       const rich = active(s).filter(i => worth(s, i) >= s.settings.targetWorth);
       if (rich.length) return finish(C, rich.sort((a, b) => worth(s, b) - worth(s, a))[0], 'target');
     }
+    if (s.again) return MOVES.roll(C, seat);
     advanceTurn(C);
   },
   build(C, seat, mv) {
@@ -462,6 +475,7 @@ const MOVES = {
   },
   offer(C, seat, mv) {
     const s = C.s, to = Number(mv.to);
+    if (!canTradeNow(s, seat)) fail('You can only trade when you land on the 🤝 Trade corner');
     if (!s.players[to] || to === seat || s.players[to].bankrupt) fail('Pick another player');
     if (s.offers.filter(o => o.from === seat).length >= 3) fail('You already have 3 open offers');
     const side = (x = {}, owner) => {
@@ -475,6 +489,7 @@ const MOVES = {
     if (give.cash > s.players[seat].cash) fail('You don’t have that much cash');
     const offer = { id: s.nextOfferId++, from: seat, to, give, get };
     s.offers.push(offer);
+    s.tradeTries = (s.tradeTries || 0) + 1;
     C.ev.push({ type: 'offer', from: seat, to, id: offer.id });
     log(C, `🤝 ${nm(s, seat)} sent ${nm(s, to)} a trade offer.`);
   },
@@ -550,7 +565,9 @@ export function bot(s, seat, level, rng) {
   const offer = s.offers.find(o => o.to === seat);
   if (offer) {
     const val = (x, owner, receiver) => x.cash + x.props.reduce((t, p) => t + propValue(s, receiver, p, level), 0);
-    const gain = val(offer.give, offer.from, seat), loss = val(offer.get, seat, offer.from) + offer.get.props.reduce((t, p) => t + (ownsGroup(s, seat, BOARD[p].group) ? 400 : 0), 0);
+    const completes = p => BOARD[p].group && GROUP_POS[BOARD[p].group].every(q => q === p || s.props[q].owner === offer.from);
+    const gain = val(offer.give, offer.from, seat), loss = val(offer.get, seat, offer.from)
+      + offer.get.props.reduce((t, p) => t + (ownsGroup(s, seat, BOARD[p].group) ? 400 : 0) + (completes(p) ? BOARD[p].price * (level === 'hard' ? 1 : level === 'normal' ? 0.6 : 0) : 0), 0);
     const bar = level === 'hard' ? 1.3 : level === 'normal' ? 1.1 : 0.6 + rng() * 0.8;
     const ok = gain >= loss * bar && offer.get.cash <= me.cash;
     return { type: ok ? 'acceptOffer' : 'rejectOffer', id: offer.id };
@@ -576,6 +593,19 @@ export function bot(s, seat, level, rng) {
     return { type: me.cash - sp.price >= keep ? 'buy' : 'decline' };
   }
   if (s.phase === 'end') {
+    // on the Trade corner: try once to buy the missing city of a set
+    if (canTradeNow(s, seat) && !s.tradeTries && (level !== 'easy' || rng() < 0.5)) {
+      const mult = level === 'hard' ? 2 : level === 'normal' ? 1.8 : 1.3;
+      for (const [g, list] of Object.entries(GROUP_POS)) {
+        if (g === 'infra' || !list.length) continue;
+        const missing = list.filter(q => s.props[q].owner !== seat);
+        if (missing.length !== 1) continue;
+        const q = missing[0], owner = s.props[q].owner;
+        if (owner === null || owner === seat || s.players[owner].bankrupt || tradeable(s, owner, q)) continue;
+        const cash = Math.ceil(BOARD[q].price * mult / 10) * 10;
+        if (me.cash - cash >= reserve) return { type: 'offer', to: owner, give: { cash }, get: { props: [q] } };
+      }
+    }
     if (level !== 'easy' || rng() < 0.4) {
       const buildReserve = level === 'hard' ? 150 : 250;
       const builds = mine.filter(p => !canBuild(s, seat, p)).sort((a, b) => BOARD[b].price - BOARD[a].price);
@@ -599,7 +629,7 @@ export function animTime(events) {
     else if (e.type === 'move') t += e.fly || !e.steps ? 650 : Math.abs(e.steps) * STEP_MS + 150;
     else if (e.type === 'card') t += Math.min(3600, 1500 + e.text.length * 22);
     else if (e.type === 'pay' || e.type === 'buy') t += 350;
-    else if (['jail', 'bankrupt', 'auction', 'turn', 'win'].includes(e.type)) t += 500;
+    else if (['jail', 'bankrupt', 'auction', 'turn', 'win', 'again', 'tradeField'].includes(e.type)) t += 500;
   }
   return t;
 }
@@ -615,7 +645,7 @@ export function setup(players, settings, rng) {
     settings: st,
     players: players.map(p => ({ name: p.name, avatar: p.avatar, cash: st.startCash, pos: 0, jail: false, jailTurns: 0, bankrupt: false })),
     props, turn: 0, phase: 'roll', dice: null, pending: null,
-    auction: null, debts: [], offers: [], nextOfferId: 1,
+    auction: null, debts: [], offers: [], nextOfferId: 1, again: false, tradeTries: 0,
     deck: shuffle(CARDS.map((_, i) => i), rng),
     round: 1, log: [`Round 1 — ${players[0].name} starts.`], over: null,
   };
@@ -638,6 +668,8 @@ export function waitingFor(s) {
   if (s.over) return [];
   if (s.debts.length) return [...new Set(s.debts.map(d => d.from))];
   if (s.phase === 'auction' && s.auction) return active(s).filter(i => !s.auction.passed.includes(i) && i !== s.auction.bidder);
+  // on the Trade corner, open offers wait for their answers (a bot that offered waits too)
+  if (s.phase === 'end' && s.offers.length) return [...new Set(s.offers.map(o => o.to))];
   return [s.turn];
 }
 

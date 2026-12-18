@@ -38,7 +38,7 @@ export const BOARD = [
   city('Sydney', '🇦🇺', 'yellow', 260, [22, 110, 330, 800, 975, 1150]),
   city('Berlin', '🇩🇪', 'yellow', 260, [22, 110, 330, 800, 975, 1150]),
   city('Oslo', '🇳🇴', 'yellow', 280, [24, 120, 360, 850, 1025, 1200]),
-  { type: 'auction', name: 'Auction', short: 'Auction', flag: '🔨' },
+  { type: 'trade', name: 'Trade', short: 'Trade', flag: '🤝' },
   city('Dubai', '🇦🇪', 'green', 300, [26, 130, 390, 900, 1100, 1275]),
   city('Paris', '🇫🇷', 'green', 320, [28, 150, 450, 1000, 1200, 1400]),
   infra('Water', '💧'),

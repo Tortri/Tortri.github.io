@@ -2,7 +2,7 @@
 // middle of the board. Cities, trades and the log open as sheets. Tokens are plain coloured circles
 // that slide from square to square.
 import { BOARD, GROUPS, INFRA_RENT, JAIL_FINE } from './data.js';
-import { rentFor, worth, canBuild, canSell, canMortgage, canUnmortgage, unmortgageCost, ownsGroup, groupOf, STEP_MS } from './rules.js';
+import { rentFor, worth, canBuild, canSell, canMortgage, canUnmortgage, unmortgageCost, ownsGroup, groupOf, canTradeNow, STEP_MS } from './rules.js';
 
 if (!document.querySelector('link[href$="bankroll/ui.css"]')) {
   const l = document.createElement('link');
@@ -21,7 +21,7 @@ const CORNER = {
   start: () => '<span class="ce">🏁</span><b>Start</b>',
   surprise: () => '<span class="ce">❔</span><b>Surprise</b>',
   jail: () => '<span class="ce">🚔</span><b>Jail</b>',
-  auction: () => '<span class="ce">🔨</span><b>Auction</b>',
+  trade: () => '<span class="ce">🤝</span><b>Trade</b>',
 };
 
 export function mount(root, ctx) { return new BankrollUI(root, ctx); }
@@ -132,6 +132,8 @@ class BankrollUI {
         case 'free': sound.play('pop'); break;
         case 'debt': if (ev.seat === my) { fx.banner('Short on cash!', { color: '#FF5A4E' }); fx.haptic(80); } sound.play('bad'); break;
         case 'auction': fx.banner('Auction!'); sound.play('gavel'); this.pulse(ev.pos); break;
+        case 'again': fx.toast(ev.seat === my ? '🎲 You rolled a 6 — roll again!' : `🎲 ${this.s.players[ev.seat].name} rolled a 6 and goes again`, ev.seat === my ? 'good' : ''); if (ev.seat === my) sound.play('turn'); break;
+        case 'tradeField': if (ev.seat === my) { fx.banner('Trade time!'); sound.play('whoosh'); } break;
         case 'bid': fx.floatAt(this.row(ev.seat), this.money(ev.amount), 'plus'); sound.play('tap'); break;
         case 'build': this.pulse(ev.pos); sound.play('build'); break;
         case 'sell': case 'mortgage': sound.play('pay'); break;
@@ -357,6 +359,12 @@ class BankrollUI {
       else ctrl = `<div class="bid-grid">${[10, 50, 100].map(x => { const v = a.bid + x; return `<button class="btn primary" data-bid="${v}" ${v > me.cash ? 'disabled' : ''}>${this.money(v)}</button>`; }).join('')}</div>
         <button class="btn block" data-pass>Drop out</button>`;
       h = `${this.propMini(a.pos)}<div class="auction-bid"><span>Top bid</span><b>${this.money(a.bid)}</b><span>${leader}</span></div>${ctrl}`;
+    } else if (my >= 0 && s.offers.some(o => o.to === my)) {
+      const o = s.offers.find(x => x.to === my);
+      h = `<div class="card offer for-me"><div class="offer-head"><b>${name(o.from)}</b> wants to trade</div>
+        <div class="offer-side"><small>You get</small><div class="flags">${this.sideText(o.give)}</div></div>
+        <div class="offer-side"><small>You give</small><div class="flags">${this.sideText(o.get)}</div></div></div>
+        <div class="row"><button class="btn go big" data-accept="${o.id}">Accept</button><button class="btn big" data-reject="${o.id}">No thanks</button></div>`;
     } else if (s.turn === my) {
       if (s.phase === 'roll') {
         h = me.jail
@@ -368,11 +376,16 @@ class BankrollUI {
         h = `${this.propMini(s.pending)}<button class="btn go big block" data-move="buy" ${me.cash < sp.price ? 'disabled' : ''}>Buy ${this.money(sp.price)}</button>
           <button class="btn block" data-move="decline">${s.settings.auctions ? 'Skip (auction it)' : 'Skip'}</button>`;
       } else if (s.phase === 'end') {
-        h = '<button class="btn primary big block" data-move="endTurn">End turn</button>';
+        const mine = s.offers.filter(o => o.from === my);
+        if (canTradeNow(s, my)) {
+          h = `<div class="dock-msg"><b>🤝 You’re on the Trade corner</b><small>${mine.length ? `Waiting for ${[...new Set(mine.map(o => name(o.to)))].join(', ')} to answer…` : 'Offer cities and cash to anyone. Offers close when you move on.'}</small></div>
+            <button class="btn sky big block" data-new-offer>🤝 ${mine.length ? 'Make another offer' : 'Make a trade offer'}</button>`;
+        }
+        h += s.again ? '<button class="btn primary big block roll-btn" data-move="roll">🎲 Roll again</button>' : '<button class="btn primary big block" data-move="endTurn">End turn</button>';
       }
     } else {
       const cur = s.turn;
-      const what = s.phase === 'buy' ? `is deciding on ${BOARD[s.pending].name}` : s.phase === 'end' ? 'is finishing' : 'is about to roll';
+      const what = s.phase === 'buy' ? `is deciding on ${BOARD[s.pending].name}` : s.phase === 'end' ? (canTradeNow(s, cur) ? 'is trading' : 'is finishing') : 'is about to roll';
       h = `<div class="dock-msg"><span class="wait-dot" style="--c:var(--seat-${cur})"></span><span><b>${name(cur)}</b> ${what}…</span></div>`;
     }
     this.dock.innerHTML = h;
@@ -388,6 +401,9 @@ class BankrollUI {
     }
     if (b.dataset.bid) { sound.play('tap'); return this.act({ type: 'bid', amount: Number(b.dataset.bid) }, b); }
     if (b.hasAttribute('data-pass')) return this.act({ type: 'passBid' }, b);
+    if (b.dataset.accept) return this.act({ type: 'acceptOffer', id: Number(b.dataset.accept) }, b);
+    if (b.dataset.reject) return this.act({ type: 'rejectOffer', id: Number(b.dataset.reject) }, b);
+    if (b.hasAttribute('data-new-offer')) { sound.play('tap'); return this.tradeSheet(); }
     if (b.dataset.sheetOpen) return this.openSheet(b.dataset.sheetOpen);
     if (b.hasAttribute('data-bankrupt')) {
       return this.kit.fx.confirmSheet('Go bankrupt?', 'You’re out of the game and your cities go to whoever you owe.', { yes: 'Go bankrupt', danger: true })
@@ -466,9 +482,9 @@ class BankrollUI {
     const s = this.s, my = this.my, { esc } = this.kit;
     const name = i => esc(s.players[i].name);
     const offers = s.offers.slice().sort((a, b) => (b.to === my) - (a.to === my));
-    const canOffer = my >= 0 && !s.players[my].bankrupt && !s.over;
+    const canOffer = my >= 0 && canTradeNow(s, my);
     return `<div class="stack">
-      ${canOffer ? '<button class="btn sky block" data-new-offer>🤝 Make a trade offer</button>' : ''}
+      ${canOffer ? '<button class="btn sky block" data-new-offer>🤝 Make a trade offer</button>' : '<p class="muted" style="margin:0">Trades happen on the 🤝 Trade corner: whoever lands there can offer cities and cash to the others.</p>'}
       ${offers.length ? offers.map(o => `<div class="card offer ${o.to === my ? 'for-me' : ''}">
         <div class="offer-head"><b>${name(o.from)}</b> → <b>${name(o.to)}</b></div>
         <div class="offer-side"><small>${o.from === my ? 'You give' : `${name(o.from)} gives`}</small><div class="flags">${this.sideText(o.give)}</div></div>
@@ -544,7 +560,7 @@ class BankrollUI {
       start: `Collect ${this.money(s.settings.goSalary)} every time you pass or land here.`,
       surprise: 'Draw a Surprise card: money, a shortcut, a trip to Jail…',
       jail: `Land here and you’re in Jail. On your turn, roll a 5 or 6 to get out, or pay ${this.money(JAIL_FINE)}. After three tries you pay and move.`,
-      auction: 'A random city nobody owns yet goes up for auction, and everyone can bid.',
+      trade: 'Land here to trade: offer cities and cash to the other players. It’s the only place where trades happen, and your offers close when you move on.',
     };
     if (!sp.price) return `<div class="prop-head plain"><span class="prop-fl">${sp.flag}</span><h2>${sp.name}</h2></div><p class="muted">${info[sp.type] || ''}</p>`;
     const pr = s.props[pos], col = GROUPS[sp.group].color;
@@ -591,10 +607,10 @@ class BankrollUI {
   helpSheet() {
     this.kit.sheet(`<h2>How to play</h2><div class="help">
       <p><b>Goal:</b> be the richest. Depending on the table you win by being the last one not bankrupt, by reaching the target net worth, or by being richest after the last round.</p>
-      <p><b>Your turn:</b> roll the die and move. Land on a free city or infrastructure space and you can buy it. If you skip, everyone can bid on it.</p>
+      <p><b>Your turn:</b> roll the die and move. Roll a 6 and you go again (unless it lands you in Jail). Land on a free city or infrastructure space and you can buy it. If you skip, everyone can bid on it.</p>
       <p><b>Rent:</b> others pay you when they land on yours. Own a whole colour street (2 or 3 cities) to double the rent and build houses, then a hotel. Infrastructure rent grows with how many of the 4 you own.</p>
-      <p><b>Corners:</b> 🏁 Start pays your salary each time you pass. ❔ Surprise draws a card. 🚔 Jail locks you in: roll a 5 or 6, or pay ${this.money(JAIL_FINE)}. 🔨 Auction puts a random free city up for bidding.</p>
+      <p><b>Corners:</b> 🏁 Start pays your salary each time you pass. ❔ Surprise draws a card. 🚔 Jail locks you in: roll a 5 or 6, or pay ${this.money(JAIL_FINE)}. 🤝 Trade lets you offer cities and cash to the others.</p>
       <p><b>Short on cash?</b> Sell houses or mortgage cities from <b>Cities</b>. Debts are paid automatically once you have enough.</p>
-      <p><b>Trade</b> cities and cash with anyone, any time. Tap any square to see its details.</p></div>`);
+      <p><b>Trading</b> only happens on the 🤝 Trade corner. Tap any square to see its details.</p></div>`);
   }
 }
