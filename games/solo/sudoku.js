@@ -143,8 +143,8 @@ export function mount(root, kit) {
       else if (sel >= 0 && (row(i) === row(sel) || col(i) === col(sel) || box(i) === box(sel))) cls.push('peer');
       if (v && sv && v === sv && i !== sel) cls.push('same');
       if (v && v !== g.solution[i]) cls.push('wrong');
-      if (col(i) % 3 === 2 && col(i) !== 8) cls.push('br');
-      if (row(i) % 3 === 2 && row(i) !== 8) cls.push('bb');
+      if (col(i) % 3 === 2 && col(i) !== 8) cls.push('sd-br');
+      if (row(i) % 3 === 2 && row(i) !== 8) cls.push('sd-bb');
       let inner = v || '';
       if (!v && g.notes[i]) inner = `<span class="sd-notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<i>${g.notes[i] & (1 << n) ? n : ''}</i>`).join('')}</span>`;
       html += `<button class="${cls.join(' ')}" data-i="${i}">${inner}</button>`;

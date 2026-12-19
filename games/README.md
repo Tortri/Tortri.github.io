@@ -17,7 +17,7 @@ Family board games, live on the phone. Static frontend here (GitHub Pages), back
 | `core/settings.js` | Renders a game's settings list as a form |
 | `shared/cards.js` | Pure deck helpers (shuffle, ranks/suits, subsets) used by rules |
 | `registry.js` | Multiplayer games (shared with the backend) |
-| `bankroll/`, `hexland/`, `yaniv/`, `chinchon/`, `poker/` | Each: `rules.js` (pure logic + bot) and `ui.js` |
+| `bankroll/`, `hexland/`, `chess/`, `yaniv/`, `chinchon/`, `poker/` | Each: `rules.js` (pure logic + bot) and `ui.js` |
 | `solo/` | Offline single-player games (`registry.js`, `minesweeper.js`, `sudoku.js`) |
 
 ## Adding a multiplayer game

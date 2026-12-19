@@ -175,7 +175,7 @@ function roomCard(r) {
     pill = myTurn ? '<span class="pill turn">Your move!</span>' : `<span class="pill live">Playing</span>`;
     action = mine ? `<span class="btn small ${myTurn ? 'primary' : ''}">Play</span>` : '<span class="btn small sky">Watch</span>';
   } else {
-    pill = `<span class="pill done">🏆 ${esc(r.winner || 'Finished')}</span>`;
+    pill = `<span class="pill done">${r.winner === 'Draw' ? '🤝 Draw' : `🏆 ${esc(r.winner || 'Finished')}`}</span>`;
     action = '<span class="btn small">See</span>';
   }
   return `<div class="card room-card ${myTurn ? 'mine-turn' : ''}" role="link" tabindex="0" data-room="${esc(r.id)}">

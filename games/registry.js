@@ -7,6 +7,7 @@ import yaniv from './yaniv/rules.js';
 import chinchon from './chinchon/rules.js';
 import poker from './poker/rules.js';
 import hexland from './hexland/rules.js';
+import chess from './chess/rules.js';
 
-export const GAME_LIST = [bankroll, hexland, yaniv, chinchon, poker];
+export const GAME_LIST = [bankroll, hexland, chess, yaniv, chinchon, poker];
 export const GAMES = Object.fromEntries(GAME_LIST.map(g => [g.id, g]));

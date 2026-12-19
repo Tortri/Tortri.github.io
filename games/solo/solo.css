@@ -17,19 +17,19 @@
 .ms-c.n1 { color: #2A7DE1; } .ms-c.n2 { color: #12A37A; } .ms-c.n3 { color: #E5352B; } .ms-c.n4 { color: #7A3FE0; }
 .ms-c.n5 { color: #D97A00; } .ms-c.n6 { color: #0E9AA7; } .ms-c.n7 { color: var(--ink); } .ms-c.n8 { color: #6F6A9C; }
 .ms-tools .btn[aria-pressed="true"] { background: var(--sun); }
-.sd-grid { display: grid; grid-template-columns: repeat(9, 1fr); background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 5px 0 #121B86; }
-.sd-c { aspect-ratio: 1; border: 0; border-right: 1px solid #C9CEEE; border-bottom: 1px solid #C9CEEE; background: #fff; padding: 0; font-family: var(--display); font-size: clamp(18px, 6.4vw, 30px); color: var(--grape); display: grid; place-items: center; position: relative; }
+.sd-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; max-width: min(100%, 62vh); margin-inline: auto; box-sizing: border-box; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 5px 0 #121B86; }
+.sd-c { aspect-ratio: 1; min-width: 0; width: 100%; box-sizing: border-box; border: 0; border-right: 1px solid #C9CEEE; border-bottom: 1px solid #C9CEEE; background: #fff; padding: 0; font-family: var(--display); font-size: clamp(18px, 6.4vw, 30px); color: var(--grape); display: grid; place-items: center; position: relative; }
 .sd-c.given { color: var(--ink); }
-.sd-c.br { border-right: 3px solid var(--ink); }
-.sd-c.bb { border-bottom: 3px solid var(--ink); }
+.sd-c.sd-br { border-right: 3px solid var(--ink); }
+.sd-c.sd-bb { border-bottom: 3px solid var(--ink); }
 .sd-c.peer { background: #EEF0FF; }
 .sd-c.same { background: #FFE9A8; }
 .sd-c.sel { background: var(--sun); }
 .sd-c.wrong { color: #E5352B; background: #FFE3E0; }
 .sd-notes { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(3, 1fr); font-family: var(--ui); font-weight: 800; font-size: clamp(7px, 2.2vw, 11px); color: var(--ink-soft); line-height: 1; }
 .sd-notes i { font-style: normal; display: grid; place-items: center; }
-.sd-pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
-.sd-num { position: relative; aspect-ratio: .8; border: 3px solid var(--ink); border-radius: 12px; background: var(--paper); box-shadow: 0 3px 0 var(--ink); font-family: var(--display); font-size: clamp(18px, 6vw, 28px); padding: 0; }
+.sd-pad { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+.sd-num { min-width: 0; position: relative; aspect-ratio: .8; border: 3px solid var(--ink); border-radius: 12px; background: var(--paper); box-shadow: 0 3px 0 var(--ink); font-family: var(--display); font-size: clamp(18px, 6vw, 28px); padding: 0; }
 .sd-num small { position: absolute; top: 1px; right: 4px; font-family: var(--ui); font-size: 10px; font-weight: 800; color: var(--ink-soft); }
 .sd-num:active { transform: translateY(3px); box-shadow: none; }
 .sd-num.done { opacity: .3; }

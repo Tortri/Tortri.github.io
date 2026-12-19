@@ -45,7 +45,7 @@ export class Room extends DurableObject {
       id: m.id, game: m.game, title: m.title, host: m.host, seats: m.seats, status: m.status,
       players: m.players.map(p => ({ name: p.name, avatar: p.avatar, ...(p.bot ? { bot: p.bot } : {}) })),
       waiting, summary: s && g.summary ? g.summary(s) : '', created: m.created,
-      winner: s?.over ? (s.players?.[s.over.winner]?.name ?? m.players[s.over.winner]?.name ?? null) : null,
+      winner: s?.over ? (s.over.draw ? 'Draw' : s.players?.[s.over.winner]?.name ?? m.players[s.over.winner]?.name ?? null) : null,
     };
   }
 
