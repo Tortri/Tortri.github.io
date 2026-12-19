@@ -182,6 +182,7 @@ class HexlandUI {
           break;
         case 'seven': fx.banner('7 — Robber!', { color: '#FF5A4E' }); sound.play('jail'); await fx.sleep(500); break;
         case 'build': this.render(); this.popPiece(e); sound.play(e.kind === 'road' ? 'pop' : 'build'); await fx.sleep(250); break;
+        case 'relocate': if (e.seat === my) fx.toast('🏙️ City built! Now pick a new spot for the settlement.', 'good'); break;
         case 'robber': this.render(); sound.play('whoosh'); await fx.sleep(300); break;
         case 'steal':
           if (e.victim === my) fx.toast(`${this.s.players[e.thief].name} stole ${e.res ? RES_ICON[e.res] : 'a card'} from you`, 'bad');
@@ -292,6 +293,7 @@ class HexlandUI {
       return s.setup.step === 'settlement' ? { kind: 'v', list: legalSettlements(s, my, true), move: v => ({ type: 'placeSettlement', v }) }
         : { kind: 'e', list: legalRoads(s, my, s.setup.last), move: e => ({ type: 'placeRoad', e }) };
     }
+    if (s.phase === 'relocate') return { kind: 'v', list: legalSettlements(s, my), move: v => ({ type: 'placeSettlement', v }) };
     if (s.phase === 'robber') return { kind: 'h', list: HEXES.map((_, i) => i).filter(i => i !== s.robber), move: hex => ({ type: 'moveRobber', hex }) };
     if (s.phase === 'roads' || this.mode === 'road') return { kind: 'e', list: legalRoads(s, my), move: e => ({ type: 'build', kind: 'road', e }) };
     if (this.mode === 'settlement') return { kind: 'v', list: legalSettlements(s, my), move: v => ({ type: 'build', kind: 'settlement', v }) };
@@ -378,6 +380,9 @@ class HexlandUI {
     } else if (s.phase === 'roll') {
       msg = 'Your turn — roll the dice.';
       btns = `<button class="btn primary big" data-a="roll">🎲 Roll</button>${this.playable('knight') ? '<button class="btn" data-a="cards">⚔️ Knight</button>' : ''}`;
+    } else if (s.phase === 'relocate') {
+      msg = 'Your old settlement can move: tap a glowing corner on your roads to put it there.';
+      btns = '<button class="btn" data-a="skipRelocate">Keep it for later</button>';
     } else if (s.phase === 'robber') {
       msg = 'Move the <b>robber</b>: tap a tile. You’ll steal a card from someone there.';
     } else if (s.phase === 'steal') {
@@ -411,6 +416,7 @@ class HexlandUI {
       case 'discard': return this.discardSheet();
       case 'steal': return this.stealSheet();
       case 'endRoads': return this.act({ type: 'endRoads' }, b);
+      case 'skipRelocate': return this.act({ type: 'skipRelocate' }, b);
       case 'accept': return this.act({ type: 'acceptOffer', id: s.offer.id }, b);
       case 'decline': return this.act({ type: 'declineOffer', id: s.offer.id }, b);
       case 'cancelOffer': return this.act({ type: 'cancelOffer' }, b);
@@ -550,7 +556,7 @@ class HexlandUI {
       <p><b>Start:</b> everyone places a settlement and a road, then again in reverse order. Your second settlement gives you one card from each tile next to it.${this.s.settings.hiddenNumbers !== false ? ' The numbers stay hidden until everyone has placed.' : ''}</p>
       <p><b>Each turn:</b> roll. Every tile with that number pays its resource to the towns on its corners (cities get 2). Then build, trade, or buy development cards, and end your turn.</p>
       <p><b>Costs:</b> road ${costHTML(COST.road)} · settlement ${costHTML(COST.settlement)} · city ${costHTML(COST.city)} · card ${costHTML(COST.dev)}</p>
-      <p><b>Rules for building:</b> settlements need 2 free corners between them and must touch your road. Roads connect to your roads or towns.</p>
+      <p><b>Rules for building:</b> settlements need 2 free corners between them and must touch your road. Roads connect to your roads or towns.${this.s.settings.moveTown ? ' When a settlement becomes a city, you can move that settlement to a free spot on your roads for free.' : ''}</p>
       <p><b>Rolling 7:</b> anyone with more than 7 cards gives back half. The roller moves the robber (that tile stops paying) and steals a card from someone there.</p>
       <p><b>Trading:</b> 4 of a kind for 1 at the bank, 3:1 or 2:1 if you have a town on a harbour. Or offer a trade to the others.</p>
       <p><b>Board:</b> pinch or use ＋ − to zoom, drag to move around, ⤢ to see it all.</p></div>`.replace(' · ', ', ').replace(' · ', ', ').replace(' · ', ', '));

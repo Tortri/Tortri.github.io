@@ -1,8 +1,8 @@
 // Bankroll — board UI. The board fills the phone screen; players, the die and the buttons sit in the
 // middle of the board. Cities, trades and the log open as sheets. Tokens are plain coloured circles
 // that slide from square to square.
-import { BOARD, GROUPS, INFRA_RENT, JAIL_FINE } from './data.js';
-import { rentFor, worth, canBuild, canSell, canMortgage, canUnmortgage, unmortgageCost, ownsGroup, groupOf, canTradeNow, STEP_MS } from './rules.js';
+import { BOARD, GROUPS, INFRA_RENT } from './data.js';
+import { rentFor, worth, canBuild, canSell, canMortgage, canUnmortgage, unmortgageCost, ownsGroup, groupOf, canTradeNow, bail, jailRounds, STEP_MS } from './rules.js';
 
 if (!document.querySelector('link[href$="bankroll/ui.css"]')) {
   const l = document.createElement('link');
@@ -74,7 +74,7 @@ class BankrollUI {
     const at = `data-pos="${i}" style="grid-area:${r}/${c}${sp.group ? `;--g:${GROUPS[sp.group].color}` : ''}" aria-label="${sp.name}"`;
     if (sd === 'corner') return `<button class="cell corner t-${sp.type}" ${at}>${CORNER[sp.type]()}</button>`;
     if (sp.type === 'infra') return `<button class="cell t-infra" ${at}><span class="il">${sp.name}</span><span class="ico">${sp.flag}</span><span class="pr">$${sp.price}</span></button>`;
-    return `<button class="cell t-city" ${at}><span class="pr">$${sp.price}</span><span class="nm">${sp.name}</span></button>`;
+    return `<button class="cell t-city" ${at}><i class="hb"></i><span class="pr">$${sp.price}</span><span class="nm">${sp.name}</span></button>`;
   }
 
   // ------------------------------------------------------------------ helpers
@@ -129,7 +129,7 @@ class BankrollUI {
         case 'buy': this.stamp(ev.pos, ev.seat); sound.play('buy'); await fx.sleep(300); break;
         case 'card': await this.showCard(ev); break;
         case 'jail': fx.banner('Jail!', { color: '#FF5A4E' }); sound.play('jail'); fx.haptic(60); await fx.sleep(450); break;
-        case 'free': sound.play('pop'); break;
+        case 'free': sound.play('pop'); if (ev.seat === my) fx.toast('🔓 You’re out of Jail', 'good'); break;
         case 'debt': if (ev.seat === my) { fx.banner('Short on cash!', { color: '#FF5A4E' }); fx.haptic(80); } sound.play('bad'); break;
         case 'auction': fx.banner('Auction!'); sound.play('gavel'); this.pulse(ev.pos); break;
         case 'again': fx.toast(ev.seat === my ? '🎲 You rolled a 6 — roll again!' : `🎲 ${this.s.players[ev.seat].name} rolled a 6 and goes again`, ev.seat === my ? 'good' : ''); if (ev.seat === my) sound.play('turn'); break;
@@ -235,8 +235,9 @@ class BankrollUI {
       c.classList.toggle('mortgaged', !!pr.mortgaged);
       if (pr.owner !== null) c.style.setProperty('--own', `var(--seat-${pr.owner})`); else c.style.removeProperty('--own');
       const el = c.querySelector('.pr');
-      const houses = pr.houses === 5 ? '🏨 ' : pr.houses ? '🏠'.repeat(pr.houses) + ' ' : '';
-      el.innerHTML = pr.owner === null ? `$${sp.price}` : pr.mortgaged ? 'mortgaged' : `${houses ? `<i class="hs">${houses}</i>` : ''}$${rentFor(s, i)}`;
+      el.innerHTML = pr.owner === null ? `$${sp.price}` : pr.mortgaged ? 'mortg.' : `$${rentFor(s, i)}`;
+      const hb = c.querySelector('.hb');
+      if (hb) hb.textContent = pr.houses === 5 ? '🏨' : pr.houses ? `🏠${pr.houses}` : '';
     });
     const here = s.auction?.pos ?? s.pending;
     this.cells.forEach((c, i) => c.classList.toggle('focus', i === here));
@@ -283,7 +284,8 @@ class BankrollUI {
       this.playersEl.innerHTML = s.players.map((p, i) => `<button class="pl" data-seat="${i}" style="--c:var(--seat-${i})">
         <span class="pl-av">${esc(p.avatar)}<i class="pl-tok"></i></span>
         <span class="pl-txt"><span class="pl-nm">${esc(p.name)}</span>
-          <span class="pl-money"><b class="cash" data-cash="${p.cash}">${this.money(p.cash)}</b> <small class="worth"></small></span></span>
+          <span class="pl-money"><b class="cash" data-cash="${p.cash}">${this.money(p.cash)}</b> <small class="worth"></small></span>
+          <span class="pl-props"></span></span>
         <span class="pl-tag"></span></button>`).join('');
     }
     s.players.forEach((p, i) => {
@@ -292,7 +294,9 @@ class BankrollUI {
       r.classList.toggle('broke', p.bankrupt);
       r.classList.toggle('me', i === this.my);
       r.classList.toggle('away', !online.has(p.name.toLowerCase()) && !bots.has(p.name.toLowerCase()));
-      r.querySelector('.pl-tag').textContent = p.bankrupt ? '💥' : p.jail ? '🚔' : '';
+      r.querySelector('.pl-tag').textContent = p.bankrupt ? '💥' : p.jail ? `🚔${p.jailTurns || ''}` : '';
+      const mine = Object.keys(s.props).map(Number).filter(k => s.props[k].owner === i);
+      r.querySelector('.pl-props').innerHTML = mine.map(k => `<i style="--g:${GROUPS[BOARD[k].group]?.color || '#9AA3C7'}" class="${s.props[k].mortgaged ? 'm' : ''}" title="${esc(BOARD[k].name)}"></i>`).join('');
       r.querySelector('.worth').textContent = `(${this.money(worth(s, i))})`;
       if (!keepCash) this.tweenCash(r.querySelector('.cash'), p.cash);
     });
@@ -366,11 +370,13 @@ class BankrollUI {
         <div class="offer-side"><small>You give</small><div class="flags">${this.sideText(o.get)}</div></div></div>
         <div class="row"><button class="btn go big" data-accept="${o.id}">Accept</button><button class="btn big" data-reject="${o.id}">No thanks</button></div>`;
     } else if (s.turn === my) {
-      if (s.phase === 'roll') {
-        h = me.jail
-          ? `<div class="dock-msg"><b>🚔 You’re in Jail</b><small>Roll a 5 or 6 to get out (try ${me.jailTurns + 1} of 3), or pay.</small></div>
-             <button class="btn primary big block" data-move="roll">🎲 Roll</button><button class="btn block" data-move="payJail" ${me.cash < JAIL_FINE ? 'disabled' : ''}>Pay ${this.money(JAIL_FINE)}</button>`
-          : '<button class="btn primary big block roll-btn" data-move="roll">🎲 Roll</button>';
+      if (s.phase === 'bail') {
+        const n = me.jailTurns;
+        h = `<div class="dock-msg"><b>🚔 You’re in Jail!</b><small>Pay ${this.money(bail(s))} to walk out now, or sit out your next ${n === 1 ? 'turn' : `${n} turns`}.</small></div>
+          <button class="btn go big block" data-move="payBail">Pay ${this.money(bail(s))}</button>
+          <button class="btn block" data-move="stayJail">Stay in Jail (${n} round${n > 1 ? 's' : ''})</button>`;
+      } else if (s.phase === 'roll') {
+        h = '<button class="btn primary big block roll-btn" data-move="roll">🎲 Roll</button>';
       } else if (s.phase === 'buy') {
         const sp = BOARD[s.pending];
         h = `${this.propMini(s.pending)}<button class="btn go big block" data-move="buy" ${me.cash < sp.price ? 'disabled' : ''}>Buy ${this.money(sp.price)}</button>
@@ -381,11 +387,13 @@ class BankrollUI {
           h = `<div class="dock-msg"><b>🤝 You’re on the Trade corner</b><small>${mine.length ? `Waiting for ${[...new Set(mine.map(o => name(o.to)))].join(', ')} to answer…` : 'Offer cities and cash to anyone. Offers close when you move on.'}</small></div>
             <button class="btn sky big block" data-new-offer>🤝 ${mine.length ? 'Make another offer' : 'Make a trade offer'}</button>`;
         }
+        if (me.jail) h = `<div class="dock-msg"><b>🚔 You’re sitting in Jail</b><small>${me.jailTurns ? `${me.jailTurns} more round${me.jailTurns > 1 ? 's' : ''} after this one.` : 'You’re out on your next turn.'} You can still build or mortgage.</small></div>`;
         h += s.again ? '<button class="btn primary big block roll-btn" data-move="roll">🎲 Roll again</button>' : '<button class="btn primary big block" data-move="endTurn">End turn</button>';
       }
     } else {
       const cur = s.turn;
-      const what = s.phase === 'buy' ? `is deciding on ${BOARD[s.pending].name}` : s.phase === 'end' ? (canTradeNow(s, cur) ? 'is trading' : 'is finishing') : 'is about to roll';
+      const what = s.phase === 'buy' ? `is deciding on ${BOARD[s.pending].name}` : s.phase === 'bail' ? 'is deciding whether to pay to leave Jail'
+        : s.phase === 'end' ? (s.players[cur].jail ? 'is sitting in Jail' : canTradeNow(s, cur) ? 'is trading' : 'is finishing') : 'is about to roll';
       h = `<div class="dock-msg"><span class="wait-dot" style="--c:var(--seat-${cur})"></span><span><b>${name(cur)}</b> ${what}…</span></div>`;
     }
     this.dock.innerHTML = h;
@@ -462,7 +470,7 @@ class BankrollUI {
   }
   cityRow(pos) {
     const s = this.s, my = this.my, sp = BOARD[pos], pr = s.props[pos];
-    const rent = pr.mortgaged ? 'mortgaged' : `rent ${this.money(rentFor(s, pos))}`;
+    const rent = pr.mortgaged ? 'mortg.' : `rent ${this.money(rentFor(s, pos))}`;
     const btns = [];
     if (sp.type === 'city' && !pr.mortgaged) {
       if (!canSell(s, my, pos)) btns.push(`<button class="btn small" data-sell="${pos}">Sell 🏠 +${this.money(GROUPS[sp.group].house / 2)}</button>`);
@@ -559,7 +567,7 @@ class BankrollUI {
     const info = {
       start: `Collect ${this.money(s.settings.goSalary)} every time you pass or land here.`,
       surprise: 'Draw a Surprise card: money, a shortcut, a trip to Jail…',
-      jail: `Land here and you’re in Jail. On your turn, roll a 5 or 6 to get out, or pay ${this.money(JAIL_FINE)}. After three tries you pay and move.`,
+      jail: `Land here and you’re in Jail. Pay ${this.money(bail(s))} right away to walk out, or sit out your next ${jailRounds(s)} turn${jailRounds(s) > 1 ? 's' : ''}. You still collect rent while you’re inside.`,
       trade: 'Land here to trade: offer cities and cash to the other players. It’s the only place where trades happen, and your offers close when you move on.',
     };
     if (!sp.price) return `<div class="prop-head plain"><span class="prop-fl">${sp.flag}</span><h2>${sp.name}</h2></div><p class="muted">${info[sp.type] || ''}</p>`;
@@ -609,7 +617,7 @@ class BankrollUI {
       <p><b>Goal:</b> be the richest. Depending on the table you win by being the last one not bankrupt, by reaching the target net worth, or by being richest after the last round.</p>
       <p><b>Your turn:</b> roll the die and move. Roll a 6 and you go again (unless it lands you in Jail). Land on a free city or infrastructure space and you can buy it. If you skip, everyone can bid on it.</p>
       <p><b>Rent:</b> others pay you when they land on yours. Own a whole colour street (2 or 3 cities) to double the rent and build houses, then a hotel. Infrastructure rent grows with how many of the 4 you own.</p>
-      <p><b>Corners:</b> 🏁 Start pays your salary each time you pass. ❔ Surprise draws a card. 🚔 Jail locks you in: roll a 5 or 6, or pay ${this.money(JAIL_FINE)}. 🤝 Trade lets you offer cities and cash to the others.</p>
+      <p><b>Corners:</b> 🏁 Start pays your salary each time you pass. ❔ Surprise draws a card. 🚔 Jail: pay ${this.money(bail(this.s))} right away, or sit out ${jailRounds(this.s)} turn${jailRounds(this.s) > 1 ? 's' : ''}. 🤝 Trade lets you offer cities and cash to the others.</p>
       <p><b>Short on cash?</b> Sell houses or mortgage cities from <b>Cities</b>. Debts are paid automatically once you have enough.</p>
       <p><b>Trading</b> only happens on the 🤝 Trade corner. Tap any square to see its details.</p></div>`);
   }

@@ -3,7 +3,7 @@
 // One die, 28 spaces: Start, Surprise, Jail and Trade in the corners; streets of 2 and 3 plus one
 // infrastructure space on each side. Rolling a 6 gives another roll. Trading only happens on the
 // Trade corner: whoever lands there can send offers until they move on.
-import { BOARD, GROUPS, CARDS, INFRA_RENT, JAIL_POS, JAIL_FINE } from './data.js';
+import { BOARD, GROUPS, CARDS, INFRA_RENT, JAIL_POS } from './data.js';
 
 const N_SPACES = BOARD.length;
 const OWNABLE = new Set(['city', 'infra']);
@@ -28,6 +28,11 @@ const SETTINGS = [
     options: [1000, 1500, 2000, 3000].map(v => ({ value: v, label: money(v) })) },
   { key: 'goSalary', label: 'Salary for passing Start', type: 'choice', default: 200,
     options: [100, 200, 300, 400].map(v => ({ value: v, label: money(v) })) },
+  { key: 'jailRounds', label: 'Jail time', type: 'choice', default: 3,
+    options: [1, 2, 3, 4].map(v => ({ value: v, label: v === 1 ? '1 round' : `${v} rounds` })),
+    hint: 'How many turns you sit out in Jail, unless you pay to leave right away.' },
+  { key: 'bail', label: 'Pay to leave Jail', type: 'choice', default: 150,
+    options: [50, 100, 150, 200, 300].map(v => ({ value: v, label: money(v) })) },
   { key: 'auctions', label: 'Auction skipped cities', type: 'toggle', default: true,
     hint: 'If someone doesn’t buy a city, everyone can bid on it.' },
 ];
@@ -182,11 +187,14 @@ function moveBack(C, seat, n) {
 function sendToJail(C, seat) {
   const s = C.s, p = s.players[seat];
   const from = p.pos;
-  p.pos = JAIL_POS; p.jail = true; p.jailTurns = 0; s.again = false;
+  p.pos = JAIL_POS; p.jail = true; p.jailTurns = jailRounds(s); s.again = false;
   if (from !== JAIL_POS) C.ev.push({ type: 'move', seat, from, to: JAIL_POS, steps: 0, fly: true });
   C.ev.push({ type: 'jail', seat });
-  log(C, `${p.name} is in Jail.`);
+  log(C, `🚔 ${p.name} is in Jail.`);
+  if (s.turn === seat && p.cash >= bail(s)) s.phase = 'bail';     // pay now, or sit out
 }
+export const bail = s => s.settings.bail ?? 150;
+export const jailRounds = s => s.settings.jailRounds ?? 3;
 
 function startAuction(C, pos) {
   const s = C.s;
@@ -246,7 +254,7 @@ function drawCard(C, seat) {
 // After a landing (or a buy/auction), decide what the current player does next.
 function after(C) {
   const s = C.s;
-  if (s.phase === 'buy' || s.phase === 'auction' || s.over) return;
+  if (s.phase === 'buy' || s.phase === 'auction' || s.phase === 'bail' || s.over) return;
   s.phase = 'end';
 }
 
@@ -260,6 +268,18 @@ function advanceTurn(C) {
   }
   s.turn = next; s.phase = 'roll'; s.pending = null; s.again = false; s.offers = []; s.tradeTries = 0;
   C.ev.push({ type: 'turn', seat: next });
+  const p = s.players[next];
+  if (p.jail) {
+    if (p.jailTurns > 0) {                       // sits this turn out (can still build or mortgage)
+      p.jailTurns--;
+      s.phase = 'end';
+      log(C, `🚔 ${p.name} sits in Jail${p.jailTurns ? ` (${p.jailTurns} more round${p.jailTurns > 1 ? 's' : ''})` : ' — out next turn'}.`);
+    } else {
+      p.jail = false;
+      C.ev.push({ type: 'free', seat: next });
+      log(C, `🔓 ${p.name} is out of Jail.`);
+    }
+  }
 }
 
 function finish(C, winner, reason) {
@@ -344,42 +364,37 @@ const MOVES = {
   roll(C, seat) {
     if (C.s.phase === 'end' && C.s.again && C.s.turn === seat) C.s.phase = 'roll';   // "Roll again" after a 6
     needTurn(C, seat, 'roll');
-    const s = C.s, p = s.players[seat], wasJailed = p.jail;
+    const s = C.s, p = s.players[seat];
+    if (p.jail) { p.jail = false; p.jailTurns = 0; }   // only games saved under the old Jail rules get here
     s.again = false; s.offers = []; s.tradeTries = 0;            // leaving the Trade corner closes its offers
     const d = die(C.rng);
     s.dice = [d];
     C.ev.push({ type: 'roll', seat, dice: [d] });
-    if (p.jail) {
-      if (d >= 5) {
-        p.jail = false; p.jailTurns = 0;
-        log(C, `${p.name} rolled a ${d} and broke out of Jail.`);
-      } else if (++p.jailTurns >= 3) {
-        p.jail = false; p.jailTurns = 0;
-        log(C, `${p.name} paid the fine after three tries.`);
-        charge(C, seat, 'bank', JAIL_FINE, 'jail fine');
-      } else {
-        log(C, `${p.name} rolled a ${d} and stays in Jail.`);
-        s.phase = 'end';
-        return;
-      }
-    } else log(C, `${p.name} rolled a ${d}.`);
+    log(C, `${p.name} rolled a ${d}.`);
     moveTo(C, seat, (p.pos + d) % N_SPACES, { steps: d });
     land(C, seat);
     after(C);
-    if (d === 6 && !wasJailed && !p.jail && !p.bankrupt && !s.over && s.turn === seat) {
+    if (d === 6 && !p.jail && !p.bankrupt && !s.over && s.turn === seat) {
       s.again = true;
       C.ev.push({ type: 'again', seat });
       log(C, `🎲 A 6! ${p.name} rolls again.`);
     }
   },
-  payJail(C, seat) {
-    needTurn(C, seat, 'roll');
-    const s = C.s, p = s.players[seat];
-    if (!p.jail) fail('You’re not in Jail');
-    if (p.cash < JAIL_FINE) fail('Not enough cash for the fine');
-    transfer(C, seat, 'bank', JAIL_FINE, 'jail fine');
+  payBail(C, seat) {
+    needTurn(C, seat, 'bail');
+    const s = C.s, p = s.players[seat], fee = bail(s);
+    if (p.cash < fee) fail('Not enough cash');
+    transfer(C, seat, 'bank', fee, 'jail');
     p.jail = false; p.jailTurns = 0;
     C.ev.push({ type: 'free', seat });
+    log(C, `🔓 ${p.name} paid ${money(fee)} and walked out of Jail.`);
+    s.phase = 'end';
+  },
+  stayJail(C, seat) {
+    needTurn(C, seat, 'bail');
+    const s = C.s, p = s.players[seat];
+    log(C, `🚔 ${p.name} stays in Jail for ${p.jailTurns} round${p.jailTurns > 1 ? 's' : ''}.`);
+    s.phase = 'end';
   },
   buy(C, seat) {
     needTurn(C, seat, 'buy');
@@ -582,10 +597,13 @@ export function bot(s, seat, level, rng) {
     return { type: 'passBid' };
   }
   if (s.turn !== seat) return { type: 'payDebt' };
-  if (s.phase === 'roll') {
-    if (me.jail && me.cash >= JAIL_FINE + reserve && (level !== 'hard' || s.round < 10)) return { type: 'payJail' };
-    return { type: 'roll' };
+  if (s.phase === 'bail') {
+    // early on, being stuck means missing cities; later, Jail is a safe place to sit
+    const free = Object.values(s.props).filter(x => x.owner === null).length;
+    const pay = level === 'easy' ? rng() < 0.5 : me.cash - bail(s) >= reserve && (level === 'normal' ? free > 3 : free > 6);
+    return { type: pay && me.cash >= bail(s) ? 'payBail' : 'stayJail' };
   }
+  if (s.phase === 'roll') return { type: 'roll' };
   if (s.phase === 'buy') {
     const sp = BOARD[s.pending];
     const completes = groupValue(s, seat, s.pending) + 1 === GROUP_POS[sp.group].length;

@@ -7,6 +7,8 @@ import { shuffle, fail, GameError } from '../shared/cards.js';
 
 const SETTINGS = [
   { key: 'vp', label: 'Points to win', type: 'choice', default: 10, options: [8, 10, 12].map(v => ({ value: v, label: String(v) })) },
+  { key: 'desertCenter', label: 'Desert in the middle', type: 'toggle', default: true, hint: 'The desert (where the robber starts) is always the centre tile. Everything else is shuffled.' },
+  { key: 'moveTown', label: 'Move the settlement when building a city', type: 'toggle', default: true, hint: 'When a settlement becomes a city, you can put that settlement somewhere else along your roads, for free.' },
   { key: 'hiddenNumbers', label: 'Hide numbers during setup', type: 'toggle', default: true, hint: 'The numbers show up once everyone has placed their first settlements and roads.' },
   { key: 'friendly', label: 'Friendly robber', type: 'toggle', default: false, hint: 'The robber can’t be put next to players with 2 points or fewer.' },
 ];
@@ -127,26 +129,34 @@ export function points(s, seat, { hidden = true } = {}) {
 }
 
 // ---------------------------------------------------------------- setup
-function makeBoard(rng) {
+const CENTER = HEXES.findIndex(h => Math.hypot(h.x, h.y) < 0.01);
+function shuffleTiles(rng, desertCenter) {
+  if (!desertCenter) return shuffle(TILE_BAG, rng);
+  const rest = shuffle(TILE_BAG.filter(t => t !== 'desert'), rng);
+  rest.splice(CENTER, 0, 'desert');
+  return rest;
+}
+function makeBoard(rng, desertCenter) {
   for (let tries = 0; tries < 500; tries++) {
-    const tiles = shuffle(TILE_BAG, rng);
+    const tiles = shuffleTiles(rng, desertCenter);
     const nums = shuffle(NUMBER_BAG, rng);
     let k = 0;
     const hexes = tiles.map(res => ({ res, num: res === 'desert' ? 0 : nums[k++] }));
     const hot = i => hexes[i].num === 6 || hexes[i].num === 8;
     if (HEXES.every((h, i) => !hot(i) || !h.adj.some(hot))) return hexes;
   }
-  const tiles = shuffle(TILE_BAG, rng), nums = shuffle(NUMBER_BAG, rng);
+  const tiles = shuffleTiles(rng, desertCenter), nums = shuffle(NUMBER_BAG, rng);
   let k = 0;
   return tiles.map(res => ({ res, num: res === 'desert' ? 0 : nums[k++] }));
 }
 
 export function setup(players, settings, rng) {
-  const hexes = makeBoard(rng);
+  const st = clean(settings);
+  const hexes = makeBoard(rng, st.desertCenter);
   const n = players.length;
   const order = [...players.keys(), ...[...players.keys()].reverse()];
   const s = {
-    settings: clean(settings),
+    settings: st,
     hexes, robber: hexes.findIndex(h => h.res === 'desert'),
     ports: shuffle(PORT_BAG, rng).map((type, k) => ({ edge: PORT_EDGES[k], type })),
     buildings: {}, roads: {},
@@ -240,6 +250,17 @@ const resObj = x => { const o = empty(); for (const r of RES) o[r] = Math.max(0,
 const MOVES = {
   // ---- setup
   placeSettlement(s, seat, mv, rng, ev) {
+    if (s.phase === 'relocate') {
+      needTurn(s, seat, 'relocate');
+      const v = vIdx(mv.v);
+      if (!settlementSpotOk(s, v, { seat })) fail('Pick a free corner on one of your roads, not next to another town');
+      s.buildings[v] = { owner: seat, city: false };
+      s.phase = 'main';
+      ev.push({ type: 'build', kind: 'settlement', seat, v });
+      log(s, `🏠 ${nm(s, seat)} moved their settlement to a new spot.`);
+      updateLongest(s, ev);
+      return;
+    }
     if (s.phase === 'setup') {
       needTurn(s, seat, 'setup');
       if (s.setup.step !== 'settlement') fail('Place your road next to it');
@@ -363,6 +384,8 @@ const MOVES = {
       pay(s, seat, COST.city);
       s.buildings[v].city = true;
       ev.push({ type: 'build', kind: 'city', seat, v });
+      // house rule: the settlement that was there can move somewhere else on your roads
+      if (s.settings.moveTown && legalSettlements(s, seat).length) { s.phase = 'relocate'; ev.push({ type: 'relocate', seat }); }
     } else fail('Unknown building');
     log(s, `🔨 ${nm(s, seat)} built a ${kind}.`);
   },
@@ -410,6 +433,7 @@ const MOVES = {
       log(s, `💰 ${nm(s, seat)} took ${total} ${RES_NAME[r].toLowerCase()}.`);
     }
   },
+  skipRelocate(s, seat) { needTurn(s, seat, 'relocate'); s.phase = 'main'; },
   endRoads(s, seat) { needTurn(s, seat, 'roads'); s.freeRoads = 0; s.phase = 'main'; },
   bankTrade(s, seat, mv, rng, ev) {
     needTurn(s, seat, 'main');
@@ -477,6 +501,7 @@ const MOVES = {
     if (s.phase === 'discard' && !Object.keys(s.discards).length) startRobber(s, s.turn, 'main', ev);
     if (s.offer && (s.offer.from === seat || s.offer.to === seat)) s.offer = null;
     if (s.turn === seat) {
+      if (s.phase === 'relocate') s.phase = 'main';
       if (s.phase === 'setup') {
         // skip their remaining setup placements
         s.setup.order = s.setup.order.filter((x, k) => k < s.setup.i || x !== seat);
@@ -610,11 +635,15 @@ function expansionTarget(s, seat, level) {
   }
   return best;
 }
+const missing = (res, cost) => RES.reduce((t, r) => t + Math.max(0, (cost[r] || 0) - (res[r] || 0)), 0);
+// what the bot is saving up for next
 function need(s, seat) {
-  const p = s.players[seat], have = pieces(s, seat);
-  if (have.settlement > 0 && have.city < LIMITS.city) return COST.city;
-  if (legalSettlements(s, seat).length && have.settlement < LIMITS.settlement) return COST.settlement;
-  return COST.road;
+  const res = s.players[seat].res, have = pieces(s, seat);
+  const canCity = have.settlement > 0 && have.city < LIMITS.city;
+  const spots = have.settlement < LIMITS.settlement && legalSettlements(s, seat).length > 0;
+  if (canCity) return spots && missing(res, COST.settlement) < missing(res, COST.city) ? COST.settlement : COST.city;
+  if (spots) return COST.settlement;
+  return have.road < LIMITS.road ? COST.road : COST.dev;
 }
 export function bot(s, seat, level, rng) {
   const me = s.players[seat], res = me.res;
@@ -661,6 +690,10 @@ export function bot(s, seat, level, rng) {
     }).filter(o => !o.blocked).sort((a, b) => b.v - a.v);
     const choice = level === 'easy' ? pick(opts.slice(0, 6)) : opts[0];
     return { type: 'moveRobber', hex: (choice || { i: (s.robber + 1) % HEXES.length }).i };
+  }
+  if (s.phase === 'relocate') {
+    const spots = legalSettlements(s, seat).sort((a, b) => spotValue(s, b, seat, level) - spotValue(s, a, seat, level));
+    return spots.length ? { type: 'placeSettlement', v: level === 'easy' ? pick(spots.slice(0, 4)) : spots[0] } : { type: 'skipRelocate' };
   }
   if (s.phase === 'steal') {
     const v = s.victims.slice().sort((a, b) => s.players[b].resCount - s.players[a].resCount || points(s, b, { hidden: false }) - points(s, a, { hidden: false }));
