@@ -41,8 +41,13 @@
 .num text { font-family: var(--display, sans-serif); font-size: 15px; text-anchor: middle; fill: #2B2840; }
 .num.hot text { fill: #E0352B; }
 .num .pips { font-size: 9px; letter-spacing: -1px; }
-.num.flash circle { animation: hxFlash .9s ease 2; }
-@keyframes hxFlash { 50% { fill: #FFE14D; transform-box: fill-box; transform-origin: center; transform: scale(1.35); } }
+.num circle, .num text { transition: fill .25s ease; }
+.num.hit circle { fill: #2FCB6E; }
+.num.hit text { fill: #fff; }
+.hidden-num circle { fill: #E3E0F0; stroke-dasharray: 4 3; }
+.hidden-num text { fill: #8A86A0; font-size: 16px; }
+.num.reveal { animation: hxReveal .45s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: var(--d); transform-box: fill-box; transform-origin: center; }
+@keyframes hxReveal { from { opacity: 0; scale: .3; } }
 .port line { stroke: #F6E7B5; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 6; }
 .port circle { fill: #fff; stroke: #2B2840; stroke-width: 2.5; }
 .port-ic { font-size: 13px; text-anchor: middle; dominant-baseline: central; }
@@ -114,4 +119,4 @@
 .pstats small { display: block; font-size: 11px; color: #777; }
 .pstats b { font-family: var(--display); font-size: 18px; }
 .help p { margin: 0 0 10px; line-height: 1.4; }
-@media (prefers-reduced-motion: reduce) { .tgt .dot, .tgt .dash, .tgt-h, .num.flash circle { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tgt .dot, .tgt .dash, .tgt-h, .num.reveal { animation: none; } }

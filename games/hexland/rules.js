@@ -7,6 +7,7 @@ import { shuffle, fail, GameError } from '../shared/cards.js';
 
 const SETTINGS = [
   { key: 'vp', label: 'Points to win', type: 'choice', default: 10, options: [8, 10, 12].map(v => ({ value: v, label: String(v) })) },
+  { key: 'hiddenNumbers', label: 'Hide numbers during setup', type: 'toggle', default: true, hint: 'The numbers show up once everyone has placed their first settlements and roads.' },
   { key: 'friendly', label: 'Friendly robber', type: 'toggle', default: false, hint: 'The robber can’t be put next to players with 2 points or fewer.' },
 ];
 export function defaultSettings() { return Object.fromEntries(SETTINGS.map(s => [s.key, s.default])); }
@@ -253,6 +254,7 @@ const MOVES = {
         if (count(got)) { ev.push({ type: 'produce', sum: 0, got: [{ seat, res: got }] }); log(s, `${nm(s, seat)} starts with ${listRes(got)}.`); }
       }
       s.setup.step = 'road'; s.setup.last = v;
+      log(s, `🏠 ${nm(s, seat)} placed a settlement.`);
       return;
     }
     return MOVES.build(s, seat, { kind: 'settlement', v: mv.v }, rng, ev);
@@ -265,9 +267,11 @@ const MOVES = {
     if (!roadSpotOk(s, e, seat, s.setup.last)) fail('The road must touch the settlement you just placed');
     s.roads[e] = seat;
     ev.push({ type: 'build', kind: 'road', seat, e });
+    log(s, `🛣️ ${nm(s, seat)} placed a road.`);
     s.setup.i++;
     if (s.setup.i >= s.setup.order.length) {
       s.phase = 'roll'; s.turn = s.setup.order[0]; s.round = 1;
+      if (s.settings.hiddenNumbers !== false) { ev.push({ type: 'reveal' }); log(s, '🔢 The numbers are revealed!'); }
       log(s, `Setup done — ${nm(s, s.turn)} rolls first.`);
       ev.push({ type: 'turn', seat: s.turn });
     } else {
@@ -514,9 +518,11 @@ export function botOptional(s) {
   return s.players.map((_, i) => i).filter(i => i !== s.offer.from && !s.players[i].out && (s.offer.to < 0 || s.offer.to === i) && !s.offer.declined.includes(i));
 }
 
+export const numbersHidden = s => s.phase === 'setup' && s.settings.hiddenNumbers !== false;
 export function view(s, seat) {
   return {
     ...s,
+    hexes: numbersHidden(s) ? s.hexes.map(h => ({ res: h.res, num: h.res === 'desert' ? 0 : null })) : s.hexes,
     devDeck: s.devDeck.length,
     players: s.players.map((p, i) => ({
       ...p,
@@ -567,7 +573,7 @@ function spotValue(s, v, seat, level) {
   for (const hi of VERTS[v].hexes) {
     const t = s.hexes[hi];
     if (t.res === 'desert') continue;
-    const pv = pips(t.num) * (hi === s.robber ? 0.4 : 1);
+    const pv = (t.num == null ? 3.2 : pips(t.num)) * (hi === s.robber ? 0.4 : 1);
     val += pv * (level === 'easy' ? 1 : level === 'hard' && s.phase !== 'setup' && (t.res === 'ore' || t.res === 'grain') ? 1.25 : RES_WEIGHT[t.res]);
     kinds.add(t.res);
   }

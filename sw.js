@@ -1,6 +1,6 @@
 // Network-first service worker: always fresh when online, cached copy when offline.
 // Never touches cross-origin requests (Cloudflare Worker API, CDNs) or non-GET requests.
-const CACHE = 'portal-v6';
+const CACHE = 'portal-v7';
 // Game Night files kept offline, so the solo games work without a connection once the site has been opened.
 const PRECACHE = ['/games/', '/games/manifest.webmanifest', '/games/icons/icon-192.png',
   '/games/core/style.css', '/games/core/cards.css', '/games/solo/solo.css', '/games/bankroll/ui.css',

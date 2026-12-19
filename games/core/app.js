@@ -358,9 +358,41 @@ function showRoom(id) {
       <button class="icon-btn" data-emote aria-label="Send a reaction">😀</button>
       <button class="icon-btn" data-menu aria-label="Room menu">⋯</button>
     </header>
+    <button class="logline hidden" data-logline aria-label="Latest move. Tap to see the whole game log"><span class="ll-ic" aria-hidden="true">📜</span><span class="ll-txt" aria-live="polite"></span></button>
     <main data-body><div class="loading"><div class="spinner"></div>Joining the table…</div></main>
     <div class="conn hidden" data-conn><i></i>Reconnecting…</div>`;
   const body = root.querySelector('[data-body]');
+  const logline = root.querySelector('[data-logline]'), logTxt = logline.querySelector('.ll-txt');
+  let logSeen = null, logTimer = 0;
+  // The latest log line of the game, shown under the header. New lines step through one by one.
+  function logFresh(prev, next) {
+    if (!prev) return next.slice(-1);
+    for (let d = 0; d <= prev.length; d++) {           // logs get trimmed at the front, so find the overlap
+      const tail = prev.slice(d);
+      if (tail.length <= next.length && tail.every((l, i) => l === next[i])) return next.slice(tail.length);
+    }
+    return next.slice(-1);
+  }
+  function showLog(state, { instant = false } = {}) {
+    const log = Array.isArray(state?.log) ? state.log : null;
+    logline.classList.toggle('hidden', !log);
+    if (!log) return;
+    const fresh = logFresh(logSeen, log).slice(-3);
+    logSeen = log.slice();
+    clearTimeout(logTimer);
+    if (!fresh.length) { if (!logTxt.textContent && log.length) logTxt.textContent = log[log.length - 1]; return; }
+    const step = i => {
+      logTxt.textContent = fresh[i];
+      if (!instant) { logline.classList.remove('flash'); void logline.offsetWidth; logline.classList.add('flash'); }
+      if (i + 1 < fresh.length) logTimer = setTimeout(() => step(i + 1), 1100);
+    };
+    step(instant ? fresh.length - 1 : 0);
+  }
+  logline.onclick = () => {
+    const log = snap?.state?.log || [];
+    sound.play('tap');
+    sheet(`<h2>Game log</h2><div class="log">${log.slice().reverse().map(l => `<p>${esc(l)}</p>`).join('') || '<p class="muted">Nothing yet.</p>'}</div>`);
+  };
   const conn = root.querySelector('[data-conn]');
   root.querySelector('[data-back]').onclick = () => { sound.play('tap'); location.hash = '#/'; };
 
@@ -397,15 +429,18 @@ function showRoom(id) {
       header();
       if (m.room.status === 'waiting') {
         if (ui) { ui.destroy?.(); ui = null; uiPromise = null; }
+        logline.classList.add('hidden'); logTxt.textContent = ''; logSeen = null;
         for (const ev of m.events || []) if (ev.type === 'joined' && !same(ev.name, auth.user.name)) sound.play('join');
         return drawWaiting();
       }
       const continuous = prev && prev.state && m.seq === prev.seq + 1;
       queued++;
+      if (!prev?.state && Array.isArray(m.state?.log)) logline.classList.remove('hidden');   // reserve its space before the game lays out
       chain = chain.then(async () => {
         await ensureUI();
         const skip = queued > 2 || document.hidden || !continuous;
         await ui.update(m, skip ? [] : (m.events || []));
+        showLog(m.state, { instant: skip });
       }).catch(e => console.error(e)).finally(() => { queued--; });
     } else if (m.t === 'presence') {
       if (snap) snap.room.online = m.online;

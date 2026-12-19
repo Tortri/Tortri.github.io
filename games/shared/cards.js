@@ -43,6 +43,16 @@ export function takeCards(hand, cards) {
   return true;
 }
 
+// short readable names for logs: "7♥", "Q♠", "joker", "rey de copas"
+const FR_SYM = { s: '♠', h: '♥', d: '♦', c: '♣' };
+const ES_NAME = { O: 'oros', C: 'copas', E: 'espadas', B: 'bastos' };
+export function cardName(c) {
+  if (isJoker(c)) return 'a joker';
+  const s = suitOf(c), r = rankOf(c);
+  if (FR_SYM[s]) return `${({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' })[r] || r}${FR_SYM[s]}`;
+  return `${({ 1: 'as', 10: 'sota', 11: 'caballo', 12: 'rey' })[r] || r} de ${ES_NAME[s]}`;
+}
+
 export class GameError extends Error { constructor(msg) { super(msg); this.user = true; } }
 export const fail = msg => { throw new GameError(msg); };
 

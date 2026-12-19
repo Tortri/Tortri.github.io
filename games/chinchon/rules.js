@@ -2,7 +2,7 @@
 // Each turn: draw (deck or discard pile), then discard one card — or close the round if your other 7
 // cards are all in combinations except at most one low card. Combinations: 3–4 of the same number,
 // or 3+ in a row of the same suit (jokers wild). Points left over count against you; over the limit, you're out.
-import { spanishDeck, shuffle, rankOf, suitOf, isJoker, takeCards, fail, GameError } from '../shared/cards.js';
+import { spanishDeck, shuffle, rankOf, suitOf, isJoker, takeCards, fail, GameError, cardName } from '../shared/cards.js';
 
 const opt = (vals, fmt = v => String(v)) => vals.map(v => ({ value: v, label: fmt(v) }));
 const SETTINGS = [
@@ -210,6 +210,7 @@ const MOVES = {
     p.hand.push(card);
     s.phase = 'discard';
     ev.push({ type: 'draw', seat, from: mv.from === 'pile' ? 'pile' : 'deck', card });
+    log(s, mv.from === 'pile' ? `${p.name} took ${cardName(card)} from the pile.` : `${p.name} drew from the deck.`);
   },
   discard(s, seat, mv, rng, ev) {
     if (s.phase !== 'discard' || s.turn !== seat) fail('Draw a card first');
@@ -223,10 +224,12 @@ const MOVES = {
       }
       s.discard.push(card);
       ev.push({ type: 'discard', seat, card, close: true });
+      log(s, `${p.name} put down ${cardName(card)}.`);
       return closeRound(s, seat, p.hand.slice(), ev);
     }
     s.discard.push(card);
     ev.push({ type: 'discard', seat, card });
+    log(s, `${p.name} threw ${cardName(card)}.`);
     s.turn = nextAlive(s, seat);
     s.phase = 'draw';
   },

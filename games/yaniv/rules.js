@@ -1,7 +1,7 @@
 // Yaniv — rules and bots. Pure JS (browser + server).
 // Each turn: call "Yaniv!" if your hand is low enough, or discard (one card, a set of equal ranks, or a
 // run of 3+ in one suit) and then draw from the deck or take an end card of the previous discard.
-import { frenchDeck, shuffle, rankOf, suitOf, isJoker, takeCards, subsets, fail, GameError } from '../shared/cards.js';
+import { frenchDeck, shuffle, rankOf, suitOf, isJoker, takeCards, subsets, fail, GameError, cardName } from '../shared/cards.js';
 
 const opt = (vals, fmt = v => String(v)) => vals.map(v => ({ value: v, label: fmt(v) }));
 const SETTINGS = [
@@ -179,7 +179,7 @@ const MOVES = {
     hand.push(drew);
     p.hand = hand;
     ev.push({ type: 'play', seat, cards: group, take: mv.take === 'deck' ? 'deck' : drew, drew });
-    log(s, `${p.name} discarded ${group.length > 1 ? `${group.length} cards` : 'a card'} and took ${mv.take === 'deck' ? 'from the deck' : 'from the pile'}.`);
+    log(s, `${p.name} threw ${group.map(cardName).join(' ')} and ${mv.take === 'deck' ? 'drew from the deck' : `took ${cardName(drew)}`}.`);
     if (s.settings.slap && mv.take === 'deck' && canSlap(group, drew)) {
       s.phase = 'slap'; s.slap = { seat, card: drew };       // they may smack it down before the next player goes
       return;
@@ -192,7 +192,7 @@ const MOVES = {
     if (!takeCards(p.hand, [card])) fail('You don’t have that card any more');
     s.top = arrangeGroup([...s.top, card]) || [...s.top, card];
     ev.push({ type: 'slap', seat, card });
-    log(s, `💥 ${p.name} smacked down a card!`);
+    log(s, `💥 ${p.name} smacked down ${cardName(card)}!`);
     s.phase = 'play'; s.slap = null;
     s.turn = nextAlive(s, seat);
   },

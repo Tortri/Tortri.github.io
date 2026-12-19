@@ -165,6 +165,7 @@ class HexlandUI {
   async update(snap, events) {
     const first = !this.s;
     this.snap = snap; this.s = snap.state;
+    this.holdNums = !first && events.some(e => e.type === 'reveal');
     if (first) this.drawStatic();
     if (!this.myTurn() || !['main', 'setup', 'roads'].includes(this.s.phase)) this.mode = null;
     if (first || !events.length) { this.render(); if (first && this.s.dice) this.dice.set(this.s.dice, true); this.autoSheets(); return; }
@@ -172,6 +173,7 @@ class HexlandUI {
     for (const e of events) {
       switch (e.type) {
         case 'roll': this.render(); await this.dice.roll(e.dice); break;
+        case 'reveal': this.renderNums(true); fx.banner('Numbers revealed!'); sound.play('whoosh'); await fx.sleep(1500); break;
         case 'produce':
           if (e.sum) this.flashNumber(e.sum);
           for (const g of e.got) fx.floatAt(this.chip(g.seat), RES.filter(r => g.res[r]).map(r => `+${g.res[r]}${RES_ICON[r]}`).join(' '), 'plus');
@@ -232,20 +234,39 @@ class HexlandUI {
       const pts = hx.verts.map(v => P(VX[v].x, VX[v].y)).join(' ');
       h += `<g class="tile" data-h="${i}"><polygon points="${pts}" fill="${TILE_COLOR[t.res]}"/>
         <text x="${hx.x * S}" y="${hx.y * S - 21}" class="tile-ic">${TILE_ICON[t.res]}</text>
-        ${t.num ? `<g class="num ${t.num === 6 || t.num === 8 ? 'hot' : ''}" data-num="${t.num}"><circle cx="${hx.x * S}" cy="${hx.y * S + 6}" r="15"/>
-          <text x="${hx.x * S}" y="${hx.y * S + 9}">${t.num}</text>
-          <text x="${hx.x * S}" y="${hx.y * S + 17}" class="pips">${'•'.repeat(pips(t.num))}</text></g>` : ''}</g>`;
+</g>`;
     });
-    h += '<g class="lay-roads"></g><g class="lay-robber"></g><g class="lay-towns"></g><g class="lay-targets"></g>';
+    h += '<g class="lay-nums"></g><g class="lay-roads"></g><g class="lay-robber"></g><g class="lay-towns"></g><g class="lay-targets"></g>';
     this.svg.innerHTML = h;
+    this.layNums = this.svg.querySelector('.lay-nums');
+    this.numsKey = null;
     this.layRoads = this.svg.querySelector('.lay-roads');
     this.layTowns = this.svg.querySelector('.lay-towns');
     this.layRobber = this.svg.querySelector('.lay-robber');
     this.layTargets = this.svg.querySelector('.lay-targets');
   }
 
+  // number tokens; hidden ones (during setup) show as "?" until the game starts
+  renderNums(reveal = false) {
+    if (this.holdNums && !reveal) return;               // wait for the reveal animation
+    if (reveal) this.holdNums = false;
+    const key = this.s.hexes.map(t => t.num).join(',');
+    if (key === this.numsKey && !reveal) return;
+    this.numsKey = key;
+    let h = '', k = 0;
+    HX.forEach((hx, i) => {
+      const t = this.s.hexes[i], cx = hx.x * S, cy = hx.y * S + 6;
+      if (t.res === 'desert') return;
+      if (t.num == null) { h += `<g class="num hidden-num"><circle cx="${cx}" cy="${cy}" r="15"/><text x="${cx}" y="${cy + 5}">?</text></g>`; return; }
+      h += `<g class="num ${t.num === 6 || t.num === 8 ? 'hot' : ''} ${reveal ? 'reveal' : ''}" data-num="${t.num}" style="--d:${(k++ * 70)}ms"><circle cx="${cx}" cy="${cy}" r="15"/>
+        <text x="${cx}" y="${cy + 3}">${t.num}</text><text x="${cx}" y="${cy + 11}" class="pips">${'•'.repeat(pips(t.num))}</text></g>`;
+    });
+    this.layNums.innerHTML = h;
+  }
+
   renderBoard() {
     const s = this.s;
+    this.renderNums();
     let roads = '';
     for (const [e, o] of Object.entries(s.roads)) {
       const { a, b } = EDGES[e], A = VX[a], B = VX[b];
@@ -308,7 +329,11 @@ class HexlandUI {
     el?.classList.add('pop');
   }
   flashNumber(n) {
-    this.svg.querySelectorAll(`.num[data-num="${n}"]`).forEach(g => { g.classList.remove('flash'); void g.getBBox(); g.classList.add('flash'); });
+    // the rolled number turns green for a few seconds
+    clearTimeout(this.hitTimer);
+    this.svg.querySelectorAll('.num.hit').forEach(g => g.classList.remove('hit'));
+    this.svg.querySelectorAll(`.num[data-num="${n}"]`).forEach(g => g.classList.add('hit'));
+    this.hitTimer = setTimeout(() => this.svg.querySelectorAll('.num.hit').forEach(g => g.classList.remove('hit')), 4000);
   }
 
   // ------------------------------------------------------------------ rest of the screen
@@ -522,7 +547,7 @@ class HexlandUI {
   helpSheet() {
     this.kit.sheet(`<h2>How to play</h2><div class="help">
       <p><b>Goal:</b> first to ${this.s.settings.vp} points wins. Settlement = 1, city = 2, Longest Road (5+) = 2, Largest Army (3+ knights) = 2, some development cards = 1.</p>
-      <p><b>Start:</b> everyone places a settlement and a road, then again in reverse order. Your second settlement gives you one card from each tile next to it.</p>
+      <p><b>Start:</b> everyone places a settlement and a road, then again in reverse order. Your second settlement gives you one card from each tile next to it.${this.s.settings.hiddenNumbers !== false ? ' The numbers stay hidden until everyone has placed.' : ''}</p>
       <p><b>Each turn:</b> roll. Every tile with that number pays its resource to the towns on its corners (cities get 2). Then build, trade, or buy development cards, and end your turn.</p>
       <p><b>Costs:</b> road ${costHTML(COST.road)} · settlement ${costHTML(COST.settlement)} · city ${costHTML(COST.city)} · card ${costHTML(COST.dev)}</p>
       <p><b>Rules for building:</b> settlements need 2 free corners between them and must touch your road. Roads connect to your roads or towns.</p>
