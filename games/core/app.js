@@ -8,6 +8,8 @@ import { renderSettings, stepper } from './settings.js';
 import { GAMES, GAME_LIST } from '../registry.js';
 import { AVATARS } from '../avatars.js';
 import { SOLO } from '../solo/registry.js';
+import { LOGLINE_HTML, logLine } from './logline.js';
+import { showLocalHome, showLocalGame, listLocal } from './local.js';
 
 const { esc, toast, sheet, money, haptic } = fx;
 const root = document.getElementById('app');
@@ -26,9 +28,15 @@ addEventListener('games:signedout', () => {
 function route() {
   view?.destroy?.(); view = null;
   window.scrollTo(0, 0);
-  if (!auth.token) return showAuth();
-  ensureLobbyLive();
   const h = location.hash.replace(/^#/, '') || '/';
+  // pass & play and solo games work without an account (and without internet)
+  const lo = h.match(/^\/local(?:\/([a-z0-9]+))?$/);
+  if (lo) { view = lo[1] ? showLocalGame(root, lo[1]) : showLocalHome(root); return; }
+  const so0 = h.match(/^\/solo\/([a-z0-9-]+)/);
+  if (!auth.token && so0 && SOLO.some(g => g.id === so0[1])) return showSolo(so0[1]);
+  if (!auth.token) return showAuth();
+  if (h === '/signin') { location.hash = '#/'; return; }
+  ensureLobbyLive();
   const m = h.match(/^\/room\/([a-z0-9]{4,12})/);
   if (m) return showRoom(m[1]);
   if (h === '/admin' && auth.user?.admin) return showAdmin();
@@ -91,6 +99,7 @@ function showAuth() {
           <button class="btn primary big block" type="submit">Sign in</button>
         </form>
       </div>
+      <button class="btn block local-link" data-localgo>📱 Play on this phone without an account</button>
       <div class="card pending-card hidden">
         <div class="pending-emoji">⏳</div>
         <h2>Request sent!</h2>
@@ -104,6 +113,7 @@ function showAuth() {
   root.querySelector('.hero-dice').onclick = () => dice.roll([1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)]);
 
   const form = root.querySelector('form'), err = root.querySelector('.error-text');
+  root.querySelector('[data-localgo]').onclick = () => { sound.play('tap'); location.hash = '#/local'; };
   const submit = form.querySelector('[type=submit]');
   const setMode = m => {
     mode = m;
@@ -194,6 +204,7 @@ function showLobby() {
       <button class="icon-btn" data-me aria-label="Your profile"></button>
     </header>
     <button class="btn primary big block" data-new style="margin-top:6px">＋ New game</button>
+    <button class="local-entry card" data-localhome><span class="ge">📱</span><span><b>Pass & play</b><small>One phone, take turns, works offline${listLocal().length ? ` · ${listLocal().length} saved` : ''}</small></span><span class="btn small">Open</span></button>
     <div data-list></div>
     <div class="section-title">Play solo</div>
     <div class="solo-grid">${SOLO.map(g => `<button class="solo-tile" data-solo="${g.id}"><span class="ge">${g.emoji}</span><b>${esc(g.name)}</b><small data-best="${g.id}">${esc(g.blurb)}</small></button>`).join('')}</div>`;
@@ -212,13 +223,14 @@ function showLobby() {
       + (open.length || !mine.length ? sec('Open tables', open, 'No open tables right now.') : '')
       + (watch.length ? sec('Being played', watch) : '');
     if (!lobbyLive?.open && !rooms.length) list.innerHTML = navigator.onLine === false
-      ? '<div class="empty" style="margin-top:18px">You’re offline. Tables need a connection, but the solo games below work.</div>'
+      ? '<div class="empty" style="margin-top:18px">You’re offline. Tables need a connection, but pass & play and the solo games work.</div>'
       : '<div class="loading" style="min-height:22dvh"><div class="spinner"></div>Loading tables…</div>';
   };
   draw();
   list.onclick = e => { const c = e.target.closest('[data-room]'); if (c) { sound.play('tap'); location.hash = `#/room/${c.dataset.room}`; } };
   list.onkeydown = e => { if (e.key === 'Enter') e.target.closest('[data-room]')?.click(); };
   root.querySelector('[data-new]').onclick = () => { sound.play('pop'); newGameSheet(); };
+  root.querySelector('[data-localhome]').onclick = () => { sound.play('tap'); location.hash = '#/local'; };
   root.querySelector('.solo-grid').onclick = e => { const t = e.target.closest('[data-solo]'); if (t) { sound.play('tap'); location.hash = `#/solo/${t.dataset.solo}`; } };
   for (const g of SOLO) import(new URL(`../solo/${g.module.replace(/^\.\//, '')}`, import.meta.url).href).then(m => {
     const t = m.bestText?.(); const el = root.querySelector(`[data-best="${g.id}"]`); if (t && el) el.textContent = t;
@@ -336,7 +348,7 @@ async function showSolo(id) {
       <div class="grow"><div class="title-sm">${g.emoji} ${esc(g.name)}</div><div class="sub-sm">Solo, works offline</div></div>
       <button class="icon-btn" data-sound aria-label="Sound on or off">${sound.muted ? '🔇' : '🔊'}</button></header>
     <main data-body><div class="loading"><div class="spinner"></div></div></main>`;
-  root.querySelector('[data-back]').onclick = () => { sound.play('tap'); location.hash = '#/'; };
+  root.querySelector('[data-back]').onclick = () => { sound.play('tap'); location.hash = auth.token ? '#/' : '#/local'; };
   root.querySelector('[data-sound]').onclick = e => { e.currentTarget.textContent = sound.toggle() ? '🔇' : '🔊'; };
   let inst = null, gone = false;
   view = { destroy() { gone = true; inst?.destroy?.(); } };
@@ -358,41 +370,11 @@ function showRoom(id) {
       <button class="icon-btn" data-emote aria-label="Send a reaction">😀</button>
       <button class="icon-btn" data-menu aria-label="Room menu">⋯</button>
     </header>
-    <button class="logline hidden" data-logline aria-label="Latest move. Tap to see the whole game log"><span class="ll-ic" aria-hidden="true">📜</span><span class="ll-txt" aria-live="polite"></span></button>
+    ${LOGLINE_HTML}
     <main data-body><div class="loading"><div class="spinner"></div>Joining the table…</div></main>
     <div class="conn hidden" data-conn><i></i>Reconnecting…</div>`;
   const body = root.querySelector('[data-body]');
-  const logline = root.querySelector('[data-logline]'), logTxt = logline.querySelector('.ll-txt');
-  let logSeen = null, logTimer = 0;
-  // The latest log line of the game, shown under the header. New lines step through one by one.
-  function logFresh(prev, next) {
-    if (!prev) return next.slice(-1);
-    for (let d = 0; d <= prev.length; d++) {           // logs get trimmed at the front, so find the overlap
-      const tail = prev.slice(d);
-      if (tail.length <= next.length && tail.every((l, i) => l === next[i])) return next.slice(tail.length);
-    }
-    return next.slice(-1);
-  }
-  function showLog(state, { instant = false } = {}) {
-    const log = Array.isArray(state?.log) ? state.log : null;
-    logline.classList.toggle('hidden', !log);
-    if (!log) return;
-    const fresh = logFresh(logSeen, log).slice(-3);
-    logSeen = log.slice();
-    clearTimeout(logTimer);
-    if (!fresh.length) { if (!logTxt.textContent && log.length) logTxt.textContent = log[log.length - 1]; return; }
-    const step = i => {
-      logTxt.textContent = fresh[i];
-      if (!instant) { logline.classList.remove('flash'); void logline.offsetWidth; logline.classList.add('flash'); }
-      if (i + 1 < fresh.length) logTimer = setTimeout(() => step(i + 1), 1100);
-    };
-    step(instant ? fresh.length - 1 : 0);
-  }
-  logline.onclick = () => {
-    const log = snap?.state?.log || [];
-    sound.play('tap');
-    sheet(`<h2>Game log</h2><div class="log">${log.slice().reverse().map(l => `<p>${esc(l)}</p>`).join('') || '<p class="muted">Nothing yet.</p>'}</div>`);
-  };
+  const log = logLine(root.querySelector('[data-logline]'), () => snap?.state?.log);
   const conn = root.querySelector('[data-conn]');
   root.querySelector('[data-back]').onclick = () => { sound.play('tap'); location.hash = '#/'; };
 
@@ -429,18 +411,18 @@ function showRoom(id) {
       header();
       if (m.room.status === 'waiting') {
         if (ui) { ui.destroy?.(); ui = null; uiPromise = null; }
-        logline.classList.add('hidden'); logTxt.textContent = ''; logSeen = null;
+        log.reset();
         for (const ev of m.events || []) if (ev.type === 'joined' && !same(ev.name, auth.user.name)) sound.play('join');
         return drawWaiting();
       }
       const continuous = prev && prev.state && m.seq === prev.seq + 1;
       queued++;
-      if (!prev?.state && Array.isArray(m.state?.log)) logline.classList.remove('hidden');   // reserve its space before the game lays out
+      if (!prev?.state && Array.isArray(m.state?.log)) log.reserve();   // reserve its space before the game lays out
       chain = chain.then(async () => {
         await ensureUI();
         const skip = queued > 2 || document.hidden || !continuous;
         await ui.update(m, skip ? [] : (m.events || []));
-        showLog(m.state, { instant: skip });
+        log.show(m.state, { instant: skip });
       }).catch(e => console.error(e)).finally(() => { queued--; });
     } else if (m.t === 'presence') {
       if (snap) snap.room.online = m.online;

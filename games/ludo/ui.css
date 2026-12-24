@@ -1,0 +1,50 @@
+/* Ludo board */
+.ld { display: flex; flex-direction: column; gap: 8px; }
+.ld-players { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ld-pl { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; column-gap: 7px; align-items: center; min-width: 0;
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; padding: 4px 8px 4px 4px; box-shadow: 0 3px 0 var(--ink); }
+.ld-pl .av { grid-row: span 2; width: 30px; height: 30px; margin-left: 3px; display: grid; place-items: center; font-size: 18px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--c), 0 0 0 5px var(--ink); }
+.ld-pl .nm { font-weight: 800; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ld-pl .nm small { font-weight: 600; color: #8A86A0; }
+.ld-pl .hm { display: flex; gap: 3px; }
+.ld-pl .hm i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--c); background: #fff; }
+.ld-pl .hm i.in { background: var(--c); }
+.ld-pl.active { background: color-mix(in srgb, var(--c) 22%, var(--paper)); outline: 3px solid var(--c); outline-offset: 1px; }
+.ld-pl.out { opacity: .4; }
+
+.ld-board-wrap { display: flex; justify-content: center; }
+.ld-board { position: relative; width: min(100%, calc(100dvh - 330px)); min-width: 270px; aspect-ratio: 1; background: #fff;
+  border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 0 #121B86; user-select: none; -webkit-user-select: none; }
+.ld-cells { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); }
+.ld-cells .lc { border: 1px solid #D6D9EE; display: grid; place-items: center; background: #fff; }
+.ld-cells .lc b { font-size: clamp(9px, 2.6vw, 14px); line-height: 1; color: #C9CDE6; }
+.ld-cells .lc.start { background: var(--c); }
+.ld-cells .lc.start b { color: #fff; }
+.ld-cells .lc.homecol { background: var(--c); border-color: rgba(0, 0, 0, .12); }
+.ld-cells .base { background: var(--c); display: grid; place-items: center; border: 1px solid rgba(0, 0, 0, .15); }
+.ld-cells .base.unused { filter: saturate(.25) brightness(1.15); }
+.ld-cells .yard { width: 70%; aspect-ratio: 1; background: #fff; border-radius: 18%; border: 3px solid var(--ink); box-sizing: border-box; }
+.ld-cells .slot { position: absolute; width: 5.6%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--c) 22%, #fff); border: 2px dashed var(--c); box-sizing: border-box; pointer-events: none; }
+.ld-cells .slot.unused { filter: saturate(.25); }
+.ld-cells .goal { background: conic-gradient(from 45deg, #2FCB6E 0 25%, #FFC22E 0 50%, #3FA9F5 0 75%, #FF5A4E 0); position: relative; }
+.ld-cells .goal::after { content: '🏠'; position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(12px, 4vw, 22px); }
+.dest { position: absolute; width: 5.2%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 3px dashed var(--c); background: rgba(255, 255, 255, .55); z-index: 1; cursor: pointer; animation: ldBlink .8s ease-in-out infinite alternate; }
+
+.ld-tokens { position: absolute; inset: 0; pointer-events: none; }
+.tk { all: unset; position: absolute; width: 5.4%; aspect-ratio: 1; translate: -50% -50%; scale: var(--sc, 1); border-radius: 50%; pointer-events: auto; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 45%, #fff) 0 18%, var(--c) 45%); border: 2.5px solid #fff; box-shadow: 0 0 0 2px var(--ink), 0 3px 0 2px rgba(0, 0, 0, .35);
+  transition: left .14s ease, top .14s ease, scale .2s; z-index: 2; }
+.tk.moving { z-index: 5; scale: 1.15; }
+.tk.can { z-index: 4; animation: ldPulse .7s ease-in-out infinite alternate; }
+.tk.hit { animation: ldHit .25s ease 2; }
+@keyframes ldPulse { to { box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--sun), 0 3px 0 6px rgba(0, 0, 0, .25); } }
+@keyframes ldBlink { from { opacity: .45; } }
+@keyframes ldHit { 50% { scale: 1.5; } }
+
+.ld-dock { display: flex; align-items: center; gap: 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; padding: 8px 12px; box-shadow: 0 4px 0 var(--ink); border-left: 10px solid var(--c); }
+.ld-die { flex: none; }
+.ld-side { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.ld-msg { font-size: 15px; line-height: 1.3; }
+.ld-act:empty { display: none; }
+.ld-act .btn { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .tk, .tk.can, .dest { transition: none; animation: none; } }

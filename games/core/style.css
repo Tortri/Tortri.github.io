@@ -263,3 +263,31 @@ button { cursor: pointer; }
 @keyframes llFlash { from { background: #FFE58A; } }
 @keyframes llIn { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .logline.flash, .logline.flash .ll-txt { animation: none; } }
+
+/* pass & play */
+.local-entry { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 10px 12px;
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 4px 0 var(--ink); }
+.local-entry .ge { font-size: 30px; }
+.local-entry > span:nth-child(2) { flex: 1; display: grid; }
+.local-entry small { color: #6B6780; font-weight: 600; }
+.local-entry:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.local-link { margin-top: 12px; }
+.icon-btn.small-x { width: 34px; height: 34px; font-size: 15px; flex: none; }
+span.small-x { width: 34px; flex: none; }
+.lp-list { display: grid; gap: 8px; }
+.lp-row { display: flex; align-items: center; gap: 6px; }
+.lp-row .input { flex: 1; min-width: 0; padding-block: 8px; }
+.lp-row .input[readonly] { background: #F1F2FA; }
+.lp-av { all: unset; cursor: pointer; flex: none; width: 42px; height: 42px; display: grid; place-items: center; font-size: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+.lp-av:disabled { cursor: default; background: #F1F2FA; }
+.lp-kind { flex: none; min-width: 104px; font-size: 13px; padding-inline: 8px; }
+.lp-kind.bot { background: #E9EEFF; }
+.pass-cover { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px; background: var(--table);
+  background-image: radial-gradient(rgba(255,255,255,.12) 1.5px, transparent 1.5px); background-size: 18px 18px; }
+.pass-cover.hidden { display: none; }
+.pass-card { width: min(100%, 360px); text-align: center; background: var(--paper); border: 3px solid var(--ink); border-radius: 26px; padding: 24px 20px; box-shadow: 0 6px 0 var(--ink); }
+.pass-card h2 { margin: 10px 0 4px; }
+.pass-av { width: 88px; height: 88px; margin: 0 auto; display: grid; place-items: center; font-size: 52px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); animation: passBob 1.4s ease-in-out infinite; }
+@keyframes passBob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+main.covered { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .pass-av { animation: none; } }

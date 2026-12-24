@@ -127,6 +127,25 @@ export function canTradeNow(s, seat) {
   const p = s.players[seat];
   return !!p && !s.over && s.turn === seat && s.phase === 'end' && p.pos === TRADE_POS && !p.jail && !p.bankrupt;
 }
+// Anything left to do at the end of a turn? If not, the turn passes by itself.
+// (Selling and mortgaging only matter when you owe money, and debts are handled separately.)
+export function turnOptions(s, seat) {
+  if (canTradeNow(s, seat)) return true;
+  for (const k of Object.keys(s.props)) {
+    const pos = Number(k);
+    if (s.props[pos].owner !== seat) continue;
+    if (!canBuild(s, seat, pos) || !canUnmortgage(s, seat, pos)) return true;
+  }
+  return false;
+}
+function autoEnd(C) {
+  const s = C.s;
+  for (let guard = 0; guard < 12 && !s.over && s.phase === 'end' && !s.debts.length && !s.offers.length && !turnOptions(s, s.turn); guard++) {
+    if (s.again) { s.phase = 'roll'; break; }      // rolled a 6: straight to the next roll
+    MOVES.endTurn(C, s.turn);
+    settleDebts(C);
+  }
+}
 function tradeable(s, seat, pos) {
   if (!isOwnable(pos)) return 'That can’t be traded';
   if (s.props[pos].owner !== seat) return `${BOARD[pos].name} isn’t theirs any more`;
@@ -678,7 +697,7 @@ export function move(state, seat, mv, rng) {
   const fn = MOVES[mv && mv.type];
   if (!fn || !Object.hasOwn(MOVES, mv.type)) fail('Unknown move');
   fn(C, seat, mv);
-  if (!state.over) { settleDebts(C); pruneOffers(state); }
+  if (!state.over) { settleDebts(C); pruneOffers(state); autoEnd(C); }
   return { state, events: C.ev };
 }
 
