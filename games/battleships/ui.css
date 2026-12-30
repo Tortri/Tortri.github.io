@@ -1,0 +1,45 @@
+/* Battleships */
+.bs { display: flex; flex-direction: column; gap: 8px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.bs button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.bs-head { display: grid; gap: 2px; text-align: center; color: #fff; }
+.bs-head b { font-family: var(--display); font-size: 22px; }
+.bs-head small { font-weight: 700; color: #DCE3FF; }
+.bs-status { text-align: center; color: #fff; font-size: 16px; font-weight: 700; padding: 6px; border-radius: 14px; }
+.bs-status.go { background: var(--sun); color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.bs-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #fff; font-weight: 800; font-size: 14px; padding: 0 4px; }
+.bs-fleet { display: flex; gap: 6px; font-size: 10px; letter-spacing: -1px; color: #9FE3FF; }
+.bs-fleet .gone { color: #FF8A80; text-decoration: line-through; opacity: .7; }
+
+.bs-gridwrap { position: relative; padding: 16px 0 0 16px; align-self: center; width: 100%; max-width: 440px; box-sizing: border-box; }
+.bs-gridwrap.small { padding: 0; width: 62%; max-width: 280px; }
+.bs-cols, .bs-rows { position: absolute; display: flex; font-size: 10px; font-weight: 800; color: #DCE3FF; }
+.bs-cols { left: 16px; right: 0; top: 0; height: 16px; }
+.bs-rows { top: 16px; bottom: 0; left: 0; width: 16px; flex-direction: column; }
+.bs-cols span, .bs-rows span { flex: 1; display: grid; place-items: center; }
+.bs-grid { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: 100%;
+  background: linear-gradient(160deg, #39B6F0, #1F7FD6); border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 0 #121B86; }
+.bs-grid .sq { all: unset; display: block; box-sizing: border-box; position: relative; z-index: 1; padding-top: 100%; border: 1px solid rgba(255, 255, 255, .16); cursor: default; }   /* padding keeps squares square on older Safari too */
+.bs-grid.foe .sq.aim { cursor: pointer; }
+.bs-grid.foe .sq.aim:active { background: rgba(255, 225, 77, .5); }
+.bs-grid .sq.last { box-shadow: inset 0 0 0 3px var(--sun); }
+.bs-grid .ships { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ship { position: absolute; box-sizing: border-box; padding: 3px; }
+.ship i { display: block; width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #E6E9F5, #A9B0C9); border: 2.5px solid var(--ink); box-sizing: border-box; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .15); }
+.ship.v i { background: linear-gradient(90deg, #E6E9F5, #A9B0C9); }
+.ship.sunk i { background: #5A2B35; border-color: #2B1218; }
+.ship.sel i { background: linear-gradient(180deg, #FFF1A8, #FFC93C); box-shadow: 0 0 0 3px #fff; }
+.mk { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.mk.miss::after { content: ''; width: 34%; height: 34%; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+.mk.water::after { content: ''; width: 16%; height: 16%; border-radius: 50%; background: rgba(255, 255, 255, .45); }
+.mk.hit::after { content: '🔥'; font-size: clamp(11px, 4.2vw, 22px); line-height: 1; }
+.bs-gridwrap.small .mk.hit::after { font-size: clamp(8px, 2.6vw, 14px); }
+.sq.incoming::after { content: ''; position: absolute; inset: 15%; border-radius: 50%; border: 3px solid var(--sun); animation: bsAim .38s ease-in; }
+.sq.splash .mk::after { animation: bsSplash .45s ease-out; }
+.sq.boom .mk::after { animation: bsBoom .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bsAim { from { transform: scale(2.4); opacity: 0; } }
+@keyframes bsSplash { from { transform: scale(2.2); opacity: .2; } }
+@keyframes bsBoom { from { transform: scale(2.6); } }
+.bs-tools { display: flex; gap: 8px; }
+.bs-tools .btn { flex: 1; }
+.bs-err { text-align: center; color: #FFD0CC; font-weight: 700; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .sq.incoming::after, .sq.splash .mk::after, .sq.boom .mk::after { animation: none; } }

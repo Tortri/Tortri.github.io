@@ -33,38 +33,46 @@ export function setup(players, settings, rng) {
   const s = {
     settings: st,
     players: players.map((p, i) => ({ name: p.name, avatar: p.avatar, color: colors[i], tokens: Array(st.tokens).fill(-1), done: 0 })),
-    turn: Math.floor(rng() * players.length), phase: 'roll', die: null, sixes: 0, movable: [], round: 1, log: [], over: null,
+    turn: Math.floor(rng() * players.length), phase: 'roll', die: null, sixes: 0, tries: 0, movable: [], round: 1, log: [], over: null,
   };
   log(s, `${s.players[s.turn].name} rolls first.`);
   return s;
 }
 
 // where token t of this player would land with roll d, or null if it can't move
+export const canEnter = (s, d) => (s.settings.enter === 'fivesix' ? d >= 5 : d === 6);
 export function target(s, seat, t, d) {
   const p = s.players[seat], at = p.tokens[t];
   if (at === FINISH) return null;
-  if (at < 0) return (s.settings.enter === 'fivesix' ? d >= 5 : d === 6) ? 0 : null;
-  const to = at + d;
-  if (to > FINISH) return s.settings.exact ? null : FINISH;
+  if (at < 0) return canEnter(s, d) ? 0 : null;
+  let to = at + d;
+  if (to > FINISH) { if (s.settings.exact) return null; to = FINISH; }
+  // in your home lane you can't jump over or land on your own tokens
+  for (let q = Math.max(at + 1, HOME_IN); q <= Math.min(to, FINISH - 1); q++) if (p.tokens.some((x, k) => k !== t && x === q)) return null;
   return to;
 }
 export function options(s, seat, d) {
   const out = [];
   s.players[seat].tokens.forEach((_, t) => { const to = target(s, seat, t, d); if (to !== null) out.push({ t, to }); });
-  return out;
+  // a roll that can bring a token out has to: while tokens wait in the base, one comes out
+  const leave = out.filter(o => s.players[seat].tokens[o.t] < 0);
+  return leave.length ? leave : out;
 }
+// nothing on the board yet (everything still in the base, or already home)
+export const allInBase = (s, seat) => { const tk = s.players[seat].tokens; return tk.some(x => x < 0) && tk.every(x => x < 0 || x === FINISH); };
 const isSafe = (s, abs) => s.settings.safe && SAFE.includes(abs);
 
 function nextTurn(s, ev) {
   const n = s.players.length;
   let k = s.turn;
   for (let i = 0; i < n; i++) { k = (k + 1) % n; if (k === 0) s.round++; if (!s.players[k].out) break; }
-  s.turn = k; s.phase = 'roll'; s.sixes = 0; s.movable = []; s.die = null;
+  s.turn = k; s.phase = 'roll'; s.sixes = 0; s.tries = 0; s.movable = []; s.die = null;
   ev.push({ type: 'turn', seat: k });
 }
 
 function doMove(s, seat, t, ev) {
   const p = s.players[seat], from = p.tokens[t], to = target(s, seat, t, s.die);
+  s.tries = 0;
   p.tokens[t] = to;
   ev.push({ type: 'move', seat, token: t, from, to });
   let bonus = false;
@@ -117,9 +125,16 @@ const MOVES = {
     }
     const opts = options(s, seat, d);
     if (!opts.length) {
+      if (d === 6) { log(s, `${s.players[seat].name} rolled a 6 — no move.`); ev.push({ type: 'nomove', seat }); ev.push({ type: 'again', seat }); return; }
+      // with everything in the base you get three tries to roll your way out
+      s.tries = (s.tries || 0) + 1;
+      if (allInBase(s, seat) && s.tries < 3) {
+        log(s, `${s.players[seat].name} rolled a ${d} — try ${s.tries + 1} of 3.`);
+        ev.push({ type: 'retry', seat, left: 3 - s.tries });
+        return;
+      }
       log(s, `${s.players[seat].name} rolled a ${d} — no move.`);
       ev.push({ type: 'nomove', seat });
-      if (d === 6) { ev.push({ type: 'again', seat }); return; }
       return nextTurn(s, ev);
     }
     log(s, `${s.players[seat].name} rolled a ${d}.`);

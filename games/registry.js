@@ -9,6 +9,7 @@ import poker from './poker/rules.js';
 import hexland from './hexland/rules.js';
 import chess from './chess/rules.js';
 import ludo from './ludo/rules.js';
+import battleships from './battleships/rules.js';
 
-export const GAME_LIST = [bankroll, hexland, chess, ludo, yaniv, chinchon, poker];
+export const GAME_LIST = [bankroll, hexland, chess, ludo, battleships, yaniv, chinchon, poker];
 export const GAMES = Object.fromEntries(GAME_LIST.map(g => [g.id, g]));

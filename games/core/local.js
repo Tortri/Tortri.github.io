@@ -16,7 +16,7 @@ const kit = { Dice, sound, fx, sheet, money: fx.money, esc };
 const KEY = 'games_local_v1';
 const MAX_SAVED = 12;
 // games with cards or resources the others mustn't see: hand the phone over behind a cover screen
-const PRIVATE = new Set(['yaniv', 'chinchon', 'poker', 'hexland']);
+const PRIVATE = new Set(['yaniv', 'chinchon', 'poker', 'hexland', 'battleships']);
 const BOT_NAMES = ['Robo Rita', 'Beep Bob', 'Chip Chen', 'Dot Dani', 'Gizmo Gus', 'Pixel Pia', 'Sprocket Sam', 'Widget Wen'];
 const KINDS = [null, 'easy', 'normal', 'hard'];
 const KIND_LABEL = { null: '👤 Person', easy: '🤖 Easy bot', normal: '🤖 Normal bot', hard: '🤖 Hard bot' };
@@ -86,7 +86,7 @@ export function showLocalHome(root) {
   root.innerHTML = `${header('📱 Pass & play', 'One phone, take turns. Works offline.', { back: signedIn })}
     <button class="btn primary big block" data-new style="margin-top:6px">＋ New pass & play game</button>
     <div data-list></div>
-    ${signedIn ? '' : `<div class="section-title">Play solo</div>
+    ${signedIn ? '' : `<div class="section-title">On this phone</div>
       <div class="solo-grid">${SOLO.map(g => `<button class="solo-tile" data-solo="${g.id}"><span class="ge">${g.emoji}</span><b>${esc(g.name)}</b><small>${esc(g.blurb)}</small></button>`).join('')}</div>
       <button class="btn block" data-signin style="margin-top:18px">Sign in for online tables</button>`}`;
   const list = root.querySelector('[data-list]');

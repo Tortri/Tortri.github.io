@@ -10,6 +10,7 @@ if (!document.querySelector('link[href$="ludo/ui.css"]')) {
 
 const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 const HEX = { red: '#FF5A4E', green: '#2FCB6E', yellow: '#FFC22E', blue: '#3FA9F5' };
+const LIGHT = { red: '#FFD0CC', green: '#C4F1D7', yellow: '#FFEDB8', blue: '#C9E6FC' };
 const NAME = { red: 'Red', green: 'Green', yellow: 'Yellow', blue: 'Blue' };
 
 // the 52 track squares as [row, col] on a 15×15 grid, starting at Red's start square
@@ -34,13 +35,13 @@ const HOME_COL = {
   yellow: [13, 12, 11, 10, 9].map(c => [7, c]), blue: [13, 12, 11, 10, 9].map(r => [r, 7]),
 };
 const BASE = { red: [0, 0], green: [0, 9], yellow: [9, 9], blue: [9, 0] };
-const GOAL = { red: [7, 6.35], green: [6.35, 7], yellow: [7, 7.65], blue: [7.65, 7] };   // centre of each home triangle
+const GOAL = { red: [7.5, 6.38], green: [6.38, 7.5], yellow: [7.5, 8.62], blue: [8.62, 7.5] };   // inside each home triangle (rows/cols 6–9)
 const SLOTS = [[2, 2], [2, 4], [4, 2], [4, 4]];
 
 // centre of the cell (in cell units) where a token at this progress sits
 function spot(color, p, t) {
   if (p < 0) { const [br, bc] = BASE[color], [sr, sc] = SLOTS[t]; return [br + sr, bc + sc]; }
-  if (p >= FINISH) { const [gr, gc] = GOAL[color], o = (t - 1.5) * 0.28; return color === 'red' || color === 'yellow' ? [gr + o, gc] : [gr, gc + o]; }
+  if (p >= FINISH) { const [gr, gc] = GOAL[color], o = (t - 1.5) * 0.5; return color === 'red' || color === 'yellow' ? [gr + o, gc] : [gr, gc + o]; }
   if (p >= HOME_IN) { const [r, c] = HOME_COL[color][p - HOME_IN]; return [r + 0.5, c + 0.5]; }
   const [r, c] = TRACK[(START[color] + p) % 52];
   return [r + 0.5, c + 0.5];
@@ -89,8 +90,8 @@ class LudoUI {
     const used = new Set(this.s.players.map(p => p.color));
     let h = '';
     for (const [color, [br, bc]] of Object.entries(BASE)) {
-      h += `<div class="base ${used.has(color) ? '' : 'unused'}" style="--c:${HEX[color]};grid-area:${br + 1}/${bc + 1}/span 6/span 6"><div class="yard"></div></div>`;
-      for (const [sr, sc] of SLOTS) h += `<i class="slot ${used.has(color) ? '' : 'unused'}" style="--c:${HEX[color]};left:${((bc + sc) / 15) * 100}%;top:${((br + sr) / 15) * 100}%"></i>`;
+      h += `<div class="base ${used.has(color) ? '' : 'unused'}" style="--c:${HEX[color]};--cl:${LIGHT[color]};grid-area:${br + 1}/${bc + 1}/span 6/span 6"><div class="yard"></div></div>`;
+      for (const [sr, sc] of SLOTS) h += `<i class="slot ${used.has(color) ? '' : 'unused'}" style="--c:${HEX[color]};--cl:${LIGHT[color]};left:${((bc + sc) / 15) * 100}%;top:${((br + sr) / 15) * 100}%"></i>`;
     }
     TRACK.forEach(([r, c], i) => {
       const startOf = Object.keys(START).find(k => START[k] === i);
@@ -119,6 +120,12 @@ class LudoUI {
     for (const list of groups.values()) list.forEach(([i, t, r, c], k) => {
       if (skip && skip[0] === i && skip[1] === t) return;
       const n = list.length, off = n > 1 ? 0.22 : 0, ang = (k / n) * Math.PI * 2;
+      const pl = s.players[i];
+      if (pl.tokens[t] >= FINISH) {               // tokens that made it home line up inside their triangle
+        const done = pl.tokens.map((x, k) => (x >= FINISH ? k : -1)).filter(k => k >= 0), m = done.indexOf(t), o = (m - (done.length - 1) / 2) * 0.45;
+        const [gr, gc] = GOAL[pl.color], across = pl.color === 'red' || pl.color === 'yellow';
+        return this.put(this.el(i, t), across ? gr + o : gr, across ? gc : gc + o, 0.6);
+      }
       this.put(this.el(i, t), r + Math.sin(ang) * off, c + Math.cos(ang) * off, n > 1 ? 0.78 : 1);
     });
   }
@@ -132,7 +139,7 @@ class LudoUI {
   buildTokens() {
     const s = this.s;
     this.tokensEl.innerHTML = s.players.map((p, i) => p.out ? '' : p.tokens.map((_, t) =>
-      `<button class="tk" data-p="${i}" data-t="${t}" style="--c:${HEX[p.color]}" aria-label="${NAME[p.color]} token ${t + 1}"></button>`).join('')).join('');
+      `<button class="tk" data-p="${i}" data-t="${t}" style="--c:${HEX[p.color]};--cl:${LIGHT[p.color]}" aria-label="${NAME[p.color]} token ${t + 1}"></button>`).join('')).join('');
     this.layoutTokens();
   }
 
@@ -167,6 +174,7 @@ class LudoUI {
         sound.play(e.victim === my ? 'bad' : 'pay'); fx.haptic(40);
         if (el) { el.classList.add('hit'); await fx.sleep(250); const [r, c] = spot(p.color, -1, e.token); this.put(el, r, c); await fx.sleep(350); el.classList.remove('hit'); }
       } else if (e.type === 'home') { sound.play('buy'); fx.floatAt(this.playersEl.children[e.seat], '🏠', 'plus'); }
+      else if (e.type === 'retry') { if (e.seat === my) fx.toast(`No 6 yet — ${e.left === 1 ? 'one more try' : `${e.left} more tries`}`); await fx.sleep(300); }
       else if (e.type === 'nomove') { if (e.seat === my) fx.toast('No token can move with that roll'); await fx.sleep(350); }
       else if (e.type === 'again') { if (e.seat === my) { fx.toast('🎲 Roll again!', 'good'); sound.play('turn'); } }
       else if (e.type === 'forfeit') { fx.toast('Three 6s in a row — turn over', 'bad'); sound.play('bad'); }
@@ -189,7 +197,7 @@ class LudoUI {
 
   renderPlayers() {
     const s = this.s, { esc } = this.kit;
-    this.playersEl.innerHTML = s.players.map((p, i) => `<div class="ld-pl ${!s.over && s.turn === i ? 'active' : ''} ${p.out ? 'out' : ''}" style="--c:${HEX[p.color]}">
+    this.playersEl.innerHTML = s.players.map((p, i) => `<div class="ld-pl ${!s.over && s.turn === i ? 'active' : ''} ${p.out ? 'out' : ''}" style="--c:${HEX[p.color]};--cl:${LIGHT[p.color]}">
       <span class="av">${esc(p.avatar || '🙂')}</span><span class="nm">${esc(p.name)}${i === this.my ? ' <small>(you)</small>' : ''}</span>
       <span class="hm">${p.tokens.map(x => `<i class="${x >= FINISH ? 'in' : ''}"></i>`).join('')}</span></div>`).join('');
   }
@@ -206,7 +214,7 @@ class LudoUI {
       msg = `🏆 <b>${esc(s.players[s.over.winner].name)}</b> wins!`;
       act = my >= 0 ? '<button class="btn primary big" data-a="rematch">Play again</button>' : '';
     } else if (this.myTurn()) {
-      if (s.phase === 'roll') { msg = s.die === 6 ? 'A 6 — roll again!' : 'Your turn.'; act = '<button class="btn primary big" data-a="roll">🎲 Roll</button>'; }
+      if (s.phase === 'roll') { msg = s.die === 6 ? 'A 6 — roll again!' : s.tries ? `Try ${s.tries + 1} of 3 to roll a 6.` : 'Your turn.'; act = '<button class="btn primary big" data-a="roll">🎲 Roll</button>'; }
       else {
         msg = 'Tap a glowing token to move it.';
         for (const t of s.movable) {
@@ -248,9 +256,9 @@ class LudoUI {
     const st = this.s.settings;
     this.kit.sheet(`<h2>How to play</h2><div class="help">
       <p><b>Goal:</b> get all your tokens around the board, up your coloured column and into the middle.</p>
-      <p><b>Leaving the base:</b> you need ${st.enter === 'fivesix' ? 'a 5 or a 6' : 'a 6'} to bring a token onto your start square.</p>
+      <p><b>Leaving the base:</b> you need ${st.enter === 'fivesix' ? 'a 5 or a 6' : 'a 6'} to bring a token onto your start square. While tokens wait in the base, that roll has to bring one out. With no tokens on the board you get three tries.</p>
       <p><b>Moving:</b> roll, then tap the token to move. If only one move is possible it happens by itself. A 6 rolls again${st.threeSixes ? ', but three 6s in a row end your turn' : ''}.</p>
       <p><b>Capturing:</b> land on another player’s token to send it back to their base${st.safe ? ' (not on ★ or start squares)' : ''}.${st.bonus ? ' Capturing or getting a token home gives an extra roll.' : ''}</p>
-      ${st.exact ? '<p><b>Home:</b> you need the exact number to reach the middle.</p>' : ''}</div>`);
+      <p><b>Home lane:</b> in your coloured lane you can’t jump over or land on your own tokens.${st.exact ? ' You need the exact number to reach the middle.' : ''}</p></div>`);
   }
 }

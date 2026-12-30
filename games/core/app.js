@@ -1,5 +1,6 @@
 // Game Night shell: sign-in, lobby (rooms), waiting room, admin panel, and the live room
 // connection that hosts each game's own UI (games/<id>/ui.js).
+import './polyfills.js';
 import { auth, api, Live } from './api.js';
 import { sound } from './sound.js';
 import { Dice } from './dice.js';
@@ -206,7 +207,7 @@ function showLobby() {
     <button class="btn primary big block" data-new style="margin-top:6px">＋ New game</button>
     <button class="local-entry card" data-localhome><span class="ge">📱</span><span><b>Pass & play</b><small>One phone, take turns, works offline${listLocal().length ? ` · ${listLocal().length} saved` : ''}</small></span><span class="btn small">Open</span></button>
     <div data-list></div>
-    <div class="section-title">Play solo</div>
+    <div class="section-title">On this phone</div>
     <div class="solo-grid">${SOLO.map(g => `<button class="solo-tile" data-solo="${g.id}"><span class="ge">${g.emoji}</span><b>${esc(g.name)}</b><small data-best="${g.id}">${esc(g.blurb)}</small></button>`).join('')}</div>`;
   const list = root.querySelector('[data-list]');
   const meBtn = root.querySelector('[data-me]');
@@ -345,7 +346,7 @@ async function showSolo(id) {
   const g = SOLO.find(x => x.id === id);
   root.innerHTML = `
     <header class="topbar"><button class="icon-btn" data-back aria-label="Back to lobby">←</button>
-      <div class="grow"><div class="title-sm">${g.emoji} ${esc(g.name)}</div><div class="sub-sm">Solo, works offline</div></div>
+      <div class="grow"><div class="title-sm">${g.emoji} ${esc(g.name)}</div><div class="sub-sm">On this phone, works offline</div></div>
       <button class="icon-btn" data-sound aria-label="Sound on or off">${sound.muted ? '🔇' : '🔊'}</button></header>
     <main data-body><div class="loading"><div class="spinner"></div></div></main>`;
   root.querySelector('[data-back]').onclick = () => { sound.play('tap'); location.hash = auth.token ? '#/' : '#/local'; };
